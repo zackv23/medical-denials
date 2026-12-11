@@ -10,7 +10,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply denialops --remote",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/smoke-test.mjs",
-    "test:precheck": "node --experimental-strip-types scripts/precheck-samples-2026-11-27.mjs"
+    "test:precheck": "node --experimental-strip-types scripts/precheck-samples-2026-11-27.mjs",
+    "test:synthetic": "node --experimental-strip-types --no-warnings synthetic/score-2026-12-11.mjs after-2026-12-11"
   },
   "dependencies": { "hono": "^4.6.0" },
   "devDependencies": {

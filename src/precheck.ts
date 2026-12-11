@@ -17,6 +17,7 @@ export interface Visit {
   billed: string[]; // CPT/HCPCS codes as billed, modifiers allowed: "99213", "99214-25", "J1885"
   note: string; // the provider's visit note (free text or dictation output)
   minutes?: number; // total provider time on the date of service, if documented
+  diagnoses?: string[]; // ICD-10-CM codes on the claim, if known ("J02.0" or "J020"); sharpens the problems element
 }
 
 export interface Flag {
@@ -55,49 +56,95 @@ const sentences = (note: string) =>
 
 // Words that mean the thing was NOT done (a test that came back negative still counts as done).
 const NOT_DONE = /\b(not (done|performed|given|obtained|ordered)|declined|deferred|refused|unable to (obtain|perform)|cancel+ed|will consider|consider(ing)?|if (worse|no improvement|symptoms persist)|return (if|for)|recommend(ed)? (follow|f\/u))\b/i;
-const NEGATED_SYMPTOM = /\b(no|denies|denied|without|negative for|absent)\b/i;
 
 function find(sents: string[], re: RegExp, { allowNotDone = false } = {}) {
   return sents.filter((s) => re.test(s) && (allowNotDone || !NOT_DONE.test(s)));
 }
 
 // ---------- MDM: problems ----------
-function problemsLevel(note: string, sents: string[]) {
+// AMA 2021 definitions. Fever, body aches or fatigue in a minor illness treated to ease symptoms is an
+// acute uncomplicated illness (low), not an "acute illness with systemic symptoms" (moderate).
+// Moderate needs a condition with high morbidity risk without treatment (pneumonia, pyelonephritis,
+// dehydration, cellulitis with fever), a chronic illness that is flaring, 2+ chronic illnesses,
+// an acute complicated injury (fracture), or an undiagnosed new problem with uncertain prognosis.
+const NEG = /\b(no|not|denies|denied|without|negative for|absent|rule out|r\/o)\b[^.;]*$/i;
+// Sentences where the keyword appears and is not negated just before it ("no fracture", "no respiratory distress").
+function mentioned(sents: string[], re: RegExp) {
+  return sents.filter((s) => {
+    const m = re.exec(s);
+    return m && !NEG.test(s.slice(Math.max(0, m.index - 40), m.index)) && !NOT_DONE.test(s);
+  });
+}
+const dxNorm = (d: string) => d.toUpperCase().replace(/[^A-Z0-9]/g, "");
+const DX = {
+  threat: /^(I2[12]|I26|I46|I6[0-4]|R57|A4[01]|J96|R65)/,
+  exacerbation: /^(J45\d[12]|J44[01]|E1[013]6[45]|I16)/, // asthma with exacerbation/status, COPD exacerbation, diabetes with hyper/hypoglycemia, hypertensive crisis
+  systemic: /^(J1[2-8]|N10|E86|A0[89]|A4[01])/, // pneumonia, pyelonephritis, dehydration, infectious diarrhea
+  feverMatters: /^(L0[23]|N39|N30)/, // cellulitis, abscess, UTI: moderate only with fever or chills
+  fracture: /^S\d2/,
+  chronic: /^(I1[0-5]|I25|I48|I50|E0[0-7]|E1[013]|E66|E78|J4[45]|J30|M1[5-9]|N18|F3[23]|F41|K21|G43|G47|E03|D50)/,
+  minor: /^(J00|B07|H612|L22|W57)/, // self-limited or minor problems
+};
+function problemsLevel(note: string, sents: string[], dx: string[] = []) {
+  const codes = dx.map(dxNorm);
+  const assessment = (note.match(/(?:assessment(?:\s*\/\s*plan)?|impression|diagnos[ie]s|a\/p)\s*[:\-]\s*([\s\S]*?)(?=\n\s*plan\s*[:\-]|$)/i)?.[1] ?? "")
+    .split(/\n|;|\d+[.)]\s/).map((s) => s.trim().replace(/\.$/, "")).filter((s) => s.length > 2);
+  const problemCount = Math.max(assessment.length, codes.length, 1);
+
+  const high = mentioned(sents, /\b(sepsis|threat to life|acute (mi|myocardial)|acute coronary|stemi|nstemi|stroke|pulmonary embol|severe exacerbation|respiratory distress|status asthmaticus)\b/i);
+  if (high.length || codes.some((c) => DX.threat.test(c))) return { level: "high" as MdmLevel, ev: high.slice(0, 2) };
+
   const ev: string[] = [];
-  const assessment = (note.match(/(assessment|impression|diagnos[ie]s|a\/p|plan)\s*[:\-]([\s\S]*)/i)?.[2] ?? "")
-    .split(/\n|;|\d+[.)]\s/).map((s) => s.trim()).filter((s) => s.length > 2);
-  const high = find(sents, /\b(sepsis|threat to life|acute (mi|myocardial)|stroke|pulmonary embol|severe exacerbation|respiratory distress)\b/i);
-  if (high.length) return { level: "high" as MdmLevel, ev: high.slice(0, 2) };
-  const systemic = find(sents, /\b(fever|febrile|chills|myalgia|body aches|tachycardi|dehydrat)/i).filter((s) => !NEGATED_SYMPTOM.test(s));
-  const complicatedInjury = find(sents, /\b(fracture|dislocation|laceration repair|sprain with|tendon|neurovascular)\b/i).filter((s) => !NEGATED_SYMPTOM.test(s));
-  const chronicFlare = find(sents, /\b(exacerbation|flare|uncontrolled|worsening (asthma|copd|diabetes|hypertension))\b/i);
-  const chronicStable = find(sents, /\b(stable|controlled|well[- ]controlled)\b.*\b(hypertension|diabetes|asthma|copd|hypothyroid|hyperlipid)|\b(hypertension|diabetes|asthma|copd|hypothyroid|hyperlipid)\w*\b.*\b(stable|controlled)\b/i);
-  const problemCount = Math.max(assessment.length, 1);
-  if (systemic.length) ev.push(...systemic.slice(0, 1));
-  if (complicatedInjury.length) ev.push(...complicatedInjury.slice(0, 1));
-  if (chronicFlare.length) ev.push(...chronicFlare.slice(0, 1));
-  if (chronicStable.length >= 2) ev.push(...chronicStable.slice(0, 2));
-  if (systemic.length || complicatedInjury.length || chronicFlare.length || chronicStable.length >= 2 || problemCount >= 3)
-    return { level: "moderate" as MdmLevel, ev: ev.length ? ev : [`${problemCount} problems in assessment`] };
-  if (problemCount >= 2 || chronicStable.length === 1 || find(sents, /\b(acute|uncomplicated|uri|pharyngitis|otitis|sinusitis|uti|cystitis|bronchitis|conjunctivitis|sprain|strain|rash|cellulitis)\b/i).length)
+  const fever = mentioned(sents, /\b(fever|febrile|chills|rigors)\b/i);
+  const systemic = mentioned(sents, /\b(pneumonia|pyelonephritis|dehydrat\w*|sepsis)\b/i);
+  const skin = mentioned(sents, /\b(cellulitis|abscess|uti|urinary tract infection|cystitis)\b/i);
+  const complicatedInjury = mentioned(sents, /\b(fracture|dislocation|tendon (laceration|rupture)|neurovascular compromise)\b/i);
+  const chronicFlare = mentioned(sents, /\b(exacerbation|flare|uncontrolled|worsening (asthma|copd|diabetes|hypertension))\b/i);
+  const chronicNote = find(sents, /\b(hypertension|diabetes|asthma|copd|hypothyroid\w*|hyperlipid\w*|ckd|depression|anxiety|gerd|migraine)\b/i).filter((s) => assessment.some((a) => s.includes(a) || a.includes(s)));
+  const chronicDx = new Set(codes.filter((c) => DX.chronic.test(c)).map((c) => c.slice(0, 3)));
+  const chronicCount = Math.max(chronicDx.size, new Set(assessment.filter((a) => /\b(hypertension|diabetes|asthma|copd|hypothyroid|hyperlipid|ckd|depression|anxiety|gerd|migraine)/i.test(a))).size, chronicNote.length ? 1 : 0);
+
+  const sysDx = codes.some((c) => DX.systemic.test(c)) || systemic.length > 0;
+  const skinFever = (codes.some((c) => DX.feverMatters.test(c)) || skin.length > 0) && fever.length > 0;
+  const fracture = codes.some((c) => DX.fracture.test(c)) || complicatedInjury.length > 0;
+  const flare = codes.some((c) => DX.exacerbation.test(c)) || chronicFlare.length > 0;
+  if (sysDx) ev.push(...(systemic.length ? systemic : fever).slice(0, 1));
+  if (skinFever) ev.push(fever[0]);
+  if (fracture) ev.push(...complicatedInjury.slice(0, 1));
+  if (flare) ev.push(...chronicFlare.slice(0, 1));
+  if (sysDx || skinFever || fracture || flare || chronicCount >= 2 || problemCount >= 3)
+    return { level: "moderate" as MdmLevel, ev: ev.filter(Boolean).length ? ev.filter(Boolean) : [`${Math.max(problemCount, chronicCount)} problems addressed`] };
+
+  const allMinor = codes.length > 0 && codes.every((c) => DX.minor.test(c));
+  const minorNote = !codes.length && find(sents, /\b(common cold|self[- ]limited|insect bite|minor)\b/i).length > 0;
+  if (problemCount >= 2 || chronicCount === 1 || (codes.length && !allMinor) || (!codes.length && !minorNote && assessment.length > 0))
     return { level: "low" as MdmLevel, ev: assessment.slice(0, 2) };
-  return { level: "straightforward" as MdmLevel, ev: [] };
+  return { level: "straightforward" as MdmLevel, ev: assessment.slice(0, 1) };
 }
 
 // ---------- MDM: data ----------
+// Each unique test ordered or reviewed counts once (AMA), so each send-out lab is its own item.
 const TESTS: [string, RegExp][] = [
-  ["strep test", /\b(rapid strep|strep (test|swab|screen)|throat culture)\b/i],
+  ["strep test", /\b(rapid strep|strep (test|swab|screen))\b/i],
   ["flu test", /\b(rapid flu|influenza (test|swab|a\/b)|flu (test|swab))\b/i],
   ["COVID test", /\b(covid|sars-cov-2)\b.*\b(test|antigen|swab|pcr)\b|\b(test|antigen|swab|pcr)\b.*\b(covid|sars-cov-2)\b/i],
   ["urinalysis", /\b(urinalysis|ua dip|urine dip|dipstick|\bua\b)/i],
   ["glucose", /\b(fingerstick|point of care glucose|poc glucose|glucometer|accucheck|accu-chek)\b/i],
   ["EKG", /\b(ekg|ecg|electrocardiogram)\b/i],
-  ["x-ray", /\b(x-?ray|radiograph|xr)\b/i],
-  ["labs sent", /\b(cbc|bmp|cmp|lipid panel|a1c|tsh)\b/i],
+  ["x-ray", /\b(x-?ray|radiograph|xr|cxr)\b/i],
   ["mono test", /\b(monospot|mono test)\b/i],
+  ["CBC", /\bcbc\b/i],
+  ["BMP", /\bbmp\b/i],
+  ["CMP", /\bcmp\b/i],
+  ["lipid panel", /\blipid panel\b/i],
+  ["A1c", /\b(hb)?a1c\b/i],
+  ["TSH", /\btsh\b/i],
+  ["urine culture", /\burine\b.*\bculture\b|\bculture\b.*\burine\b/i],
+  ["throat culture", /\bthroat culture\b/i],
+  ["blood culture", /\bblood cultures?\b/i],
 ];
 
-function dataLevel(sents: string[]) {
+function dataLevel(sents: string[], billedBase: string[] = []) {
   const items: string[] = [];
   const ev: string[] = [];
   for (const [name, re] of TESTS) {
@@ -108,7 +155,11 @@ function dataLevel(sents: string[]) {
   if (external.length) { items.push("external records"); ev.push(external[0]); }
   const historian = find(sents, /\b(history (obtained|provided|given) (from|by)|per (mother|mom|father|dad|parent|caregiver|spouse|ems)|(mother|mom|father|dad|parent|caregiver) (reports|states))\b/i);
   if (historian.length) { items.push("independent historian"); ev.push(historian[0]); }
-  const interp = find(sents, /\b(my (own )?(read|interpretation)|i (personally )?(reviewed|interpreted) the (x-?ray|images|ekg|ecg|film)|independent(ly)? interpret)/i);
+  // Independent interpretation counts only for a study this provider does not bill (AMA).
+  // A study billed here, or documented as done here (a billable add-on), is not "independent".
+  const billsStudy = billedBase.some((c) => /^7\d{4}$/.test(c) || ["93000", "93010"].includes(c))
+    || ADDONS.some((a) => (/^7\d{4}$/.test(a.code) || a.code === "93000") && find(sents, a.re).length > 0);
+  const interp = billsStudy ? [] : find(sents, /\b(my (own )?(read|interpretation)|i (personally )?(reviewed|interpreted) the (x-?ray|images|ekg|ecg|film)|independent(ly)? interpret)/i);
   const discuss = find(sents, /\b(discussed (with|case with) (dr|radiolog|cardiolog|orthoped|on-call|specialist))/i);
   if (interp.length) ev.push(interp[0]);
   if (discuss.length) ev.push(discuss[0]);
@@ -120,13 +171,15 @@ function dataLevel(sents: string[]) {
 }
 
 // ---------- MDM: risk ----------
-const RX = /\b(prescrib\w*|rx\b|e-?prescribed|sent to pharmacy|start(ed)? (on )?(amoxicillin|augmentin|azithromycin|cephalexin|keflex|doxycycline|nitrofurantoin|macrobid|bactrim|prednisone|tamiflu|oseltamivir|albuterol|ondansetron|zofran|fluticasone|cefdinir|ciprofloxacin|metformin|lisinopril)|(amoxicillin|augmentin|azithromycin|cephalexin|keflex|doxycycline|nitrofurantoin|macrobid|bactrim|prednisone|tamiflu|oseltamivir|ondansetron|zofran|cefdinir|ciprofloxacin)\b.*\b(mg|bid|tid|daily|x ?\d+ ?days?))/i;
+const RX = /\b(prescrib\w*|prescription|rx\b|e-?prescribed|sent to pharmacy|refill(ed|s)?|start(ed)? (on )?(amoxicillin|augmentin|azithromycin|cephalexin|keflex|doxycycline|nitrofurantoin|macrobid|bactrim|prednisone|tamiflu|oseltamivir|albuterol|ondansetron|zofran|fluticasone|cefdinir|ciprofloxacin|metformin|lisinopril)|(amoxicillin|augmentin|azithromycin|cephalexin|keflex|doxycycline|nitrofurantoin|macrobid|bactrim|prednisone|tamiflu|oseltamivir|ondansetron|zofran|cefdinir|ciprofloxacin|metformin|lisinopril|atorvastatin|levothyroxine)\b.*\b(mg|mcg|bid|tid|daily|x ?\d+ ?days?))/i;
+// A prescription drug given in clinic (IM/IV) is prescription drug management too.
+const RX_GIVEN = /\b(toradol|ketorolac|rocephin|ceftriaxone|decadron|dexamethasone|solu-?medrol|methylprednisolone|kenalog|depo-?medrol|phenergan|promethazine)\b.*\b(im|iv|given|administered)\b/i;
 function riskLevel(sents: string[]) {
-  const high = find(sents, /\b(sent to (the )?(er|ed|emergency)|transfer(red)? to (er|ed|hospital)|admit|hospitaliz|decision (regarding|re) hospitalization|call(ed)? 911)\b/i);
+  const high = find(sents, /\b(sent to (the )?(er|ed|emergency)|transfer(red)? to (the )?(er|ed|hospital)|admit|hospitaliz|decision (regarding|re) hospitalization|call(ed)? 911)\b/i);
   if (high.length) return { level: "high" as MdmLevel, ev: high.slice(0, 1) };
-  const rx = find(sents, RX);
+  const rx = [...find(sents, RX), ...find(sents, RX_GIVEN)];
   if (rx.length) return { level: "moderate" as MdmLevel, ev: rx.slice(0, 1) };
-  const otc = find(sents, /\b(otc|over the counter|ibuprofen|acetaminophen|tylenol|motrin|advil|fluids|rest|supportive care|saline)\b/i);
+  const otc = find(sents, /\b(otc|over the counter|ibuprofen|acetaminophen|tylenol|motrin|advil|fluids|rest|supportive care|saline|hydrocortisone|antihistamine)\b/i);
   if (otc.length) return { level: "low" as MdmLevel, ev: otc.slice(0, 1) };
   return { level: "straightforward" as MdmLevel, ev: [] };
 }
@@ -138,26 +191,41 @@ function mdmLevel(p: MdmLevel, d: MdmLevel, r: MdmLevel): MdmLevel {
 }
 
 // ---------- add-ons ----------
-type AddOn = { code: string; label: string; re: RegExp; alt?: string[]; procedure?: boolean };
+type AddOn = { code: string; label: string; re: RegExp; alt?: string[]; procedure?: boolean; choose?: (hit: string[], note: string) => string };
+const T = (name: string) => TESTS.find(([n]) => n === name)![1];
+// X-ray code by the number of views documented ("2 views" -> the 2-view code).
+const views = (one: string, two: string, three: string) => (hit: string[]) => {
+  const n = Number(hit.join(" ").match(/(\d)\+?\s*views?/i)?.[1] ?? (/\bpa and lateral\b/i.test(hit.join(" ")) ? 2 : NaN));
+  return n >= 3 ? three : n === 2 ? two : n === 1 ? one : three;
+};
+// Simple repair code by total length repaired (scalp/neck/trunk/extremities 12001-12007).
+function repairCode(hit: string[], note: string) {
+  const cm = Number((hit.join(" ").match(/(\d+(?:\.\d+)?)\s*cm/) ?? note.match(/(\d+(?:\.\d+)?)\s*cm\b[^.\n]*lacerat|lacerat[^.\n]*?(\d+(?:\.\d+)?)\s*cm/))?.slice(1).find(Boolean) ?? NaN);
+  if (!(cm > 0)) return "12001";
+  return cm <= 2.5 ? "12001" : cm <= 7.5 ? "12002" : cm <= 12.5 ? "12004" : cm <= 20 ? "12005" : cm <= 30 ? "12006" : "12007";
+}
 const ADDONS: AddOn[] = [
-  { code: "87880", label: "rapid strep test (add QW if CLIA-waived)", re: TESTS[0][1] },
-  { code: "87804", label: "rapid flu test (often x2: flu A and flu B)", re: TESTS[1][1], alt: ["87502"] },
-  { code: "87811", label: "COVID antigen test", re: TESTS[2][1], alt: ["87426", "87635"] },
-  { code: "81002", label: "urinalysis dipstick", re: TESTS[3][1], alt: ["81003", "81000", "81001"] },
-  { code: "82962", label: "fingerstick glucose", re: TESTS[4][1], alt: ["82947"] },
-  { code: "93000", label: "EKG with interpretation", re: TESTS[5][1], alt: ["93005", "93010"] },
-  { code: "86308", label: "mono test", re: TESTS[8][1] },
+  { code: "87880", label: "rapid strep test (add QW if CLIA-waived)", re: T("strep test") },
+  { code: "87804", label: "rapid flu test (often x2: flu A and flu B)", re: T("flu test"), alt: ["87502"] },
+  { code: "87811", label: "COVID antigen test", re: T("COVID test"), alt: ["87426", "87635"] },
+  { code: "81002", label: "urinalysis dipstick", re: T("urinalysis"), alt: ["81003", "81000", "81001"] },
+  { code: "82962", label: "fingerstick glucose", re: T("glucose"), alt: ["82947"] },
+  { code: "93000", label: "EKG with interpretation", re: T("EKG"), alt: ["93005", "93010"] },
+  { code: "86308", label: "mono test", re: T("mono test") },
+  { code: "83036", label: "point-of-care hemoglobin A1c (add QW if CLIA-waived)", re: /\b(point of care|poc|in[- ]office|in clinic)\b[^.]*\b(hb)?a1c\b|\b(hb)?a1c\b[^.]*\b(today|in clinic|poc|point of care)\b/i },
+  { code: "90715", label: "Tdap vaccine product", re: /\b(tdap|adacel|boostrix)\b[^.]*\b(given|administered|vaccine)\b/i },
+  { code: "90471", label: "vaccine administration (first vaccine)", re: /\b(tdap|adacel|boostrix|td vaccine|tetanus vaccine|flu (shot|vaccine)|influenza vaccine)\b[^.]*\b(given|administered)\b/i, alt: ["90460", "G0008"] },
   { code: "96372", label: "IM/subcutaneous injection administration", re: /\b(im|intramuscular|subq|subcutaneous)\b.*\b(given|administered|injection|inj)\b|\b(injection|inj)\b.*\b(given|administered)\b|\b(toradol|ketorolac|rocephin|ceftriaxone|decadron|dexamethasone|solu-?medrol|kenalog|depo-?medrol)\b.*\b(im|given|administered)\b/i, procedure: true },
   { code: "J1885", label: "ketorolac (Toradol) drug supply, per 15 mg", re: /\b(toradol|ketorolac)\b.*\b(im|given|administered|mg)\b/i },
   { code: "J0696", label: "ceftriaxone (Rocephin) drug supply, per 250 mg", re: /\b(rocephin|ceftriaxone)\b.*\b(im|given|administered|mg)\b/i },
   { code: "J1100", label: "dexamethasone (Decadron) drug supply, per 1 mg", re: /\b(decadron|dexamethasone)\b.*\b(im|given|administered|mg)\b/i },
   { code: "94640", label: "nebulizer treatment", re: /\b(neb(ulizer)?|duoneb|albuterol neb)\b.*\b(treatment|given|administered|tx)\b|\bbreathing treatment\b/i, procedure: true },
-  { code: "73610", label: "ankle x-ray, 3+ views (confirm views)", re: /\bankle\b.*\b(x-?ray|xr|radiograph)|\b(x-?ray|xr|radiograph)\b.*\bankle\b/i, alt: ["73600"] },
-  { code: "73110", label: "wrist x-ray, 3+ views (confirm views)", re: /\bwrist\b.*\b(x-?ray|xr|radiograph)|\b(x-?ray|xr|radiograph)\b.*\bwrist\b/i, alt: ["73100"] },
-  { code: "71046", label: "chest x-ray, 2 views (confirm views)", re: /\bchest\b.*\b(x-?ray|xr|radiograph|cxr)|\bcxr\b/i, alt: ["71045"] },
+  { code: "73610", label: "ankle x-ray (code picked from the views documented)", choose: views("73600", "73600", "73610"), re: /\bankle\b.*\b(x-?ray|xr|radiograph)|\b(x-?ray|xr|radiograph)\b.*\bankle\b/i, alt: ["73600"] },
+  { code: "73110", label: "wrist x-ray (code picked from the views documented)", choose: views("73100", "73100", "73110"), re: /\bwrist\b.*\b(x-?ray|xr|radiograph)|\b(x-?ray|xr|radiograph)\b.*\bwrist\b/i, alt: ["73100"] },
+  { code: "71046", label: "chest x-ray (code picked from the views documented)", choose: (h) => views("71045", "71046", "71047")(h).replace("71047", /\b[3-9]\s*views?\b/i.test(h.join(" ")) ? "71047" : "71046"), re: /\bchest\b.*\b(x-?ray|xr|radiograph|cxr)|\bcxr\b/i, alt: ["71045"] },
   { code: "29125", label: "short arm splint", re: /\b(short arm|forearm|wrist|volar)\b.*\bsplint/i, alt: ["29105", "29126"], procedure: true },
   { code: "29515", label: "short leg splint", re: /\b(short leg|ankle|posterior leg)\b.*\bsplint/i, alt: ["29505"], procedure: true },
-  { code: "12001", label: "simple laceration repair, 2.5 cm or less (confirm length and site)", re: /\b(laceration)\b.*\b(repair|sutur|closed|steri|dermabond|staple)|\b(sutured|sutures placed)\b/i, alt: ["12002", "12004", "12011", "12013", "12031", "12032", "12051"], procedure: true },
+  { code: "12001", label: "simple laceration repair (code picked from the documented length; confirm site)", choose: repairCode, re: /\b(laceration)\b.*\b(repair|sutur|closed|steri|dermabond|staple)|\b(sutured|sutures placed)\b/i, alt: ["12002", "12004", "12011", "12013", "12031", "12032", "12051"], procedure: true },
   { code: "10060", label: "abscess incision and drainage", re: /\b(i&d|i ?& ?d|incision and drainage)\b/i, procedure: true },
 ];
 
@@ -169,7 +237,7 @@ export function precheckVisit(v: Visit): VisitResult {
   const billedBase = v.billed.map(base);
   const flags: Flag[] = [];
 
-  const p = problemsLevel(v.note, sents), d = dataLevel(sents), r = riskLevel(sents);
+  const p = problemsLevel(v.note, sents, v.diagnoses), d = dataLevel(sents, billedBase), r = riskLevel(sents);
   const level = mdmLevel(p.level, d.level, r.level);
   const mdmCode: string = EM[v.patient_type][level];
 
@@ -197,7 +265,8 @@ export function precheckVisit(v: Visit): VisitResult {
     if (!hit.length) continue;
     const billedAlready = [a.code, ...(a.alt ?? [])].some((c) => billedBase.includes(c));
     if (a.procedure) procedureFound = true;
-    if (!billedAlready) flags.push({ type: "missed_addon", code: a.code, message: `Documented but not billed: ${a.label}.`, evidence: hit.slice(0, 1) });
+    const code = a.choose ? a.choose(hit, v.note) : a.code;
+    if (!billedAlready) flags.push({ type: "missed_addon", code, message: `Documented but not billed: ${a.label}${code !== a.code ? ` (${code})` : ""}.`, evidence: hit.slice(0, 1) });
   }
   if (!procedureFound) procedureFound = billedBase.some((c) => ADDONS.some((a) => a.procedure && (a.code === c || a.alt?.includes(c))));
 
