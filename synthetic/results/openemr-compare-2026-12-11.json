@@ -1,0 +1,970 @@
+{
+ "summary": {
+  "claims_loaded": 75,
+  "clean": 25,
+  "clean_with_no_openemr_error": 25,
+  "clean_openemr_837_valid_in_pyx12": 25,
+  "by_seeded_rule": {
+   "dob_after_dos": {
+    "seeded": 3,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 3
+   },
+   "duplicate_line": {
+    "seeded": 1,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 1
+   },
+   "dx_not_supported": {
+    "seeded": 14,
+    "openemr": 2,
+    "openemr_or_pyx12": 2,
+    "checker": 14
+   },
+   "dx_pointer_invalid": {
+    "seeded": 5,
+    "openemr": 5,
+    "openemr_or_pyx12": 5,
+    "checker": 5
+   },
+   "icd10_format": {
+    "seeded": 1,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 1
+   },
+   "invalid_npi": {
+    "seeded": 3,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 3
+   },
+   "missing_demographics": {
+    "seeded": 3,
+    "openemr": 1,
+    "openemr_or_pyx12": 1,
+    "checker": 3
+   },
+   "missing_member_id": {
+    "seeded": 1,
+    "openemr": 1,
+    "openemr_or_pyx12": 1,
+    "checker": 1
+   },
+   "missing_npi": {
+    "seeded": 3,
+    "openemr": 3,
+    "openemr_or_pyx12": 3,
+    "checker": 3
+   },
+   "missing_taxonomy": {
+    "seeded": 3,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 3
+   },
+   "mod25_non_em": {
+    "seeded": 3,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 3
+   },
+   "mue_exceeded": {
+    "seeded": 2,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 2
+   },
+   "no_charges": {
+    "seeded": 1,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 1
+   },
+   "pos_invalid": {
+    "seeded": 5,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 5
+   },
+   "timely_filing": {
+    "seeded": 2,
+    "openemr": 0,
+    "openemr_or_pyx12": 0,
+    "checker": 2
+   },
+   "total_mismatch": {
+    "seeded": 3,
+    "openemr": 1,
+    "openemr_or_pyx12": 1,
+    "checker": 3
+   },
+   "zip_invalid": {
+    "seeded": 2,
+    "openemr": 2,
+    "openemr_or_pyx12": 2,
+    "checker": 2
+   }
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "SYN-2026-000002",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000004",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000006",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000010",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000020",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000022",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000027",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000030",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000033",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000037",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000038",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000041",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000044",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000047",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000057",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000059",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000064",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000065",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000066",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000074",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000076",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000083",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000088",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000099",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000100",
+   "seeded": [],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": []
+  },
+  {
+   "claim_id": "SYN-2026-000001",
+   "seeded": [
+    "claim_error:missing_npi"
+   ],
+   "openemr_errors": [
+    "Skipping 2310B because SPECIMEN-DR51,PRIYA has invalid NPI."
+   ],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:missing_npi"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000003",
+   "seeded": [
+    "claim_error:dx_pointer_invalid",
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [
+    "Procedure 'J1885' is not justified!"
+   ],
+   "pyx12_valid_on_openemr_837": false,
+   "pyx12_errors": [
+    "SEG:SEG_8_has_data_element_errors",
+    "SV107"
+   ],
+   "checker": [
+    "claim_error:dx_not_supported",
+    "claim_error:dx_pointer_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000009",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000011",
+   "seeded": [
+    "claim_error:dx_not_supported",
+    "claim_error:missing_demographics"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported",
+    "claim_error:missing_demographics"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000012",
+   "seeded": [
+    "claim_error:invalid_npi"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:invalid_npi"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000013",
+   "seeded": [
+    "claim_error:pos_invalid"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:pos_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000015",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000017",
+   "seeded": [
+    "claim_error:zip_invalid",
+    "claim_error:total_mismatch"
+   ],
+   "openemr_errors": [
+    "Patient zip is not 5 or 9 digits."
+   ],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:total_mismatch",
+    "claim_error:zip_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000018",
+   "seeded": [
+    "claim_error:missing_member_id",
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [
+    "Missing policy number."
+   ],
+   "pyx12_valid_on_openemr_837": false,
+   "pyx12_errors": [
+    "NM109",
+    "SEG:SEG_8_has_data_element_errors"
+   ],
+   "checker": [
+    "claim_error:dx_not_supported",
+    "claim_error:missing_member_id"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000023",
+   "seeded": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "openemr_errors": [
+    "Procedure '87880' is not justified!"
+   ],
+   "pyx12_valid_on_openemr_837": false,
+   "pyx12_errors": [
+    "SEG:SEG_8_has_data_element_errors",
+    "SV107"
+   ],
+   "checker": [
+    "claim_error:dx_pointer_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000024",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000026",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000031",
+   "seeded": [
+    "claim_error:mod25_non_em"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:mod25_non_em"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000032",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000034",
+   "seeded": [
+    "claim_error:icd10_format"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:icd10_format"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000039",
+   "seeded": [
+    "claim_error:total_mismatch"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:total_mismatch"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000043",
+   "seeded": [
+    "claim_error:invalid_npi"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:invalid_npi"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000046",
+   "seeded": [
+    "claim_error:pos_invalid"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:pos_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000050",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000051",
+   "seeded": [
+    "claim_error:dob_after_dos"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dob_after_dos"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000052",
+   "seeded": [
+    "claim_error:zip_invalid"
+   ],
+   "openemr_errors": [
+    "Patient zip is not 5 or 9 digits."
+   ],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:zip_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000054",
+   "seeded": [
+    "claim_error:mue_exceeded"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:mue_exceeded"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000055",
+   "seeded": [
+    "claim_error:missing_demographics"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:missing_demographics"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000058",
+   "seeded": [
+    "claim_error:missing_npi"
+   ],
+   "openemr_errors": [
+    "Skipping 2310B because REPLICANT-DR29,QUINN has invalid NPI."
+   ],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:missing_npi"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000060",
+   "seeded": [
+    "claim_error:pos_invalid"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:pos_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000061",
+   "seeded": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "openemr_errors": [
+    "Procedure '99213' is not justified!"
+   ],
+   "pyx12_valid_on_openemr_837": false,
+   "pyx12_errors": [
+    "SEG:SEG_8_has_data_element_errors",
+    "SV107"
+   ],
+   "checker": [
+    "claim_error:dx_pointer_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000067",
+   "seeded": [
+    "claim_error:dob_after_dos"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dob_after_dos"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000068",
+   "seeded": [
+    "claim_error:invalid_npi"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:invalid_npi"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000069",
+   "seeded": [
+    "claim_error:no_charges"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:no_charges"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000071",
+   "seeded": [
+    "claim_error:missing_taxonomy"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:missing_taxonomy"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000072",
+   "seeded": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "openemr_errors": [
+    "Procedure '99214' is not justified!"
+   ],
+   "pyx12_valid_on_openemr_837": false,
+   "pyx12_errors": [
+    "SEG:SEG_3_mandatory_segment_missing",
+    "SEG:SEG_8_has_data_element_errors",
+    "SV107"
+   ],
+   "checker": [
+    "claim_error:dx_pointer_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000073",
+   "seeded": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "openemr_errors": [
+    "Procedure '87804' is not justified!"
+   ],
+   "pyx12_valid_on_openemr_837": false,
+   "pyx12_errors": [
+    "SEG:SEG_8_has_data_element_errors",
+    "SV107"
+   ],
+   "checker": [
+    "claim_error:dx_pointer_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000075",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000079",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000080",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000081",
+   "seeded": [
+    "claim_error:timely_filing"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:timely_filing"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000082",
+   "seeded": [
+    "claim_error:total_mismatch"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:total_mismatch"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000086",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000089",
+   "seeded": [
+    "claim_error:duplicate_line",
+    "claim_error:mue_exceeded"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:duplicate_line",
+    "claim_error:mue_exceeded"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000093",
+   "seeded": [
+    "claim_error:missing_demographics"
+   ],
+   "openemr_errors": [
+    "Missing insured city."
+   ],
+   "pyx12_valid_on_openemr_837": false,
+   "pyx12_errors": [
+    "N401",
+    "SEG:SEG_8_has_data_element_errors"
+   ],
+   "checker": [
+    "claim_error:missing_demographics"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000095",
+   "seeded": [
+    "claim_error:missing_taxonomy"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:missing_taxonomy"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000097",
+   "seeded": [
+    "claim_error:mod25_non_em"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:mod25_non_em"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000106",
+   "seeded": [
+    "claim_error:timely_filing"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:timely_filing"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000107",
+   "seeded": [
+    "claim_error:missing_npi"
+   ],
+   "openemr_errors": [
+    "Skipping 2310B because SPECIMEN-DR49,WREN has invalid NPI."
+   ],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:missing_npi"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000108",
+   "seeded": [
+    "claim_error:pos_invalid"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:pos_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000111",
+   "seeded": [
+    "claim_error:pos_invalid"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:pos_invalid"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000117",
+   "seeded": [
+    "claim_error:dx_not_supported"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dx_not_supported"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000118",
+   "seeded": [
+    "claim_error:mod25_non_em"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:mod25_non_em"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000121",
+   "seeded": [
+    "claim_error:missing_taxonomy"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:missing_taxonomy"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000122",
+   "seeded": [
+    "claim_error:dob_after_dos"
+   ],
+   "openemr_errors": [],
+   "pyx12_valid_on_openemr_837": true,
+   "pyx12_errors": [],
+   "checker": [
+    "claim_error:dob_after_dos"
+   ]
+  }
+ ]
+}

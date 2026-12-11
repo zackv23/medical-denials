@@ -1,0 +1,12 @@
+{
+  "_note": "TEST-ONLY table for scoring the NCCI/MUE engine on synthetic claims. The pairs and unit limits below are placeholders chosen for the test set, NOT the CMS values. For real use, load the quarterly CMS Practitioner PTP and MUE files (cms.gov, behind the AMA/ADA/AHA license) with loadNcciPtp() and loadMue() in src/claimcheck.ts.",
+  "ptp": [
+    ["12002", "12001", "1"], ["10060", "12001", "1"], ["73610", "73600", "0"], ["73110", "73100", "0"], ["71046", "71045", "0"], ["29515", "29125", "1"]
+  ],
+  "mue": {
+    "99202": 1, "99203": 1, "99204": 1, "99205": 1, "99212": 1, "99213": 1, "99214": 1, "99215": 1, "G0463": 1,
+    "87880": 2, "87804": 2, "87811": 1, "81002": 2, "81003": 2, "82962": 3, "83036": 1, "86308": 1, "93000": 3, "93010": 3,
+    "96372": 4, "J1885": 4, "J0696": 8, "J1100": 20, "94640": 2, "73600": 2, "73610": 2, "73110": 2, "71046": 2,
+    "29125": 1, "29515": 1, "12001": 1, "12002": 1, "10060": 1, "90715": 1, "90471": 1
+  }
+}

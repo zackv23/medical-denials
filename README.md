@@ -67,3 +67,8 @@ Catches the gap between the visit note and the claim before it goes out. Rules-b
 `POST /api/precheck` (logged in, HIPAA release signed) with `{ "visits": [{ "visit_id", "patient_type": "new"|"established", "billed": ["99213"], "note": "...", "minutes"?: 32 }] }`. Nothing is stored.
 
 Try it on made-up visits: `npm run test:precheck` (samples in `samples/precheck-visits-2026-11-27.json`).
+
+## Claim scrubber and synthetic test claims (2026-12-11)
+`src/claimcheck.ts` adds claim-level edits (CMS-1500/837P and UB-04/837I), Medicare medical-necessity rules and NCCI/MUE engines on top of the pre-check.
+`synthetic/` holds 1,000 made-up test claims with an answer key, rendered forms, screenshots, 837/835 test files and scores. See `synthetic/README.md`.
+`npm run test:synthetic` scores the checker against the answer key.
