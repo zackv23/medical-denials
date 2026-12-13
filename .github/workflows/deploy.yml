@@ -1,8 +1,9 @@
 name: Deploy to Cloudflare
 
+# Production deploys run in Cloudflare Workers Builds (trigger "Deploy default branch")
+# on every push to the default branch. This workflow is a manual fallback only and
+# needs the CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID repo secrets.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
