@@ -1,4 +1,4 @@
-# DenialOps (medical-denials) — notes for Claude sessions
+# Proclaim (medical-denials) — notes for Claude sessions
 
 ## Deployment state (2026-12-13)
 - Product name on all pages: Proclaim (Medical Care Protocol). Worker name stays `denialops`.
@@ -12,7 +12,7 @@
 - Branch deploy-full-app-2026-12-13. Smoke test (npm test against wrangler dev): 31/31 pass.
 
 ## Active build state (2026-12-11)
-- Default branch `wzv81/eager-hamilton-pecgbc` (no `main`). deploy.yml now runs on push to main or this default branch, and on workflow_dispatch. No PR CI checks.
+- Default branch `wzv81/eager-hamilton-pecgbc` (no `main`). Production deploy: Cloudflare Workers Builds trigger "Deploy default branch" (repo connection to zackv23/medical-denials) runs `npm run typecheck`, then D1 migrations --remote and `wrangler deploy` on every push to this branch. deploy.yml is manual (workflow_dispatch) only; it needs GitHub secrets that are not set. No PR CI checks.
 - PR #3 `precheck-first-check-2026-11-27`: first pre-check (src/precheck.ts). Waits on Zack's review.
 - Branch `synthetic-claims-2026-12-11` (stacked on PR #3): src/claimcheck.ts, precheck.ts refinements, eras.ts CARC map, synthetic/.
 - PR #1 (specialty support) also edits src/index.ts imports.

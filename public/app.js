@@ -45,7 +45,7 @@ async function me({ required = true } = {}) {
 }
 function nav(user, here) {
   const links = user
-    ? [["/dashboard.html", "Dashboard"], ["/upload.html", "Upload denials"], ["/integrations.html", "Integrations & AI"], ["/hipaa.html", "HIPAA form"], ["/billing.html", "Billing"], ["/account.html", "Account"]]
+    ? [["/dashboard.html", "Dashboard"], ["/upload.html", "Upload claims"], ["/integrations.html", "Integrations & AI"], ["/hipaa.html", "HIPAA form"], ["/billing.html", "Billing"], ["/account.html", "Account"]]
     : [["/protocol.html", "Protocol"], ["/#pricing", "Pricing"], ["/login.html", "Log in"]];
   document.getElementById("nav").innerHTML =
     `<a class="logo" href="/">Pro<b>claim</b></a><nav aria-label="Main">` +
