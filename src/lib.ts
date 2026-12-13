@@ -1,6 +1,6 @@
 export interface Env {
   DB: D1Database;
-  FILES: R2Bucket;
+  FILES?: R2Bucket;
   ASSETS: Fetcher;
   ENCRYPTION_KEY?: string;
 }
@@ -66,7 +66,7 @@ export const HIPAA_FORM_TEXT = `HIPAA AUTHORIZATION & BUSINESS ASSOCIATE AGREEME
 
 TEMPLATE — must be reviewed by your healthcare attorney before production use.
 
-1. Parties. The medical practice identified below (the "Covered Entity") engages DenialOps (the "Business Associate") to manage denied insurance claims on its behalf.
+1. Parties. The medical practice identified below (the "Covered Entity") engages Proclaim (the "Business Associate") to manage denied insurance claims on its behalf.
 
 2. Purpose and permitted uses. The Covered Entity authorizes the Business Associate to create, receive, maintain and transmit protected health information (PHI) solely to review denied claims, prepare and submit appeals and corrected claims, communicate with payers about payment, and track claim status. These are payment and health care operations activities under 45 CFR 164.506. PHI will not be sold, used for marketing, or used to train models for other customers.
 
