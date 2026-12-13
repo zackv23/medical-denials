@@ -12,7 +12,7 @@
 - Branch deploy-full-app-2026-12-13. Smoke test (npm test against wrangler dev): 31/31 pass.
 
 ## Active build state (2026-12-11)
-- Default branch `wzv81/eager-hamilton-pecgbc` (no `main`; deploy workflow runs only on `main`). No PR CI checks.
+- Default branch `wzv81/eager-hamilton-pecgbc` (no `main`). deploy.yml now runs on push to main or this default branch, and on workflow_dispatch. No PR CI checks.
 - PR #3 `precheck-first-check-2026-11-27`: first pre-check (src/precheck.ts). Waits on Zack's review.
 - Branch `synthetic-claims-2026-12-11` (stacked on PR #3): src/claimcheck.ts, precheck.ts refinements, eras.ts CARC map, synthetic/.
 - PR #1 (specialty support) also edits src/index.ts imports.
