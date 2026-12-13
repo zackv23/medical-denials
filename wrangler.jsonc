@@ -15,7 +15,7 @@
       "binding": "DB",
       "database_name": "denialops",
       // Replace with the id printed by: npx wrangler d1 create denialops
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "7e8ef4aa-75ac-4321-b903-ace2d1e07016",
       "migrations_dir": "migrations"
     }
   ],
