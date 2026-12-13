@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billing — DenialOps</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header class="top"><div class="wrap" id="nav"></div></header>
+<main class="wrap" style="max-width:720px;padding-top:24px;padding-bottom:40px"><h1>Billing</h1>
+<div class="msg" id="note" hidden role="status"></div>
+<div class="card"><h2>How you're billed</h2>
+<p>You pay only on denials we work: <strong>3%</strong> of denied pre-authorization claims (CARC 15, 197, 198) and <strong>⅓</strong> of all other denied claims, metered monthly.
+Your sign-up bonus of <strong id="bonus"></strong> is applied as billing credit and matches fees dollar for dollar.</p>
+<p>Status: <strong id="st">…</strong><span id="pe"></span></p>
+<p id="un"></p>
+<div class="row"><button class="btn" id="sub" hidden>Start subscription</button><button class="btn ghost" id="portal" hidden>Manage billing</button></div>
+<div class="msg err" id="m" hidden role="alert"></div></div>
+</main><script src="/app.js"></script><script>
+(async()=>{const u=await me();if(!u)return;nav(u.user,"/billing.html");
+const q=new URLSearchParams(location.search).get("checkout");
+if(q==="success")show(note,"Thanks. Your subscription is starting; this page updates once Stripe confirms it.","ok");
+if(q==="cancel")show(note,"Checkout was cancelled. Nothing was charged.","ok");
+const b=await api("/api/billing");
+bonus.textContent=money(b.bonus_cents);
+const labels={none:"No subscription",active:"Active",trialing:"Trial",past_due:"Payment past due",canceled:"Cancelled",incomplete:"Incomplete",unpaid:"Unpaid"};
+st.textContent=b.enabled?(labels[b.status]||b.status):"Billing is not set up yet";
+if(b.current_period_end)pe.textContent=" · current period ends "+new Date(b.current_period_end).toLocaleDateString();
+if(b.unreported_usage.events)un.textContent=`${b.unreported_usage.events} denials (${money(b.unreported_usage.denied_cents)} denied) will be metered once your subscription is active.`;
+if(b.required&&!["active","trialing","past_due"].includes(b.status))show(m,"An active subscription is required before uploading denials or connecting an AI assistant.");
+const go=async path=>{try{const r=await api(path,{method:"POST"});location.href=r.url}catch(x){show(m,x.message)}};
+if(b.enabled&&!["active","trialing","past_due"].includes(b.status)){sub.hidden=false;sub.onclick=()=>go("/api/billing/checkout")}
+if(b.enabled&&b.has_customer){portal.hidden=false;portal.onclick=()=>go("/api/billing/portal")}
+})();
+</script></body></html>

@@ -3,6 +3,18 @@ export interface Env {
   FILES: R2Bucket;
   ASSETS: Fetcher;
   ENCRYPTION_KEY?: string;
+  // Clerk sign-in (see README "Sign-in (Clerk)")
+  CLERK_PUBLISHABLE_KEY?: string;   // pk_test_… / pk_live_… (not secret; served to the browser)
+  CLERK_SECRET_KEY?: string;        // sk_… — secret; used to read the user's email at onboarding
+  CLERK_JWT_KEY?: string;           // optional PEM public key for networkless token checks
+  CLERK_AUTHORIZED_PARTIES?: string; // optional comma-separated extra origins allowed in `azp`
+  ALLOW_PASSWORD_AUTH?: string;     // "true" keeps the legacy email/password routes on when Clerk is set
+  // Stripe billing (see README "Billing (Stripe)")
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  STRIPE_PRICE_PREAUTH?: string;
+  STRIPE_PRICE_OTHER?: string;
+  BILLING_REQUIRED?: string;        // "true" blocks uploads, ingest and MCP until a subscription is active
 }
 
 export const BONUS_DEADLINE = "2026-12-31";
