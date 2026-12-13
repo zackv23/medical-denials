@@ -1,7 +1,7 @@
 import { Hono, type Context } from "hono";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import {
-  type Env, BONUS_DEADLINE, CLAIM_STATUSES, FORM_VERSION, HIPAA_FORM_TEXT, bonusForDoctors,
+  type Env, BONUS_DEADLINE, CLAIM_STATUSES, FORM_VERSION, HIPAA_FORM_TEXT, SPECIALTIES, SPECIALTY_LABELS, bonusForDoctors,
   PREAUTH_CARCS, decryptJson, encryptJson, feesAndCredit, hashPassword, randomHex, safeEqual, sha256Hex, uid,
 } from "./lib";
 import { carcInfo, draftAppeal, looksLike835, parse835, parseCsv, type Denial } from "./eras";
@@ -14,7 +14,7 @@ import {
   hasActiveSubscription, stripeConfigured, verifyStripeSignature,
 } from "./billing";
 
-type Vars = { user: { id: string; email: string; name: string; practice_id: string; clerk_user_id: string | null }; practice: { id: string; name: string; doctor_count: number; bonus_cents: number }; clerk: ClerkClaims };
+type Vars = { user: { id: string; email: string; name: string; practice_id: string; clerk_user_id: string | null }; practice: { id: string; name: string; doctor_count: number; bonus_cents: number; specialty: string }; clerk: ClerkClaims };
 type C = Context<{ Bindings: Env; Variables: Vars }>;
 
 const app = new Hono<{ Bindings: Env; Variables: Vars }>();
@@ -55,7 +55,7 @@ async function startSession(c: C, userId: string) {
 
 const clerkEnabled = (env: Env) => !!(env.CLERK_PUBLISHABLE_KEY || env.CLERK_JWT_KEY);
 const passwordAuthEnabled = (env: Env) => !clerkEnabled(env) || env.ALLOW_PASSWORD_AUTH === "true";
-const USER_COLS = "u.id, u.email, u.name, u.practice_id, u.clerk_user_id, p.name pname, p.doctor_count, p.bonus_cents";
+const USER_COLS = "u.id, u.email, u.name, u.practice_id, u.clerk_user_id, p.name pname, p.doctor_count, p.bonus_cents, p.specialty";
 
 /** Clerk session token from `Authorization: Bearer <jwt>` or Clerk's `__session` cookie. */
 async function clerkClaims(c: C) {
@@ -78,7 +78,7 @@ const requireAuth = async (c: C, next: () => Promise<void>) => {
     if (!row) return c.json({ error: "onboarding_required" }, 403);
   }
   c.set("user", { id: row.id, email: row.email, name: row.name, practice_id: row.practice_id, clerk_user_id: row.clerk_user_id ?? null });
-  c.set("practice", { id: row.practice_id, name: row.pname, doctor_count: row.doctor_count, bonus_cents: row.bonus_cents });
+  c.set("practice", { id: row.practice_id, name: row.pname, doctor_count: row.doctor_count, bonus_cents: row.bonus_cents, specialty: row.specialty ?? "other" });
   await next();
 };
 
@@ -145,6 +145,7 @@ app.post("/api/auth/signup", async (c: C) => {
   const name = String(b.name ?? "").trim();
   const practiceName = String(b.practice_name ?? "").trim();
   const doctors = Math.floor(Number(b.doctor_count));
+  const specialty = (SPECIALTIES as readonly string[]).includes(String(b.specialty ?? "")) ? String(b.specialty) : "other";
   const pw = String(b.password ?? "");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return c.json({ error: "Enter a valid email." }, 400);
   if (!name || !practiceName) return c.json({ error: "Your name and practice name are required." }, 400);
@@ -153,7 +154,7 @@ app.post("/api/auth/signup", async (c: C) => {
   if (await c.env.DB.prepare("SELECT 1 x FROM users WHERE email=?").bind(email).first()) return c.json({ error: "An account with that email already exists." }, 409);
   const practiceId = uid(), userId = uid(), { hash, salt } = await hashPassword(pw);
   await c.env.DB.batch([
-    c.env.DB.prepare("INSERT INTO practices (id,name,doctor_count,bonus_cents) VALUES (?,?,?,?)").bind(practiceId, practiceName, doctors, bonusForDoctors(doctors)),
+    c.env.DB.prepare("INSERT INTO practices (id,name,doctor_count,bonus_cents,specialty) VALUES (?,?,?,?,?)").bind(practiceId, practiceName, doctors, bonusForDoctors(doctors), specialty),
     c.env.DB.prepare("INSERT INTO users (id,practice_id,email,name,password_hash,password_salt) VALUES (?,?,?,?,?,?)").bind(userId, practiceId, email, name, hash, salt),
   ]);
   await startSession(c, userId);
@@ -247,6 +248,7 @@ app.get("/api/summary", async (c: C) => {
     by_status: by.results,
     total_denied_cents: by.results.reduce((s, r) => s + r.cents, 0),
     recovered_cents: by.results.filter((r) => r.status === "paid").reduce((s, r) => s + r.cents, 0),
+    specialty: p.specialty, specialty_label: SPECIALTY_LABELS[p.specialty] ?? "General / Other",
     bonus_cents: p.bonus_cents, bonus_deadline: BONUS_DEADLINE,
     steps: [
       { key: "account", label: "Create your account", done: true, href: null },
@@ -286,7 +288,7 @@ app.patch("/api/claims/:id", async (c: C) => {
 });
 app.get("/api/claims/:id/appeal", async (c: C) => {
   const cl = await c.env.DB.prepare("SELECT * FROM claims WHERE id=? AND practice_id=?").bind(c.req.param("id"), c.get("practice").id).first<any>();
-  return cl ? c.json({ letter: draftAppeal(cl, c.get("practice").name) }) : c.json({ error: "not found" }, 404);
+  return cl ? c.json({ letter: draftAppeal(cl, c.get("practice").name, c.get("practice").specialty) }) : c.json({ error: "not found" }, 404);
 });
 
 // ---------- uploads ----------
@@ -357,11 +359,11 @@ app.all("/mcp", async (c: C) => {
   const tok = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   let row: any = null;
   if (tok.startsWith("dop_")) {
-    row = await c.env.DB.prepare("SELECT t.id, p.id pid, p.name pname FROM api_tokens t JOIN practices p ON p.id=t.practice_id WHERE t.token_hash=?").bind(await sha256Hex(tok)).first<any>();
+    row = await c.env.DB.prepare("SELECT t.id, p.id pid, p.name pname, p.specialty FROM api_tokens t JOIN practices p ON p.id=t.practice_id WHERE t.token_hash=?").bind(await sha256Hex(tok)).first<any>();
   } else if (tok && clerkEnabled(c.env)) {
     // A signed-in Clerk user's session token also works (e.g. a first-party MCP client).
     const claims = await verifyClerkToken(c.env, tok, new URL(c.req.url).origin);
-    if (claims) row = await c.env.DB.prepare("SELECT NULL id, p.id pid, p.name pname FROM users u JOIN practices p ON p.id=u.practice_id WHERE u.clerk_user_id=?").bind(claims.sub).first<any>();
+    if (claims) row = await c.env.DB.prepare("SELECT NULL id, p.id pid, p.name pname, p.specialty FROM users u JOIN practices p ON p.id=u.practice_id WHERE u.clerk_user_id=?").bind(claims.sub).first<any>();
   }
   if (!row) return c.json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Unauthorized: send 'Authorization: Bearer <token>'" } }, 401);
   const signed = await c.env.DB.prepare("SELECT 1 x FROM hipaa_forms WHERE practice_id=? AND form_version=?").bind(row.pid, FORM_VERSION).first();
@@ -370,7 +372,7 @@ app.all("/mcp", async (c: C) => {
   if (row.id) c.executionCtx.waitUntil(c.env.DB.prepare("UPDATE api_tokens SET last_used_at=datetime('now') WHERE id=?").bind(row.id).run());
   const body = await c.req.json<any>().catch(() => null);
   if (!body) return c.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
-  const out = await handleMcp(c.env, row.pid, row.pname, body);
+  const out = await handleMcp(c.env, row.pid, row.pname, body, row.specialty ?? "other");
   c.executionCtx.waitUntil(flushUsage(c.env, row.pid).catch((e) => console.error("flushUsage", e)));
   return out === null || (Array.isArray(out) && !out.length) ? new Response(null, { status: 202 }) : c.json(out);
 });
