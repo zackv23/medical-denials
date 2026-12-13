@@ -105,16 +105,17 @@ app.post("/api/onboard", async (c: C) => {
   const b = await c.req.json<any>().catch(() => ({}));
   const practiceName = String(b.practice_name ?? "").trim().slice(0, 200);
   const doctors = Math.floor(Number(b.doctor_count));
+  const specialty = (SPECIALTIES as readonly string[]).includes(String(b.specialty ?? "")) ? String(b.specialty) : "other";
   if (!practiceName) return c.json({ error: "Practice name is required." }, 400);
   if (!(doctors >= 1 && doctors <= 1000)) return c.json({ error: "Enter the number of doctors (1 or more)." }, 400);
   const profile = await clerkUserProfile(c.env, claims.sub).catch(() => null);
   const email = profile?.email || String(claims.email ?? "").toLowerCase() || `${claims.sub}@users.clerk`;
-  const name = String(b.name ?? "").trim().slice(0, 200) || profile?.name || email;
+  const name = String(b.name ?? "").trim().slice(0, 200) || profile?.name || String(claims.name ?? "").trim() || email;
   if (await c.env.DB.prepare("SELECT 1 x FROM users WHERE email=?").bind(email).first())
     return c.json({ error: "An account with that email already exists. Log in with your password, or contact support to link it." }, 409);
   const practiceId = uid(), userId = uid();
   await c.env.DB.batch([
-    c.env.DB.prepare("INSERT INTO practices (id,name,doctor_count,bonus_cents) VALUES (?,?,?,?)").bind(practiceId, practiceName, doctors, bonusForDoctors(doctors)),
+    c.env.DB.prepare("INSERT INTO practices (id,name,doctor_count,bonus_cents,specialty) VALUES (?,?,?,?,?)").bind(practiceId, practiceName, doctors, bonusForDoctors(doctors), specialty),
     c.env.DB.prepare("INSERT INTO users (id,practice_id,email,name,password_hash,password_salt,clerk_user_id) VALUES (?,?,?,?,'','',?)").bind(userId, practiceId, email, name, claims.sub),
   ]);
   await audit(c, practiceId, userId, "signup_clerk");

@@ -39,8 +39,8 @@ r = await call("/api/me", { token: jwt({ sub, iss: "https://evil.example" }) });
 r = await call("/api/me", { token: jwt({ sub, azp: "https://evil.example" }) }); ok("unknown azp rejected", r.status === 401, r);
 r = await call("/api/me", { token: tok.slice(0, -4) + "AAAA" }); ok("bad signature rejected", r.status === 401, r);
 r = await call("/api/me", { token: tok }); ok("valid token, no practice -> onboarding_required", r.status === 403 && r.j.error === "onboarding_required", r);
-r = await call("/api/onboard", { method: "POST", token: tok, body: { practice_name: "Clerk Clinic", doctor_count: 2, name: "Dr Clerk" } }); ok("onboard", r.status === 200, r);
-r = await call("/api/me", { token: tok }); ok("me via Clerk, $2,500 tier", r.j.practice?.bonus_cents === 250000 && r.j.user?.clerk_user_id === sub, r.j);
+r = await call("/api/onboard", { method: "POST", token: tok, body: { practice_name: "Clerk Clinic", doctor_count: 2, name: "Dr Clerk", specialty: "pediatrics" } }); ok("onboard", r.status === 200, r);
+r = await call("/api/me", { token: tok }); ok("me via Clerk, $2,500 tier", r.j.practice?.bonus_cents === 250000 && r.j.practice?.specialty === "pediatrics" && r.j.user?.clerk_user_id === sub, r.j);
 r = await call("/api/me", { headers: { cookie: `__session=${tok}` } }); ok("__session cookie works", r.status === 200, r);
 r = await call("/api/hipaa", { method: "POST", token: tok, body: { signer_name: "Dr Clerk", signer_title: "Owner", signature: "Dr Clerk", agree: true } }); ok("sign HIPAA", r.status === 200, r);
 
