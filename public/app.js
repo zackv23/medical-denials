@@ -38,7 +38,7 @@ function show(el, text, kind = "err") { el.className = "msg " + kind; el.textCon
 async function me({ required = true } = {}) {
   try { return await api("/api/me"); }
   catch (e) {
-    if (required && e.status === 401) location.href = "/login.html";
+    if (required && e.status === 401) location.href = "/login.html?next=" + encodeURIComponent(location.pathname + location.hash);
     if (required && e.status === 403 && e.data?.error === "onboarding_required") location.href = "/signup.html";
     return null;
   }
@@ -46,11 +46,14 @@ async function me({ required = true } = {}) {
 function nav(user, here) {
   const links = user
     ? [["/dashboard.html", "Dashboard"], ["/upload.html", "Upload denials"], ["/integrations.html", "Integrations & AI"], ["/hipaa.html", "HIPAA form"], ["/billing.html", "Billing"], ["/account.html", "Account"]]
-    : [["/#bonus", "Year-end bonus"], ["/login.html", "Log in"]];
+    : [["/protocol.html", "Protocol"], ["/#pricing", "Pricing"], ["/login.html", "Log in"]];
   document.getElementById("nav").innerHTML =
-    `<a class="logo" href="/">Denial<b>Ops</b></a><nav aria-label="Main">` +
+    `<a class="logo" href="/">Pro<b>claim</b></a><nav aria-label="Main">` +
     links.map(([h, t]) => `<a href="${h}" ${here === h ? 'aria-current="page"' : ""}>${t}</a>`).join("") + `</nav>` +
     (user ? `<button class="btn ghost sm" id="logout">Log out</button>` : `<a class="btn sm" href="/signup.html">Sign up</a>`);
   const lo = document.getElementById("logout");
   if (lo) lo.onclick = logout;
 }
+
+// Same-origin path from ?next= (used after login/signup).
+function nextPath(fallback) { const n = new URLSearchParams(location.search).get("next") || ""; return /^\/(?!\/)/.test(n) ? n : fallback; }

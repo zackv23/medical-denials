@@ -39,6 +39,12 @@ app.use("/api/*", async (c, next) => {
   await next();
 });
 
+// ---------- health ----------
+app.get("/api/health", async (c: C) => {
+  const db = await c.env.DB.prepare("SELECT COUNT(*) n FROM d1_migrations").first<any>().catch(() => null);
+  return c.json({ ok: !!db, service: "proclaim", database: db ? "ok" : "unreachable", migrations: db?.n ?? 0, file_storage: !!c.env.FILES, credential_encryption: !!c.env.ENCRYPTION_KEY, mcp_url: new URL("/mcp", c.req.url).toString() });
+});
+
 // ---------- auth ----------
 async function startSession(c: C, userId: string) {
   const token = randomHex(32);
@@ -178,10 +184,11 @@ app.delete("/api/account", async (c: C) => {
     if (!safeEqual(hash, row.password_hash)) return c.json({ error: "Incorrect password." }, 403);
   }
   // Remove stored files, then every row belonging to the practice (cascades).
+  const bucket = c.env.FILES;
   let cursor: string | undefined;
-  do {
-    const l = await c.env.FILES.list({ prefix: `${p.id}/`, cursor });
-    if (l.objects.length) await c.env.FILES.delete(l.objects.map((o) => o.key));
+  if (bucket) do {
+    const l = await bucket.list({ prefix: `${p.id}/`, cursor });
+    if (l.objects.length) await bucket.delete(l.objects.map((o) => o.key));
     cursor = l.truncated ? l.cursor : undefined;
   } while (cursor);
   await audit(c, null, null, "account_deleted", `practice ${p.id}`); // no PHI, no link to deleted rows
@@ -278,7 +285,7 @@ app.post("/api/uploads", async (c: C) => {
   const safeName = file.name.replace(/[^\w.\- ]/g, "_").slice(0, 120) || "upload";
   const key = `${p.id}/${fileId}/${safeName}`;
   const buf = await file.arrayBuffer();
-  await c.env.FILES.put(key, buf, { httpMetadata: { contentType: file.type || "application/octet-stream" } });
+  await c.env.FILES?.put(key, buf, { httpMetadata: { contentType: file.type || "application/octet-stream" } });
   let kind = "document", imported = 0, denials: Denial[] = [];
   const looksText = /\.(edi|835|txt|csv|x12)$/i.test(safeName) || file.type.startsWith("text/");
   if (looksText) {
@@ -286,7 +293,7 @@ app.post("/api/uploads", async (c: C) => {
     try {
       if (looksLike835(t)) { kind = "835"; denials = parse835(t); }
       else if (/\.csv$/i.test(safeName)) { kind = "csv"; denials = parseCsv(t); }
-    } catch (e: any) { await c.env.FILES.delete(key); return c.json({ error: e.message }, 400); }
+    } catch (e: any) { await c.env.FILES?.delete(key); return c.json({ error: e.message }, 400); }
   }
   await c.env.DB.prepare("INSERT INTO files (id,practice_id,r2_key,filename,content_type,size,kind) VALUES (?,?,?,?,?,?,?)")
     .bind(fileId, p.id, key, safeName, file.type || null, file.size, kind).run();
@@ -303,6 +310,7 @@ app.get("/api/files", async (c: C) =>
 app.get("/api/files/:id/download", async (c: C) => {
   const f = await c.env.DB.prepare("SELECT r2_key, filename, content_type FROM files WHERE id=? AND practice_id=?").bind(c.req.param("id"), c.get("practice").id).first<any>();
   if (!f) return c.json({ error: "not found" }, 404);
+  if (!c.env.FILES) return c.json({ error: "Original file storage is not enabled on this deployment; the claims it contained were imported." }, 404);
   const o = await c.env.FILES.get(f.r2_key);
   if (!o) return c.json({ error: "not found" }, 404);
   await audit(c, c.get("practice").id, c.get("user").id, "file_downloaded", c.req.param("id"));
