@@ -1,0 +1,8188 @@
+{
+ "files": [
+  "835-test-TSTLEP-2026-12-11.txt",
+  "835-test-TSTMCR-2026-12-11.txt",
+  "835-test-TSTPMH-2026-12-11.txt",
+  "835-test-TSTMMA-2026-12-11.txt",
+  "835-test-TSTMCD-2026-12-11.txt",
+  "835-test-TSTSAG-2026-12-11.txt"
+ ],
+ "stats": {
+  "claims": 1000,
+  "remits_files": 6,
+  "rejected_before_payer": 17,
+  "denied": 553,
+  "denied_flagged_first": 517,
+  "denied_unseen_by_design": 36,
+  "denied_dollars": 138718,
+  "denied_dollars_flagged_first": 130266,
+  "paid_clean_flagged": 0,
+  "by_carc": {
+   "4": {
+    "denials": 13,
+    "flagged_first": 13,
+    "category": "Modifier missing or wrong"
+   },
+   "5": {
+    "denials": 31,
+    "flagged_first": 31,
+    "category": "Place of service / bill type"
+   },
+   "16": {
+    "denials": 640,
+    "flagged_first": 640,
+    "category": "Coding / missing info"
+   },
+   "18": {
+    "denials": 8,
+    "flagged_first": 8,
+    "category": "Duplicate claim"
+   },
+   "22": {
+    "denials": 17,
+    "flagged_first": 0,
+    "category": "Coordination of benefits"
+   },
+   "27": {
+    "denials": 30,
+    "flagged_first": 0,
+    "category": "Eligibility (coverage ended)"
+   },
+   "29": {
+    "denials": 16,
+    "flagged_first": 16,
+    "category": "Timely filing"
+   },
+   "31": {
+    "denials": 51,
+    "flagged_first": 51,
+    "category": "Patient not identified"
+   },
+   "50": {
+    "denials": 64,
+    "flagged_first": 64,
+    "category": "Medical necessity"
+   },
+   "96": {
+    "denials": 12,
+    "flagged_first": 0,
+    "category": "Non-covered charge"
+   },
+   "97": {
+    "denials": 16,
+    "flagged_first": 16,
+    "category": "Bundling / inclusive"
+   },
+   "151": {
+    "denials": 21,
+    "flagged_first": 21,
+    "category": "Units over limit (MUE)"
+   },
+   "197": {
+    "denials": 8,
+    "flagged_first": 0,
+    "category": "Prior auth missing"
+   },
+   "236": {
+    "denials": 3,
+    "flagged_first": 3,
+    "category": "NCCI procedure pair"
+   }
+  },
+  "parser_unmapped_carcs": {},
+  "invisible_in_835": {
+   "under_coded_claims": 116,
+   "under_coded_charge": 7080,
+   "missed_addon_charge": 5326
+  },
+  "denied_not_flagged_and_not_by_design": []
+ },
+ "truth": {
+  "SYN-2026-000001": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000002": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000003": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 262
+  },
+  "SYN-2026-000004": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000005": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000006": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000007": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000008": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000009": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000010": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000011": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000012": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 302
+  },
+  "SYN-2026-000013": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000014": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 396
+  },
+  "SYN-2026-000015": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000016": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000017": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000018": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 300
+  },
+  "SYN-2026-000019": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000020": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000021": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 324
+  },
+  "SYN-2026-000022": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000023": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000024": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000025": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000026": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000027": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000028": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 531
+  },
+  "SYN-2026-000029": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000030": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000031": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 12
+  },
+  "SYN-2026-000032": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000033": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000034": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000035": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 68
+  },
+  "SYN-2026-000036": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000037": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000038": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000039": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000040": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000041": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000042": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 376
+  },
+  "SYN-2026-000043": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 370
+  },
+  "SYN-2026-000044": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000045": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000046": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 505
+  },
+  "SYN-2026-000047": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000048": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000049": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 324
+  },
+  "SYN-2026-000050": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000051": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 285
+  },
+  "SYN-2026-000052": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000053": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000054": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 75
+  },
+  "SYN-2026-000055": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000056": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 324
+  },
+  "SYN-2026-000057": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000058": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000059": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000060": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000061": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000062": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000063": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 630
+  },
+  "SYN-2026-000064": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000065": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000066": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000067": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 352
+  },
+  "SYN-2026-000068": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000069": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000070": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 693
+  },
+  "SYN-2026-000071": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000072": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000073": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000074": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000075": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000076": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000077": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 315
+  },
+  "SYN-2026-000078": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000079": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000080": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000081": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "29"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000082": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000083": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000084": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000085": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000086": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000087": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000088": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000089": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "18"
+   ],
+   "denied_dollars": 240
+  },
+  "SYN-2026-000090": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000091": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 630
+  },
+  "SYN-2026-000092": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000093": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000094": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000095": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 380
+  },
+  "SYN-2026-000096": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "no prior authorization",
+   "carcs": [
+    "197"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000097": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 45
+  },
+  "SYN-2026-000098": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 441
+  },
+  "SYN-2026-000099": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000100": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000101": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000102": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000103": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000104": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000105": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 432
+  },
+  "SYN-2026-000106": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "29"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000107": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000108": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 355
+  },
+  "SYN-2026-000109": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000110": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000111": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 355
+  },
+  "SYN-2026-000112": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000113": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000114": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000115": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000116": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000117": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000118": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 55
+  },
+  "SYN-2026-000119": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000120": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000121": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 250
+  },
+  "SYN-2026-000122": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000123": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000124": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000125": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000126": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000127": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000128": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000129": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000130": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000131": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 240
+  },
+  "SYN-2026-000132": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000133": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 684
+  },
+  "SYN-2026-000134": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000135": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000136": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000137": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000138": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000139": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000140": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000141": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000142": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000143": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000144": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000145": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000146": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000147": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000148": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 233
+  },
+  "SYN-2026-000149": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000150": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000151": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000152": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000153": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000154": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 378
+  },
+  "SYN-2026-000155": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000156": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000157": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 490
+  },
+  "SYN-2026-000158": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000159": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000160": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000161": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 720
+  },
+  "SYN-2026-000162": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 405
+  },
+  "SYN-2026-000163": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000164": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000165": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000166": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000167": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000168": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000169": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000170": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 415
+  },
+  "SYN-2026-000171": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000172": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000173": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000174": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000175": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000176": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000177": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000178": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000179": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "no prior authorization",
+   "carcs": [
+    "197"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000180": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000181": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 415
+  },
+  "SYN-2026-000182": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000183": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000184": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000185": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 423
+  },
+  "SYN-2026-000186": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 385
+  },
+  "SYN-2026-000187": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000188": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "18"
+   ],
+   "denied_dollars": 15
+  },
+  "SYN-2026-000189": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000190": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000191": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000192": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 271
+  },
+  "SYN-2026-000193": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000194": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000195": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000196": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 324
+  },
+  "SYN-2026-000197": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000198": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000199": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000200": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000201": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000202": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 350
+  },
+  "SYN-2026-000203": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000204": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000205": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151",
+    "50"
+   ],
+   "denied_dollars": 665
+  },
+  "SYN-2026-000206": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000207": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 108
+  },
+  "SYN-2026-000208": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000209": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000210": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 459
+  },
+  "SYN-2026-000211": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000212": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000213": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000214": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 345
+  },
+  "SYN-2026-000215": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000216": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000217": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000218": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000219": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000220": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000221": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000222": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000223": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 410
+  },
+  "SYN-2026-000224": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000225": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000226": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000227": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000228": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000229": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 302
+  },
+  "SYN-2026-000230": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000231": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000232": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000233": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000234": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 354
+  },
+  "SYN-2026-000235": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000236": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000237": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000238": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 882
+  },
+  "SYN-2026-000239": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000240": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000241": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 405
+  },
+  "SYN-2026-000242": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 380
+  },
+  "SYN-2026-000243": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000244": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000245": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000246": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000247": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000248": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000249": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 375
+  },
+  "SYN-2026-000250": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000251": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000252": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 396
+  },
+  "SYN-2026-000253": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000254": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000255": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000256": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000257": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000258": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000259": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000260": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000261": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000262": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000263": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000264": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 355
+  },
+  "SYN-2026-000265": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000266": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 499
+  },
+  "SYN-2026-000267": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000268": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 355
+  },
+  "SYN-2026-000269": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000270": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 200
+  },
+  "SYN-2026-000271": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000272": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000273": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000274": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000275": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000276": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000277": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000278": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 48
+  },
+  "SYN-2026-000279": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 302
+  },
+  "SYN-2026-000280": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000281": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000282": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000283": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000284": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000285": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000286": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000287": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000288": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000289": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000290": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 480
+  },
+  "SYN-2026-000291": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 440
+  },
+  "SYN-2026-000292": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000293": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000294": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000295": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000296": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "29"
+   ],
+   "denied_dollars": 245
+  },
+  "SYN-2026-000297": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 355
+  },
+  "SYN-2026-000298": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000299": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000300": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000301": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 409
+  },
+  "SYN-2026-000302": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000303": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 505
+  },
+  "SYN-2026-000304": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000305": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000306": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000307": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000308": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 378
+  },
+  "SYN-2026-000309": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 305
+  },
+  "SYN-2026-000310": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000311": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000312": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000313": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 205
+  },
+  "SYN-2026-000314": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000315": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 504
+  },
+  "SYN-2026-000316": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000317": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000318": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000319": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000320": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000321": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 105
+  },
+  "SYN-2026-000322": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000323": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000324": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000325": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000326": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000327": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000328": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000329": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 563
+  },
+  "SYN-2026-000330": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000331": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 325
+  },
+  "SYN-2026-000332": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000333": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 45
+  },
+  "SYN-2026-000334": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000335": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000336": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000337": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000338": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "29"
+   ],
+   "denied_dollars": 405
+  },
+  "SYN-2026-000339": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000340": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000341": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000342": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000343": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 545
+  },
+  "SYN-2026-000344": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000345": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000346": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000347": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "no prior authorization",
+   "carcs": [
+    "197"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000348": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000349": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000350": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 693
+  },
+  "SYN-2026-000351": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000352": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000353": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 385
+  },
+  "SYN-2026-000354": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 36
+  },
+  "SYN-2026-000355": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000356": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 263
+  },
+  "SYN-2026-000357": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000358": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000359": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000360": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000361": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000362": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000363": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000364": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 873
+  },
+  "SYN-2026-000365": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000366": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 245
+  },
+  "SYN-2026-000367": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000368": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000369": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000370": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 325
+  },
+  "SYN-2026-000371": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 288
+  },
+  "SYN-2026-000372": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000373": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000374": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000375": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000376": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 329
+  },
+  "SYN-2026-000377": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000378": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 513
+  },
+  "SYN-2026-000379": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000380": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000381": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000382": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000383": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000384": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000385": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000386": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 130
+  },
+  "SYN-2026-000387": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000388": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000389": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000390": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 187
+  },
+  "SYN-2026-000391": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 420
+  },
+  "SYN-2026-000392": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000393": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000394": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000395": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000396": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000397": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000398": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000399": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 585
+  },
+  "SYN-2026-000400": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000401": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000402": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000403": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000404": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000405": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 505
+  },
+  "SYN-2026-000406": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000407": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000408": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000409": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000410": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 15
+  },
+  "SYN-2026-000411": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000412": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000413": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 499
+  },
+  "SYN-2026-000414": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000415": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000416": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000417": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000418": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000419": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000420": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 324
+  },
+  "SYN-2026-000421": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 275
+  },
+  "SYN-2026-000422": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000423": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000424": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000425": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000426": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000427": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000428": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000429": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000430": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000431": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000432": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000433": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000434": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 315
+  },
+  "SYN-2026-000435": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 213
+  },
+  "SYN-2026-000436": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 130
+  },
+  "SYN-2026-000437": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000438": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000439": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "18"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000440": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000441": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 432
+  },
+  "SYN-2026-000442": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000443": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000444": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000445": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 435
+  },
+  "SYN-2026-000446": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000447": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000448": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000449": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000450": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000451": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000452": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000453": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000454": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000455": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000456": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000457": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 335
+  },
+  "SYN-2026-000458": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000459": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000460": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000461": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000462": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000463": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000464": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000465": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 295
+  },
+  "SYN-2026-000466": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000467": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000468": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000469": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 729
+  },
+  "SYN-2026-000470": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000471": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 313
+  },
+  "SYN-2026-000472": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 325
+  },
+  "SYN-2026-000473": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000474": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000475": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000476": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 68
+  },
+  "SYN-2026-000477": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 335
+  },
+  "SYN-2026-000478": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 360
+  },
+  "SYN-2026-000479": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000480": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 368
+  },
+  "SYN-2026-000481": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000482": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000483": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000484": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 285
+  },
+  "SYN-2026-000485": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000486": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000487": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000488": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000489": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000490": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 117
+  },
+  "SYN-2026-000491": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000492": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000493": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000494": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000495": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000496": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000497": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 783
+  },
+  "SYN-2026-000498": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000499": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000500": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000501": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000502": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000503": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "18"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000504": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000505": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000506": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000507": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000508": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000509": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000510": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000511": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 405
+  },
+  "SYN-2026-000512": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000513": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000514": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000515": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000516": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 400
+  },
+  "SYN-2026-000517": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000518": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 405
+  },
+  "SYN-2026-000519": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 285
+  },
+  "SYN-2026-000520": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000521": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 400
+  },
+  "SYN-2026-000522": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000523": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000524": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000525": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000526": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000527": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000528": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000529": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000530": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000531": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000532": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 342
+  },
+  "SYN-2026-000533": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000534": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000535": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000536": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000537": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 105
+  },
+  "SYN-2026-000538": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000539": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 819
+  },
+  "SYN-2026-000540": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000541": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000542": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000543": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000544": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000545": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000546": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 666
+  },
+  "SYN-2026-000547": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000548": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000549": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000550": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 370
+  },
+  "SYN-2026-000551": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000552": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 355
+  },
+  "SYN-2026-000553": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 639
+  },
+  "SYN-2026-000554": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 437
+  },
+  "SYN-2026-000555": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000556": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000557": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000558": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 185
+  },
+  "SYN-2026-000559": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000560": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 288
+  },
+  "SYN-2026-000561": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000562": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 325
+  },
+  "SYN-2026-000563": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000564": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000565": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 325
+  },
+  "SYN-2026-000566": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000567": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000568": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000569": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 300
+  },
+  "SYN-2026-000570": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 345
+  },
+  "SYN-2026-000571": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 114
+  },
+  "SYN-2026-000572": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000573": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000574": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000575": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000576": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000577": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000578": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97",
+    "50"
+   ],
+   "denied_dollars": 248
+  },
+  "SYN-2026-000579": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000580": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000581": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 324
+  },
+  "SYN-2026-000582": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000583": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000584": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000585": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000586": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000587": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000588": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000589": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 315
+  },
+  "SYN-2026-000590": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97",
+    "4"
+   ],
+   "denied_dollars": 250
+  },
+  "SYN-2026-000591": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000592": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000593": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000594": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000595": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 621
+  },
+  "SYN-2026-000596": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000597": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 215
+  },
+  "SYN-2026-000598": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000599": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000600": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000601": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 233
+  },
+  "SYN-2026-000602": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 576
+  },
+  "SYN-2026-000603": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000604": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 80
+  },
+  "SYN-2026-000605": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000606": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 380
+  },
+  "SYN-2026-000607": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000608": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000609": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 756
+  },
+  "SYN-2026-000610": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000611": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "18"
+   ],
+   "denied_dollars": 260
+  },
+  "SYN-2026-000612": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 475
+  },
+  "SYN-2026-000613": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000614": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000615": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000616": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000617": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000618": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000619": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000620": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000621": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000622": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000623": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000624": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000625": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000626": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000627": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000628": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000629": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000630": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000631": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000632": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000633": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000634": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000635": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000636": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000637": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 666
+  },
+  "SYN-2026-000638": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000639": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 295
+  },
+  "SYN-2026-000640": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000641": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000642": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000643": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000644": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 684
+  },
+  "SYN-2026-000645": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000646": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000647": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000648": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000649": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000650": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000651": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000652": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000653": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000654": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000655": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000656": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000657": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000658": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 576
+  },
+  "SYN-2026-000659": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 340
+  },
+  "SYN-2026-000660": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000661": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000662": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000663": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000664": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000665": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 477
+  },
+  "SYN-2026-000666": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000667": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000668": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000669": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000670": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000671": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000672": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000673": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000674": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000675": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000676": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000677": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000678": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000679": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 378
+  },
+  "SYN-2026-000680": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000681": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 325
+  },
+  "SYN-2026-000682": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000683": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000684": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000685": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000686": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000687": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000688": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000689": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000690": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000691": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000692": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000693": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000694": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000695": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000696": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000697": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000698": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000699": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000700": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000701": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 40
+  },
+  "SYN-2026-000702": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000703": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000704": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 405
+  },
+  "SYN-2026-000705": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000706": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000707": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 459
+  },
+  "SYN-2026-000708": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000709": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000710": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000711": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000712": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000713": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000714": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000715": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000716": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000717": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000718": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000719": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000720": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000721": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 342
+  },
+  "SYN-2026-000722": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000723": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000724": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000725": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 350
+  },
+  "SYN-2026-000726": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000727": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 400
+  },
+  "SYN-2026-000728": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 630
+  },
+  "SYN-2026-000729": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000730": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000731": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000732": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000733": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000734": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 159
+  },
+  "SYN-2026-000735": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 171
+  },
+  "SYN-2026-000736": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000737": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000738": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000739": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000740": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000741": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 342
+  },
+  "SYN-2026-000742": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 378
+  },
+  "SYN-2026-000743": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000744": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000745": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000746": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000747": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 375
+  },
+  "SYN-2026-000748": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 380
+  },
+  "SYN-2026-000749": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000750": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 80
+  },
+  "SYN-2026-000751": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000752": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000753": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 248
+  },
+  "SYN-2026-000754": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000755": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000756": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000757": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000758": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000759": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000760": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000761": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000762": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000763": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000764": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000765": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000766": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000767": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000768": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000769": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000770": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 585
+  },
+  "SYN-2026-000771": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000772": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 157
+  },
+  "SYN-2026-000773": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000774": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000775": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000776": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000777": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 536
+  },
+  "SYN-2026-000778": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000779": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000780": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000781": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000782": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000783": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 325
+  },
+  "SYN-2026-000784": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 585
+  },
+  "SYN-2026-000785": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "236"
+   ],
+   "denied_dollars": 96
+  },
+  "SYN-2026-000786": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000787": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000788": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000789": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000790": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000791": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 666
+  },
+  "SYN-2026-000792": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000793": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000794": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97",
+    "18"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000795": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000796": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000797": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000798": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 315
+  },
+  "SYN-2026-000799": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 385
+  },
+  "SYN-2026-000800": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000801": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000802": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000803": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000804": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 155
+  },
+  "SYN-2026-000805": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000806": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000807": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000808": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000809": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000810": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000811": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "no prior authorization",
+   "carcs": [
+    "197"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000812": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 400
+  },
+  "SYN-2026-000813": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000814": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "coverage ended before the date of service",
+   "carcs": [
+    "27"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000815": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "236",
+    "18"
+   ],
+   "denied_dollars": 183
+  },
+  "SYN-2026-000816": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "18"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000817": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 197
+  },
+  "SYN-2026-000818": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000819": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 536
+  },
+  "SYN-2026-000820": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000821": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 298
+  },
+  "SYN-2026-000822": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000823": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "236"
+   ],
+   "denied_dollars": 88
+  },
+  "SYN-2026-000824": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000825": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000826": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 342
+  },
+  "SYN-2026-000827": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "97",
+    "151"
+   ],
+   "denied_dollars": 565
+  },
+  "SYN-2026-000828": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000829": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000830": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000831": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000832": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000833": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 495
+  },
+  "SYN-2026-000834": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000835": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000836": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000837": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000838": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000839": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000840": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 261
+  },
+  "SYN-2026-000841": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 209
+  },
+  "SYN-2026-000842": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000843": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 60
+  },
+  "SYN-2026-000844": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000845": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000846": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000847": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000848": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000849": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000850": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000851": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000852": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000853": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000854": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000855": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000856": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000857": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000858": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000859": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000860": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 345
+  },
+  "SYN-2026-000861": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 499
+  },
+  "SYN-2026-000862": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000863": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 300
+  },
+  "SYN-2026-000864": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000865": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "29"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000866": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 222
+  },
+  "SYN-2026-000867": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "29"
+   ],
+   "denied_dollars": 355
+  },
+  "SYN-2026-000868": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 981
+  },
+  "SYN-2026-000869": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000870": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000871": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000872": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000873": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000874": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000875": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 513
+  },
+  "SYN-2026-000876": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000877": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000878": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 280
+  },
+  "SYN-2026-000879": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000880": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000881": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 38
+  },
+  "SYN-2026-000882": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000883": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 515
+  },
+  "SYN-2026-000884": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 65
+  },
+  "SYN-2026-000885": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000886": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 95
+  },
+  "SYN-2026-000887": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000888": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000889": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 729
+  },
+  "SYN-2026-000890": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000891": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000892": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000893": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000894": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000895": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000896": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 729
+  },
+  "SYN-2026-000897": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000898": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000899": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000900": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 197
+  },
+  "SYN-2026-000901": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000902": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000903": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000904": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000905": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000906": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000907": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000908": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000909": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000910": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 405
+  },
+  "SYN-2026-000911": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000912": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 455
+  },
+  "SYN-2026-000913": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000914": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000915": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000916": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000917": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 666
+  },
+  "SYN-2026-000918": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 630
+  },
+  "SYN-2026-000919": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000920": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000921": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000922": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000923": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000924": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000925": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000926": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000927": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "not a covered benefit",
+   "carcs": [
+    "96"
+   ],
+   "denied_dollars": 302
+  },
+  "SYN-2026-000928": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000929": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000930": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000931": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 342
+  },
+  "SYN-2026-000932": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000933": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000934": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 120
+  },
+  "SYN-2026-000935": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "another payer is primary",
+   "carcs": [
+    "22"
+   ],
+   "denied_dollars": 180
+  },
+  "SYN-2026-000936": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000937": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000938": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 585
+  },
+  "SYN-2026-000939": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000940": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000941": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000942": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000943": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000944": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000945": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 342
+  },
+  "SYN-2026-000946": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000947": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000948": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-000949": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000950": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000951": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "50"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000952": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 1224
+  },
+  "SYN-2026-000953": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000954": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000955": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000956": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000957": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000958": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000959": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 378
+  },
+  "SYN-2026-000960": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000961": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000962": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000963": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "29"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000964": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 255
+  },
+  "SYN-2026-000965": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 160
+  },
+  "SYN-2026-000966": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 315
+  },
+  "SYN-2026-000967": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "5"
+   ],
+   "denied_dollars": 290
+  },
+  "SYN-2026-000968": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 147
+  },
+  "SYN-2026-000969": {
+   "denied": false,
+   "rejected_before_payer": true,
+   "carcs": []
+  },
+  "SYN-2026-000970": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 248
+  },
+  "SYN-2026-000971": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000972": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000973": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000974": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 110
+  },
+  "SYN-2026-000975": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 345
+  },
+  "SYN-2026-000976": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000977": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000978": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000979": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "97"
+   ],
+   "denied_dollars": 265
+  },
+  "SYN-2026-000980": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": "no prior authorization",
+   "carcs": [
+    "197"
+   ],
+   "denied_dollars": 324
+  },
+  "SYN-2026-000981": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "151"
+   ],
+   "denied_dollars": 140
+  },
+  "SYN-2026-000982": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "31"
+   ],
+   "denied_dollars": 385
+  },
+  "SYN-2026-000983": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000984": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000985": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000986": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 210
+  },
+  "SYN-2026-000987": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000988": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000989": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000990": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 190
+  },
+  "SYN-2026-000991": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 385
+  },
+  "SYN-2026-000992": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 225
+  },
+  "SYN-2026-000993": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000994": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000995": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  },
+  "SYN-2026-000996": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 175
+  },
+  "SYN-2026-000997": {
+   "denied": true,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [
+    "4"
+   ],
+   "denied_dollars": 55
+  },
+  "SYN-2026-000998": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 145
+  },
+  "SYN-2026-000999": {
+   "denied": true,
+   "fully_denied": true,
+   "unseen": null,
+   "carcs": [
+    "16"
+   ],
+   "denied_dollars": 320
+  },
+  "SYN-2026-001000": {
+   "denied": false,
+   "fully_denied": false,
+   "unseen": null,
+   "carcs": [],
+   "denied_dollars": 0
+  }
+ }
+}

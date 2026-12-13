@@ -7,6 +7,7 @@ import {
 import { carcInfo, draftAppeal, looksLike835, parse835, parseCsv, type Denial } from "./eras";
 import { importDenials } from "./claims";
 import { handleMcp } from "./mcp";
+import { precheckBatch, type Visit } from "./precheck";
 
 type Vars = { user: { id: string; email: string; name: string; practice_id: string }; practice: { id: string; name: string; doctor_count: number; bonus_cents: number } };
 type C = Context<{ Bindings: Env; Variables: Vars }>;
@@ -31,6 +32,12 @@ app.use("/api/*", async (c, next) => {
     if (origin && new URL(origin).host !== new URL(c.req.url).host && !machine) return c.json({ error: "cross-origin request blocked" }, 403);
   }
   await next();
+});
+
+// ---------- health ----------
+app.get("/api/health", async (c: C) => {
+  const db = await c.env.DB.prepare("SELECT COUNT(*) n FROM d1_migrations").first<any>().catch(() => null);
+  return c.json({ ok: !!db, service: "proclaim", database: db ? "ok" : "unreachable", migrations: db?.n ?? 0, file_storage: !!c.env.FILES, credential_encryption: !!c.env.ENCRYPTION_KEY, mcp_url: new URL("/mcp", c.req.url).toString() });
 });
 
 // ---------- auth ----------
@@ -120,6 +127,7 @@ app.use("/api/summary", requireAuth); app.use("/api/claims/*", requireAuth); app
 app.use("/api/uploads", requireAuth); app.use("/api/files/*", requireAuth); app.use("/api/files", requireAuth);
 app.use("/api/tokens/*", requireAuth); app.use("/api/tokens", requireAuth);
 app.use("/api/connections/*", requireAuth); app.use("/api/connections", requireAuth);
+app.use("/api/precheck", requireAuth);
 
 app.get("/api/me", async (c: C) => c.json({ user: c.get("user"), practice: c.get("practice"), hipaa_signed: await hipaaSigned(c), bonus_deadline: BONUS_DEADLINE }));
 
@@ -131,10 +139,11 @@ app.delete("/api/account", async (c: C) => {
   const { hash } = await hashPassword(String(b.password ?? ""), row.password_salt);
   if (!safeEqual(hash, row.password_hash)) return c.json({ error: "Incorrect password." }, 403);
   // Remove stored files, then every row belonging to the practice (cascades).
+  const bucket = c.env.FILES;
   let cursor: string | undefined;
-  do {
-    const l = await c.env.FILES.list({ prefix: `${p.id}/`, cursor });
-    if (l.objects.length) await c.env.FILES.delete(l.objects.map((o) => o.key));
+  if (bucket) do {
+    const l = await bucket.list({ prefix: `${p.id}/`, cursor });
+    if (l.objects.length) await bucket.delete(l.objects.map((o) => o.key));
     cursor = l.truncated ? l.cursor : undefined;
   } while (cursor);
   await audit(c, null, null, "account_deleted", `practice ${p.id}`); // no PHI, no link to deleted rows
@@ -228,7 +237,7 @@ app.post("/api/uploads", async (c: C) => {
   const safeName = file.name.replace(/[^\w.\- ]/g, "_").slice(0, 120) || "upload";
   const key = `${p.id}/${fileId}/${safeName}`;
   const buf = await file.arrayBuffer();
-  await c.env.FILES.put(key, buf, { httpMetadata: { contentType: file.type || "application/octet-stream" } });
+  await c.env.FILES?.put(key, buf, { httpMetadata: { contentType: file.type || "application/octet-stream" } });
   let kind = "document", imported = 0, denials: Denial[] = [];
   const looksText = /\.(edi|835|txt|csv|x12)$/i.test(safeName) || file.type.startsWith("text/");
   if (looksText) {
@@ -236,7 +245,7 @@ app.post("/api/uploads", async (c: C) => {
     try {
       if (looksLike835(t)) { kind = "835"; denials = parse835(t); }
       else if (/\.csv$/i.test(safeName)) { kind = "csv"; denials = parseCsv(t); }
-    } catch (e: any) { await c.env.FILES.delete(key); return c.json({ error: e.message }, 400); }
+    } catch (e: any) { await c.env.FILES?.delete(key); return c.json({ error: e.message }, 400); }
   }
   await c.env.DB.prepare("INSERT INTO files (id,practice_id,r2_key,filename,content_type,size,kind) VALUES (?,?,?,?,?,?,?)")
     .bind(fileId, p.id, key, safeName, file.type || null, file.size, kind).run();
@@ -252,6 +261,7 @@ app.get("/api/files", async (c: C) =>
 app.get("/api/files/:id/download", async (c: C) => {
   const f = await c.env.DB.prepare("SELECT r2_key, filename, content_type FROM files WHERE id=? AND practice_id=?").bind(c.req.param("id"), c.get("practice").id).first<any>();
   if (!f) return c.json({ error: "not found" }, 404);
+  if (!c.env.FILES) return c.json({ error: "Original file storage is not enabled on this deployment; the claims it contained were imported." }, 404);
   const o = await c.env.FILES.get(f.r2_key);
   if (!o) return c.json({ error: "not found" }, 404);
   await audit(c, c.get("practice").id, c.get("user").id, "file_downloaded", c.req.param("id"));
@@ -364,6 +374,21 @@ app.post("/api/ingest", async (c: C) => {
   const n = await importDenials(c.env, conn.practice_id, denials, "ingest", null);
   await c.env.DB.prepare("UPDATE connections SET status='connected', updated_at=datetime('now') WHERE id=?").bind(conn.id).run();
   return c.json({ ok: true, claims_imported: n });
+});
+
+// ---------- pre-submission check (visit level vs note, missed add-ons, modifier 25) ----------
+// Visit notes are PHI, so the HIPAA release must be signed first. Nothing is stored; suggestions only.
+app.post("/api/precheck", async (c: C) => {
+  if (!(await hipaaSigned(c))) return c.json({ error: "sign the HIPAA release first" }, 409);
+  const body = await c.req.json().catch(() => null);
+  const visits: Visit[] = Array.isArray(body) ? body : body?.visits;
+  if (!Array.isArray(visits) || !visits.length) return c.json({ error: "send { visits: [...] }" }, 400);
+  if (visits.length > 500) return c.json({ error: "max 500 visits per request" }, 400);
+  const bad = visits.find((v) => !v || typeof v.visit_id !== "string" || typeof v.note !== "string" || !Array.isArray(v.billed) || !["new", "established"].includes(v.patient_type));
+  if (bad) return c.json({ error: "each visit needs visit_id, patient_type (new|established), billed [codes] and note" }, 400);
+  const out = precheckBatch(visits);
+  await audit(c, c.get("practice").id, c.get("user").id, "precheck", `${out.visits} visits, ${out.visits_flagged} flagged`);
+  return c.json(out);
 });
 
 app.notFound((c) => (c.req.path.startsWith("/api/") ? c.json({ error: "not found" }, 404) : c.env.ASSETS.fetch(c.req.raw)));

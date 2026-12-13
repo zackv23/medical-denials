@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Integrations &amp; AI — DenialOps</title><link rel="stylesheet" href="/styles.css"></head><body>
+<title>Integrations &amp; AI — Proclaim</title><link rel="stylesheet" href="/styles.css"></head><body>
 <header class="top"><div class="wrap" id="nav"></div></header>
 <main class="wrap" style="max-width:900px;padding-top:24px;padding-bottom:40px">
 <h1>EZ Quick Connect</h1>
@@ -9,7 +9,7 @@
 <div id="created" class="card" hidden style="margin-top:16px"></div>
 <h2 style="margin-top:28px">Your connections</h2><div class="card tbl"><table><thead><tr><th>System</th><th>Type</th><th>Status</th><th>Link expires</th><th></th></tr></thead><tbody id="cons"></tbody></table></div>
 <h2 id="mcp" style="margin-top:36px">Connect an AI assistant (MCP)</h2>
-<p>Create a token, then add DenialOps as a remote MCP server (Streamable HTTP) in Claude or any MCP client. The token grants access to your practice's claims — treat it like a password.</p>
+<p>Create a token, then add Proclaim as a remote MCP server (Streamable HTTP) in Claude or any MCP client. The token grants access to your practice's claims — treat it like a password.</p>
 <div class="card"><div class="row"><input id="tname" placeholder="Name, e.g. Claude" style="max-width:260px"><button class="btn" id="mk">Create token</button></div>
 <div id="tokout" hidden style="margin-top:12px"></div><div class="tbl"><table><thead><tr><th>Name</th><th>Prefix</th><th>Last used</th><th></th></tr></thead><tbody id="toks"></tbody></table></div></div>
 </main><script src="/app.js"></script><script>
@@ -23,7 +23,7 @@ cons.onclick=async e=>{if(e.target.dataset.r){panel(await api(`/api/connections/
  if(e.target.dataset.d&&confirm("Remove this connection? Its link and ingest key stop working.")){await api("/api/connections/"+e.target.dataset.d,{method:"DELETE"});lc()}};
 async function lt(){const r=await api("/api/tokens");toks.innerHTML=r.tokens.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.token_prefix)}…</td><td>${esc(t.last_used_at||"never")}</td><td><button class="btn ghost sm" data-t="${esc(t.id)}">Revoke</button></td></tr>`).join("")}
 mk.onclick=async()=>{const r=await api("/api/tokens",{method:"POST",body:{name:tname.value}});tokout.hidden=false;
- tokout.innerHTML=`<p><strong>Copy now — shown once.</strong></p><pre>${esc(r.token)}</pre><p>Claude Code:</p><pre>claude mcp add --transport http denialops ${esc(r.mcp_url)} --header "Authorization: Bearer ${esc(r.token)}"</pre>`;lt()};
+ tokout.innerHTML=`<p><strong>Copy now — shown once.</strong></p><pre>${esc(r.token)}</pre><p>Claude Code:</p><pre>claude mcp add --transport http proclaim ${esc(r.mcp_url)} --header "Authorization: Bearer ${esc(r.token)}"</pre>`;lt()};
 toks.onclick=async e=>{if(e.target.dataset.t){await api("/api/tokens/"+e.target.dataset.t,{method:"DELETE"});lt()}};
 lc();lt()})();
 </script></body></html>

@@ -7,6 +7,17 @@ export const CARC_MAP: Record<string, { category: string; action: string }> = {
   "96": { category: "Non-covered charge", action: "Verify the benefit plan/fee schedule; bill the patient only if a valid ABN is on file." },
   "97": { category: "Bundling / inclusive", action: "Check NCCI edits; append a modifier if a separate site/session, otherwise write off per contract." },
   "197": { category: "Prior auth missing", action: "Check the retro-auth window (often 14–30 days) or attach the approved authorization number." },
+  // Added 2026-12-11 after the synthetic 835 test: these came back as "Other denial".
+  "4": { category: "Modifier missing or wrong", action: "Fix the modifier (e.g. QW on a CLIA-waived test, 25 only on E/M) and resubmit a corrected claim." },
+  "5": { category: "Place of service / bill type", action: "Correct the place of service or type of bill to match where the service happened and resubmit." },
+  "22": { category: "Coordination of benefits", action: "Bill the primary payer first, then send this payer the primary's EOB/835." },
+  "27": { category: "Eligibility (coverage ended)", action: "Re-verify eligibility for the date of service; bill the active plan or the patient." },
+  "31": { category: "Patient not identified", action: "Check the member ID, name and birth date against the insurance card and resubmit." },
+  "146": { category: "Invalid diagnosis", action: "Use a valid ICD-10-CM code for the date of service with all required characters and resubmit." },
+  "151": { category: "Units over limit (MUE)", action: "Check the MUE limit and the documented units; appeal with records if the units were medically necessary." },
+  "181": { category: "Invalid procedure code", action: "Use a code valid on the date of service and resubmit." },
+  "236": { category: "NCCI procedure pair", action: "Check the NCCI edit; add 59/XE/XS/XP/XU only if the services were truly separate, otherwise write off." },
+  "B7": { category: "Provider not certified (CLIA)", action: "Confirm the CLIA certificate on file and the QW modifier for waived tests." },
 };
 // Expected contractual adjustments are not denials.
 const CONTRACTUAL = new Set(["45", "253", "2", "3", "1"]);

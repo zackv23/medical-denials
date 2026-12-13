@@ -1,0 +1,283 @@
+{
+ "label": "holdout-after-2026-12-11",
+ "mode": "claimcheck",
+ "claims": 1000,
+ "exact_match": 1000,
+ "exact_match_pct": 100,
+ "clean_claims_passed": "287/287",
+ "error_claims_caught": "713/713",
+ "overall": {
+  "tp": 915,
+  "fp": 0,
+  "fn": 0,
+  "precision": 100,
+  "recall": 100
+ },
+ "by_check": [
+  {
+   "check": "claim_error:code_pair",
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:dob_after_dos",
+   "tp": 29,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:duplicate_line",
+   "tp": 9,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:dx_not_supported",
+   "tp": 60,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:dx_pointer_invalid",
+   "tp": 39,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:icd10_format",
+   "tp": 33,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:icd10_missing_7th",
+   "tp": 9,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:invalid_npi",
+   "tp": 58,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:invalid_rev_code",
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:invalid_tob",
+   "tp": 14,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_demographics",
+   "tp": 27,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_hcpcs",
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_member_id",
+   "tp": 46,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_ndc",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_npi",
+   "tp": 22,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_patient_status",
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_payer_id",
+   "tp": 14,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_qw",
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_reason_dx",
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:missing_taxonomy",
+   "tp": 18,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:mod25_non_em",
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:mue_exceeded",
+   "tp": 49,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:ncci_ptp",
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:no_charges",
+   "tp": 20,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:pos_invalid",
+   "tp": 28,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:statement_dates",
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:timely_filing",
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:total_mismatch",
+   "tp": 44,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "claim_error:zip_invalid",
+   "tp": 24,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "missed_addon",
+   "tp": 78,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "missing_modifier",
+   "tp": 22,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "over_coded",
+   "tp": 90,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "under_coded",
+   "tp": 111,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  }
+ ],
+ "misses": []
+}

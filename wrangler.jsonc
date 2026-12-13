@@ -14,13 +14,13 @@
     {
       "binding": "DB",
       "database_name": "denialops",
-      // Replace with the id printed by: npx wrangler d1 create denialops
       "database_id": "7e8ef4aa-75ac-4321-b903-ace2d1e07016",
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [
-    { "binding": "FILES", "bucket_name": "denialops-files" }
-  ],
+  // R2 is optional. Once R2 is enabled on the Cloudflare account, create the bucket
+  // (npx wrangler r2 bucket create denialops-files) and add:
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "denialops-files" }],
+  // Without it, uploads are still parsed and imported; the original file is not kept.
   "observability": { "enabled": true }
 }

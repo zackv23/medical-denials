@@ -1,0 +1,5803 @@
+{
+ "label": "holdout-before-2026-12-11",
+ "mode": "precheck-only",
+ "claims": 1000,
+ "exact_match": 381,
+ "exact_match_pct": 38.1,
+ "clean_claims_passed": "234/287",
+ "error_claims_caught": "234/713",
+ "overall": {
+  "tp": 252,
+  "fp": 165,
+  "fn": 663,
+  "precision": 60.4,
+  "recall": 27.5
+ },
+ "by_check": [
+  {
+   "check": "claim_error:code_pair",
+   "tp": 0,
+   "fp": 0,
+   "fn": 3,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:dob_after_dos",
+   "tp": 0,
+   "fp": 0,
+   "fn": 29,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:duplicate_line",
+   "tp": 0,
+   "fp": 0,
+   "fn": 9,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:dx_not_supported",
+   "tp": 0,
+   "fp": 0,
+   "fn": 60,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:dx_pointer_invalid",
+   "tp": 0,
+   "fp": 0,
+   "fn": 39,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:icd10_format",
+   "tp": 0,
+   "fp": 0,
+   "fn": 33,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:icd10_missing_7th",
+   "tp": 0,
+   "fp": 0,
+   "fn": 9,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:invalid_npi",
+   "tp": 0,
+   "fp": 0,
+   "fn": 58,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:invalid_rev_code",
+   "tp": 0,
+   "fp": 0,
+   "fn": 12,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:invalid_tob",
+   "tp": 0,
+   "fp": 0,
+   "fn": 14,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_demographics",
+   "tp": 0,
+   "fp": 0,
+   "fn": 27,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_hcpcs",
+   "tp": 0,
+   "fp": 0,
+   "fn": 8,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_member_id",
+   "tp": 0,
+   "fp": 0,
+   "fn": 46,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_ndc",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_npi",
+   "tp": 0,
+   "fp": 0,
+   "fn": 22,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_patient_status",
+   "tp": 0,
+   "fp": 0,
+   "fn": 8,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_payer_id",
+   "tp": 0,
+   "fp": 0,
+   "fn": 14,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_qw",
+   "tp": 0,
+   "fp": 0,
+   "fn": 4,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_reason_dx",
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:missing_taxonomy",
+   "tp": 0,
+   "fp": 0,
+   "fn": 18,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:mod25_non_em",
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:mue_exceeded",
+   "tp": 0,
+   "fp": 0,
+   "fn": 49,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:ncci_ptp",
+   "tp": 0,
+   "fp": 0,
+   "fn": 5,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:no_charges",
+   "tp": 0,
+   "fp": 0,
+   "fn": 20,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:pos_invalid",
+   "tp": 0,
+   "fp": 0,
+   "fn": 28,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:statement_dates",
+   "tp": 0,
+   "fp": 0,
+   "fn": 6,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:timely_filing",
+   "tp": 0,
+   "fp": 0,
+   "fn": 4,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:total_mismatch",
+   "tp": 0,
+   "fp": 0,
+   "fn": 44,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "claim_error:zip_invalid",
+   "tp": 0,
+   "fp": 0,
+   "fn": 24,
+   "precision": null,
+   "recall": 0
+  },
+  {
+   "check": "missed_addon",
+   "tp": 74,
+   "fp": 2,
+   "fn": 4,
+   "precision": 97.4,
+   "recall": 94.9
+  },
+  {
+   "check": "missing_modifier",
+   "tp": 22,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  {
+   "check": "over_coded",
+   "tp": 67,
+   "fp": 28,
+   "fn": 23,
+   "precision": 70.5,
+   "recall": 74.4
+  },
+  {
+   "check": "under_coded",
+   "tp": 89,
+   "fp": 135,
+   "fn": 22,
+   "precision": 39.7,
+   "recall": 80.2
+  }
+ ],
+ "misses": [
+  {
+   "claim_id": "SYN-2026-000001",
+   "scenario": "otitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000004",
+   "scenario": "lipid_thyroid",
+   "want": [
+    "over_coded:99214"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000005",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_member_id",
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000008",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000011",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000013",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000014",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:total_mismatch",
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000015",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:no_charges",
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000016",
+   "scenario": "strep",
+   "want": [
+    "claim_error:mod25_non_em"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000017",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000018",
+   "scenario": "flu",
+   "want": [
+    "claim_error:no_charges",
+    "claim_error:duplicate_line",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000019",
+   "scenario": "chest_pain",
+   "want": [
+    "missed_addon:93000",
+    "claim_error:icd10_format"
+   ],
+   "got": [
+    "over_coded:99213",
+    "missed_addon:93000"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000021",
+   "scenario": "strep",
+   "want": [
+    "claim_error:missing_patient_status"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000023",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000024",
+   "scenario": "bronchitis",
+   "want": [
+    "over_coded:99203",
+    "claim_error:missing_demographics"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000025",
+   "scenario": "strep",
+   "want": [
+    "claim_error:duplicate_line",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000028",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:missing_patient_status"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000029",
+   "scenario": "covid",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000031",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000032",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000033",
+   "scenario": "dermatitis",
+   "want": [
+    "over_coded:99203",
+    "claim_error:zip_invalid"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000037",
+   "scenario": "pneumonia",
+   "want": [
+    "missed_addon:71046",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "missed_addon:71046"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000039",
+   "scenario": "strep",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000042",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000043",
+   "scenario": "strep",
+   "want": [
+    "missed_addon:87880",
+    "claim_error:no_charges"
+   ],
+   "got": [
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000044",
+   "scenario": "pyelo",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000045",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000049",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000053",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000054",
+   "scenario": "lipid_thyroid",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000057",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000058",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000059",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000060",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000061",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000062",
+   "scenario": "flu",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000063",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:missing_hcpcs"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000067",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000068",
+   "scenario": "dm_htn",
+   "want": [],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000070",
+   "scenario": "flu",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000071",
+   "scenario": "strep",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000074",
+   "scenario": "otitis",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000075",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000076",
+   "scenario": "cold",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000082",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000083",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000085",
+   "scenario": "laceration",
+   "want": [
+    "over_coded:99203",
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000086",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:icd10_format",
+    "claim_error:duplicate_line"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000087",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000089",
+   "scenario": "wrist",
+   "want": [
+    "missing_modifier:99213-25",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "missing_modifier:99213-25"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000090",
+   "scenario": "abscess",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000091",
+   "scenario": "strep",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000092",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:icd10_missing_7th",
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000096",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:icd10_format",
+    "claim_error:pos_invalid"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000097",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000098",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:statement_dates"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000100",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000102",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_demographics",
+    "claim_error:no_charges"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000106",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000107",
+   "scenario": "strep",
+   "want": [
+    "over_coded:99213"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000112",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:icd10_missing_7th",
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000116",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000117",
+   "scenario": "sinusitis",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000118",
+   "scenario": "flu",
+   "want": [
+    "over_coded:99213"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000119",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000121",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:mod25_non_em"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000122",
+   "scenario": "pneumonia",
+   "want": [
+    "under_coded:99214",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000125",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000126",
+   "scenario": "strep",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000127",
+   "scenario": "strep",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000128",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000130",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:total_mismatch",
+    "claim_error:mod25_non_em"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000133",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:invalid_tob",
+    "claim_error:missing_reason_dx"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000135",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000140",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:invalid_tob",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000141",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000142",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000143",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000145",
+   "scenario": "dm_htn",
+   "want": [],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000146",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000147",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:invalid_rev_code",
+    "claim_error:missing_hcpcs"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000148",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000149",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000151",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000152",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000154",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000157",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000158",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000163",
+   "scenario": "bronchitis",
+   "want": [
+    "over_coded:99203"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000164",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000165",
+   "scenario": "strep",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000167",
+   "scenario": "flu",
+   "want": [
+    "over_coded:99213",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000168",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000169",
+   "scenario": "cystitis",
+   "want": [
+    "over_coded:99203"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000170",
+   "scenario": "back_strain",
+   "want": [
+    "over_coded:99213",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000172",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000173",
+   "scenario": "cystitis",
+   "want": [
+    "missed_addon:81002"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:81002"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000174",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000175",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:dob_after_dos",
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000176",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000177",
+   "scenario": "flu",
+   "want": [
+    "under_coded:99215",
+    "claim_error:missing_qw"
+   ],
+   "got": [
+    "under_coded:99215"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000178",
+   "scenario": "back_strain",
+   "want": [
+    "over_coded:99203",
+    "claim_error:missing_demographics"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000179",
+   "scenario": "asthma",
+   "want": [
+    "over_coded:99214",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "over_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000180",
+   "scenario": "mono",
+   "want": [
+    "claim_error:missing_qw",
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000181",
+   "scenario": "abscess",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000182",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000183",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000184",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804",
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000185",
+   "scenario": "strep",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000186",
+   "scenario": "strep",
+   "want": [
+    "over_coded:99213"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000188",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000189",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000192",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000195",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000197",
+   "scenario": "flu",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000198",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:ncci_ptp"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000199",
+   "scenario": "flu",
+   "want": [
+    "claim_error:mod25_non_em"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000200",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:mue_exceeded",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000202",
+   "scenario": "asthma",
+   "want": [
+    "missed_addon:94640",
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "missed_addon:94640"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000203",
+   "scenario": "flu",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000204",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:dx_pointer_invalid",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000206",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000207",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000209",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000211",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:no_charges",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "over_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000213",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000214",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000216",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000220",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:mue_exceeded",
+    "claim_error:mod25_non_em"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000222",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000223",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000225",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000226",
+   "scenario": "ankle_sprain",
+   "want": [
+    "missed_addon:73600"
+   ],
+   "got": [
+    "missed_addon:73610"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000227",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000229",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000230",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000233",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000234",
+   "scenario": "cystitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:pos_invalid"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000236",
+   "scenario": "flu",
+   "want": [
+    "claim_error:duplicate_line",
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000237",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000238",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000240",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000241",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:ncci_ptp"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000242",
+   "scenario": "strep",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000243",
+   "scenario": "strep",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000244",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:missing_member_id",
+    "claim_error:ncci_ptp"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000245",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:statement_dates"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000246",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000247",
+   "scenario": "flu",
+   "want": [
+    "claim_error:total_mismatch",
+    "claim_error:icd10_format"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000248",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000251",
+   "scenario": "cellulitis",
+   "want": [
+    "under_coded:99203",
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000252",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:missing_reason_dx"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000253",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000255",
+   "scenario": "covid",
+   "want": [
+    "under_coded:99213",
+    "claim_error:duplicate_line",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000256",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000259",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:missing_payer_id",
+    "claim_error:timely_filing"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000261",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000262",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000263",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804"
+   ],
+   "got": [
+    "under_coded:99204",
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000264",
+   "scenario": "strep",
+   "want": [
+    "missed_addon:87880"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000265",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000266",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000268",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000270",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000271",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000272",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000273",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:missing_hcpcs"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000274",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000276",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000277",
+   "scenario": "strep",
+   "want": [
+    "missed_addon:87880",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000278",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:pos_invalid",
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000279",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000280",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000281",
+   "scenario": "flu",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000282",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000285",
+   "scenario": "bronchitis",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000286",
+   "scenario": "bronchitis",
+   "want": [
+    "under_coded:99213",
+    "missed_addon:71046"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:71046"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000287",
+   "scenario": "flu",
+   "want": [
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000288",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:invalid_npi",
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000289",
+   "scenario": "pyelo",
+   "want": [
+    "over_coded:99214",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "over_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000291",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000293",
+   "scenario": "covid",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000294",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000295",
+   "scenario": "sinusitis",
+   "want": [
+    "over_coded:99203",
+    "claim_error:no_charges"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000296",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_qw"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000297",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000298",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000299",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000301",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:missing_patient_status"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000303",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:missing_ndc"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000304",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000305",
+   "scenario": "cellulitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000306",
+   "scenario": "flu",
+   "want": [
+    "over_coded:99213",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000309",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000310",
+   "scenario": "cold",
+   "want": [
+    "over_coded:99212"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000311",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000313",
+   "scenario": "bronchitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:timely_filing"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000314",
+   "scenario": "flu",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000315",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000318",
+   "scenario": "flu",
+   "want": [
+    "under_coded:99203"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000319",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000320",
+   "scenario": "strep",
+   "want": [
+    "over_coded:99203"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000321",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000322",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000324",
+   "scenario": "cellulitis",
+   "want": [
+    "missing_modifier:99214-25",
+    "claim_error:timely_filing"
+   ],
+   "got": [
+    "missing_modifier:99214-25"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000325",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000326",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000328",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000329",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000330",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000332",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000333",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000334",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000335",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000336",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:mue_exceeded",
+    "claim_error:statement_dates"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000340",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000341",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000343",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:missing_hcpcs",
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000344",
+   "scenario": "cold",
+   "want": [
+    "over_coded:99212",
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000347",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000348",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:icd10_missing_7th"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000349",
+   "scenario": "abscess",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000350",
+   "scenario": "strep",
+   "want": [
+    "claim_error:missing_hcpcs"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000351",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:pos_invalid",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000354",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000355",
+   "scenario": "strep",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000356",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000357",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000359",
+   "scenario": "cold",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000361",
+   "scenario": "flu",
+   "want": [
+    "over_coded:99203"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000362",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000363",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:zip_invalid",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "over_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000365",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000370",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "missed_addon:87880",
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000371",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:missing_hcpcs",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000372",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000373",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000374",
+   "scenario": "wrist",
+   "want": [
+    "missed_addon:73110",
+    "claim_error:icd10_format"
+   ],
+   "got": [
+    "missed_addon:73110"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000375",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:missing_taxonomy"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000376",
+   "scenario": "cold",
+   "want": [],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000378",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000379",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000380",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:invalid_npi",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000382",
+   "scenario": "bronchitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000383",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000384",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000386",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000387",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000388",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000389",
+   "scenario": "ankle_sprain",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000390",
+   "scenario": "ankle_sprain",
+   "want": [
+    "under_coded:99213",
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000391",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "over_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000392",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:invalid_rev_code",
+    "claim_error:missing_reason_dx"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000393",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000394",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000395",
+   "scenario": "flu",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000397",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000399",
+   "scenario": "pyelo",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000402",
+   "scenario": "lipid_thyroid",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000403",
+   "scenario": "bronchitis",
+   "want": [
+    "over_coded:99203",
+    "claim_error:pos_invalid"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000407",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000408",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:dob_after_dos",
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000409",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:pos_invalid",
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000410",
+   "scenario": "cold",
+   "want": [
+    "claim_error:dx_pointer_invalid",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000411",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:mue_exceeded",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000413",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:missing_reason_dx",
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000416",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000417",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000418",
+   "scenario": "sinusitis",
+   "want": [
+    "under_coded:99203"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000420",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:missing_patient_status",
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000421",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000423",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000424",
+   "scenario": "otitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000425",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:icd10_missing_7th"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000426",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:mue_exceeded",
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000427",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:missing_reason_dx"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000428",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:missing_taxonomy"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000430",
+   "scenario": "strep",
+   "want": [
+    "missed_addon:87880"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000432",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000433",
+   "scenario": "cold",
+   "want": [],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000434",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000435",
+   "scenario": "chest_pain",
+   "want": [],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000438",
+   "scenario": "strep",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000440",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000443",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000444",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:icd10_missing_7th"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000445",
+   "scenario": "dm_htn",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000446",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000448",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:missing_reason_dx"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000450",
+   "scenario": "dm_htn",
+   "want": [],
+   "got": [
+    "over_coded:99202"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000451",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000452",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000453",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:ncci_ptp"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000454",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000455",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_reason_dx",
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000456",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000458",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:mod25_non_em"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000461",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000462",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000463",
+   "scenario": "conjunctivitis",
+   "want": [
+    "under_coded:99203",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000466",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000467",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000469",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000470",
+   "scenario": "back_strain",
+   "want": [
+    "under_coded:99203",
+    "claim_error:missing_demographics"
+   ],
+   "got": [
+    "under_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000471",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000476",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:missing_patient_status"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000477",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:code_pair"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000483",
+   "scenario": "cold",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000486",
+   "scenario": "strep",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000488",
+   "scenario": "lipid_thyroid",
+   "want": [],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000490",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000491",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000492",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dob_after_dos",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000495",
+   "scenario": "flu",
+   "want": [
+    "over_coded:99213",
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000497",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000498",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000501",
+   "scenario": "asthma",
+   "want": [
+    "under_coded:99204",
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000502",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000503",
+   "scenario": "pneumonia",
+   "want": [
+    "over_coded:99214",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "over_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000504",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:missing_member_id",
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000507",
+   "scenario": "flu",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000508",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000509",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000511",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000512",
+   "scenario": "asthma",
+   "want": [
+    "missed_addon:94640",
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "missed_addon:94640"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000513",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:dx_pointer_invalid",
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000515",
+   "scenario": "dm_htn",
+   "want": [
+    "over_coded:99214"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000516",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000517",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000518",
+   "scenario": "pyelo",
+   "want": [
+    "claim_error:statement_dates"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000520",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000521",
+   "scenario": "strep",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000524",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000525",
+   "scenario": "flu",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000526",
+   "scenario": "bronchitis",
+   "want": [
+    "missed_addon:71046"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:71046"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000527",
+   "scenario": "flu",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000528",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000529",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000530",
+   "scenario": "ankle_sprain",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000531",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000532",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000534",
+   "scenario": "cystitis",
+   "want": [],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000536",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000537",
+   "scenario": "otitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000538",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000543",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000546",
+   "scenario": "covid",
+   "want": [
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000547",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000548",
+   "scenario": "mono",
+   "want": [
+    "claim_error:missing_taxonomy"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000549",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000550",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000551",
+   "scenario": "conjunctivitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:pos_invalid"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000553",
+   "scenario": "covid",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000554",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000556",
+   "scenario": "lipid_thyroid",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000557",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000559",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:missing_taxonomy",
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000561",
+   "scenario": "flu",
+   "want": [
+    "under_coded:99203"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000562",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_taxonomy",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000563",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:duplicate_line"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000565",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000566",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000568",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000569",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000570",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:mod25_non_em"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000572",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000573",
+   "scenario": "covid",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000574",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:icd10_format",
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000575",
+   "scenario": "lipid_thyroid",
+   "want": [
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "over_coded:99202"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000578",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000579",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000580",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:missing_payer_id",
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000581",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000583",
+   "scenario": "strep",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000584",
+   "scenario": "ankle_sprain",
+   "want": [
+    "missed_addon:73610",
+    "claim_error:icd10_missing_7th"
+   ],
+   "got": [
+    "missed_addon:73610"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000586",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000587",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000588",
+   "scenario": "flu",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000589",
+   "scenario": "strep",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000590",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:icd10_format",
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000591",
+   "scenario": "strep",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000593",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "under_coded:99214",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000594",
+   "scenario": "flu",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000595",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000597",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000598",
+   "scenario": "strep",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000599",
+   "scenario": "covid",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000600",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000602",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000608",
+   "scenario": "asthma",
+   "want": [
+    "missed_addon:94640",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "missed_addon:94640"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000609",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000611",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000614",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000615",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000616",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:statement_dates"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000617",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:missing_member_id",
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000618",
+   "scenario": "cellulitis",
+   "want": [
+    "over_coded:99214",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "over_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000620",
+   "scenario": "lipid_thyroid",
+   "want": [
+    "under_coded:99214",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000623",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000629",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000630",
+   "scenario": "strep",
+   "want": [
+    "claim_error:statement_dates",
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000631",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000633",
+   "scenario": "cold",
+   "want": [
+    "over_coded:99212"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000634",
+   "scenario": "strep",
+   "want": [
+    "over_coded:99213",
+    "missed_addon:87880"
+   ],
+   "got": [
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000635",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000636",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000637",
+   "scenario": "strep",
+   "want": [
+    "claim_error:missing_hcpcs",
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000638",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000640",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000645",
+   "scenario": "laceration",
+   "want": [
+    "over_coded:99213",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000646",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000648",
+   "scenario": "dm_htn",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000652",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:duplicate_line"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000656",
+   "scenario": "bronchitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000658",
+   "scenario": "pyelo",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000660",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000661",
+   "scenario": "dm_htn",
+   "want": [
+    "missed_addon:83036",
+    "claim_error:missing_payer_id"
+   ],
+   "got": [
+    "over_coded:99202"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000662",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "under_coded:99214",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000663",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000666",
+   "scenario": "strep",
+   "want": [
+    "under_coded:99213",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000667",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:mue_exceeded",
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000668",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000670",
+   "scenario": "covid",
+   "want": [
+    "claim_error:mod25_non_em"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000671",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000673",
+   "scenario": "dm_htn",
+   "want": [],
+   "got": [
+    "over_coded:99202"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000676",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000678",
+   "scenario": "conjunctivitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:icd10_format"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000679",
+   "scenario": "covid",
+   "want": [
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000681",
+   "scenario": "ankle_sprain",
+   "want": [
+    "under_coded:99213",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000687",
+   "scenario": "dermatitis",
+   "want": [
+    "under_coded:99203",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000689",
+   "scenario": "otitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000690",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000691",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000692",
+   "scenario": "otitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000694",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000695",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:missing_taxonomy",
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000696",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:dx_pointer_invalid",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000697",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000699",
+   "scenario": "covid",
+   "want": [
+    "over_coded:99203",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000700",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_reason_dx"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000701",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000702",
+   "scenario": "strep",
+   "want": [
+    "missed_addon:87880",
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000703",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000705",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000706",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000707",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000711",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000712",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000714",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000715",
+   "scenario": "cellulitis",
+   "want": [
+    "under_coded:99204",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000718",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000720",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000721",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000728",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000729",
+   "scenario": "strep",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000730",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000731",
+   "scenario": "cystitis",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000732",
+   "scenario": "flu",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000735",
+   "scenario": "strep",
+   "want": [
+    "claim_error:zip_invalid",
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000736",
+   "scenario": "strep",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000738",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:no_charges",
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000739",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000740",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:missing_taxonomy"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000742",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000743",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000744",
+   "scenario": "strep",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000745",
+   "scenario": "flu",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000746",
+   "scenario": "cellulitis",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000747",
+   "scenario": "bronchitis",
+   "want": [
+    "under_coded:99215",
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99215"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000749",
+   "scenario": "covid",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000751",
+   "scenario": "asthma",
+   "want": [
+    "missing_modifier:99204-25",
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "missing_modifier:99204-25"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000753",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000755",
+   "scenario": "dm_htn",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000756",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_reason_dx",
+    "claim_error:missing_patient_status"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000757",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000759",
+   "scenario": "ankle_sprain",
+   "want": [
+    "over_coded:99203",
+    "claim_error:total_mismatch"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000760",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000761",
+   "scenario": "strep",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000762",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "over_coded:99204",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "over_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000767",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000768",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:icd10_format"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000771",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_npi",
+    "claim_error:missing_demographics"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000773",
+   "scenario": "cellulitis",
+   "want": [
+    "missed_addon:96372",
+    "claim_error:no_charges"
+   ],
+   "got": [
+    "missed_addon:96372"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000774",
+   "scenario": "covid",
+   "want": [
+    "claim_error:zip_invalid",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000776",
+   "scenario": "dm_htn",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000778",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000779",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000780",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000782",
+   "scenario": "abscess",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000783",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000784",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000786",
+   "scenario": "strep",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000787",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000788",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000790",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000792",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000793",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000794",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:missing_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000796",
+   "scenario": "pneumonia",
+   "want": [
+    "missed_addon:71046",
+    "claim_error:missing_npi"
+   ],
+   "got": [
+    "missed_addon:71046"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000797",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000798",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_patient_status"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000800",
+   "scenario": "strep",
+   "want": [
+    "missed_addon:87880",
+    "claim_error:pos_invalid"
+   ],
+   "got": [
+    "missed_addon:87880"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000801",
+   "scenario": "gastro_dehydration",
+   "want": [
+    "over_coded:99214",
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "over_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000806",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000807",
+   "scenario": "back_strain",
+   "want": [
+    "missed_addon:J1885",
+    "claim_error:icd10_missing_7th"
+   ],
+   "got": [
+    "missed_addon:J1885"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000810",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:code_pair"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000812",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000813",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000816",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000817",
+   "scenario": "strep",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000818",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:mue_exceeded",
+    "claim_error:missing_demographics"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000819",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:missing_patient_status"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000820",
+   "scenario": "flu",
+   "want": [
+    "under_coded:99213",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000821",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:ncci_ptp"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000822",
+   "scenario": "cold",
+   "want": [
+    "over_coded:99212",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000823",
+   "scenario": "asthma",
+   "want": [
+    "missing_modifier:99204-25",
+    "claim_error:timely_filing"
+   ],
+   "got": [
+    "missing_modifier:99204-25"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000825",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000826",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:invalid_tob",
+    "claim_error:missing_reason_dx"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000827",
+   "scenario": "flu",
+   "want": [
+    "over_coded:99213"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000828",
+   "scenario": "lipid_thyroid",
+   "want": [
+    "claim_error:missing_npi",
+    "claim_error:zip_invalid"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000831",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000833",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000839",
+   "scenario": "otitis",
+   "want": [
+    "over_coded:99203",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000840",
+   "scenario": "flu",
+   "want": [
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000842",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000843",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000844",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000845",
+   "scenario": "cold",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": [
+    "under_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000846",
+   "scenario": "sinusitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:zip_invalid"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000848",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000849",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000850",
+   "scenario": "wrist",
+   "want": [
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000852",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000853",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000854",
+   "scenario": "flu",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000855",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000856",
+   "scenario": "ankle_fracture",
+   "want": [
+    "under_coded:99214",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000857",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:no_charges"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000858",
+   "scenario": "bronchitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000861",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:dx_not_supported",
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000862",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000863",
+   "scenario": "chest_pain",
+   "want": [
+    "missed_addon:93000",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "missed_addon:93000"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000865",
+   "scenario": "otitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000867",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:missing_npi",
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000868",
+   "scenario": "viral_pharyngitis",
+   "want": [
+    "claim_error:invalid_rev_code"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000869",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000870",
+   "scenario": "otitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000872",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000873",
+   "scenario": "pneumonia",
+   "want": [
+    "missed_addon:71046",
+    "claim_error:invalid_npi"
+   ],
+   "got": [
+    "missed_addon:71046"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000874",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:no_charges",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000876",
+   "scenario": "cold",
+   "want": [],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000879",
+   "scenario": "wrist",
+   "want": [
+    "under_coded:99203",
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000880",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000881",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:zip_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000882",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_member_id",
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000884",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:mod25_non_em"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000885",
+   "scenario": "cystitis",
+   "want": [
+    "claim_error:icd10_format",
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000886",
+   "scenario": "covid",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000887",
+   "scenario": "chest_pain",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": [
+    "over_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000889",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000892",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:icd10_missing_7th"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000893",
+   "scenario": "flu",
+   "want": [
+    "over_coded:99203",
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000896",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:missing_hcpcs"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000898",
+   "scenario": "dm_htn",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "over_coded:99212"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000899",
+   "scenario": "covid",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000902",
+   "scenario": "sinusitis",
+   "want": [
+    "over_coded:99213",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "over_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000903",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000905",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000906",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_demographics"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000907",
+   "scenario": "pyelo",
+   "want": [
+    "under_coded:99214",
+    "claim_error:code_pair"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000908",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000909",
+   "scenario": "strep",
+   "want": [
+    "over_coded:99213"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000910",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000913",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000915",
+   "scenario": "flu",
+   "want": [
+    "missed_addon:87804"
+   ],
+   "got": [
+    "under_coded:99214",
+    "missed_addon:87804"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000918",
+   "scenario": "laceration",
+   "want": [
+    "claim_error:dob_after_dos"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000919",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000922",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:pos_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000926",
+   "scenario": "conjunctivitis",
+   "want": [
+    "over_coded:99203",
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000930",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000931",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000936",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000937",
+   "scenario": "back_strain",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000938",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_member_id",
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000939",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": [
+    "under_coded:99204"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000944",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:invalid_npi",
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000945",
+   "scenario": "bronchitis",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000948",
+   "scenario": "flu",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000949",
+   "scenario": "ankle_sprain",
+   "want": [
+    "under_coded:99213",
+    "claim_error:icd10_missing_7th"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000950",
+   "scenario": "abscess",
+   "want": [
+    "claim_error:icd10_format",
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000951",
+   "scenario": "covid",
+   "want": [
+    "claim_error:missing_demographics",
+    "claim_error:dx_pointer_invalid"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000952",
+   "scenario": "sinusitis",
+   "want": [
+    "claim_error:invalid_tob"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000953",
+   "scenario": "laceration",
+   "want": [
+    "over_coded:99213",
+    "missed_addon:12002"
+   ],
+   "got": [
+    "over_coded:99213",
+    "missed_addon:12001"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000954",
+   "scenario": "laceration",
+   "want": [
+    "missed_addon:90715",
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000957",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:missing_npi",
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000959",
+   "scenario": "covid",
+   "want": [
+    "claim_error:total_mismatch"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000961",
+   "scenario": "cold",
+   "want": [
+    "claim_error:missing_payer_id"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000962",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:invalid_npi"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000963",
+   "scenario": "strep",
+   "want": [
+    "over_coded:99213"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000964",
+   "scenario": "flu",
+   "want": [
+    "under_coded:99213"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000967",
+   "scenario": "flu",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000969",
+   "scenario": "cold",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": [
+    "under_coded:99213"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000972",
+   "scenario": "covid",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000974",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000975",
+   "scenario": "sinusitis",
+   "want": [
+    "under_coded:99213",
+    "claim_error:missing_taxonomy"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000976",
+   "scenario": "flu",
+   "want": [
+    "claim_error:mod25_non_em"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000980",
+   "scenario": "ankle_fracture",
+   "want": [
+    "claim_error:mue_exceeded"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000982",
+   "scenario": "strep",
+   "want": [],
+   "got": [
+    "under_coded:99214"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000985",
+   "scenario": "pneumonia",
+   "want": [
+    "claim_error:no_charges",
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000986",
+   "scenario": "covid",
+   "want": [
+    "under_coded:99203",
+    "claim_error:duplicate_line",
+    "claim_error:mue_exceeded"
+   ],
+   "got": [
+    "under_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000989",
+   "scenario": "ankle_sprain",
+   "want": [
+    "claim_error:missing_member_id"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000990",
+   "scenario": "asthma",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000991",
+   "scenario": "cold",
+   "want": [
+    "claim_error:dx_pointer_invalid",
+    "claim_error:icd10_format"
+   ],
+   "got": [
+    "under_coded:99203"
+   ]
+  },
+  {
+   "claim_id": "SYN-2026-000994",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:invalid_npi",
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000995",
+   "scenario": "otitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000996",
+   "scenario": "cellulitis",
+   "want": [
+    "claim_error:duplicate_line"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000997",
+   "scenario": "conjunctivitis",
+   "want": [
+    "claim_error:icd10_format"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-000999",
+   "scenario": "dermatitis",
+   "want": [
+    "claim_error:dx_not_supported"
+   ],
+   "got": []
+  },
+  {
+   "claim_id": "SYN-2026-001000",
+   "scenario": "flu",
+   "want": [
+    "claim_error:missing_qw"
+   ],
+   "got": [
+    "under_coded:99214"
+   ]
+  }
+ ]
+}
