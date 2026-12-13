@@ -1,3 +1,21 @@
 # Copy to .dev.vars for local dev. In production: npx wrangler secret put ENCRYPTION_KEY
 # Generate: openssl rand -base64 32
 ENCRYPTION_KEY=
+
+# --- Clerk sign-in (dev instance "Proclaim (Medical Care Protocol)") ---
+# Publishable key is public; the secret key comes from the Clerk dashboard (API keys).
+CLERK_PUBLISHABLE_KEY=pk_test_ZGFybGluZy1jYXQtMzI2OS5jbGVyay5hY2NvdW50cy5kZXYk
+CLERK_SECRET_KEY=
+# Optional: PEM "JWT public key" for networkless token checks; extra allowed origins (comma-separated).
+CLERK_JWT_KEY=
+CLERK_AUTHORIZED_PARTIES=
+# Keep the old email/password routes on while Clerk is configured.
+ALLOW_PASSWORD_AUTH=false
+
+# --- Stripe billing (test mode). Run: STRIPE_SECRET_KEY=sk_test_... npm run stripe:setup ---
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+STRIPE_PRICE_PREAUTH=
+STRIPE_PRICE_OTHER=
+# true = uploads, ingest and MCP need an active subscription
+BILLING_REQUIRED=false
