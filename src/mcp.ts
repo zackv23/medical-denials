@@ -75,7 +75,7 @@ export async function handleMcp(env: Env, practiceId: string, practiceName: stri
     try {
       switch (m.method) {
         case "initialize":
-          return ok(m.id, { protocolVersion: m.params?.protocolVersion ?? "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "denialops", version: "0.1.0" },
+          return ok(m.id, { protocolVersion: m.params?.protocolVersion ?? "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "proclaim", version: "0.2.0" },
             instructions: "Tools for managing a medical practice's denied claims. Contains PHI: use only within HIPAA-compliant workflows." });
         case "ping": return ok(m.id, {});
         case "tools/list": return ok(m.id, { tools: TOOLS });
