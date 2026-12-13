@@ -1,8 +1,20 @@
 export interface Env {
   DB: D1Database;
-  FILES: R2Bucket;
+  FILES?: R2Bucket;
   ASSETS: Fetcher;
   ENCRYPTION_KEY?: string;
+  // Clerk sign-in (see README "Sign-in (Clerk)")
+  CLERK_PUBLISHABLE_KEY?: string;   // pk_test_… / pk_live_… (not secret; served to the browser)
+  CLERK_SECRET_KEY?: string;        // sk_… — secret; used to read the user's email at onboarding
+  CLERK_JWT_KEY?: string;           // optional PEM public key for networkless token checks
+  CLERK_AUTHORIZED_PARTIES?: string; // optional comma-separated extra origins allowed in `azp`
+  ALLOW_PASSWORD_AUTH?: string;     // "true" keeps the legacy email/password routes on when Clerk is set
+  // Stripe billing (see README "Billing (Stripe)")
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  STRIPE_PRICE_PREAUTH?: string;
+  STRIPE_PRICE_OTHER?: string;
+  BILLING_REQUIRED?: string;        // "true" blocks uploads, ingest and MCP until a subscription is active
 }
 
 export const BONUS_DEADLINE = "2026-12-31";
@@ -75,7 +87,7 @@ export const HIPAA_FORM_TEXT = `HIPAA AUTHORIZATION & BUSINESS ASSOCIATE AGREEME
 
 TEMPLATE — must be reviewed by your healthcare attorney before production use.
 
-1. Parties. The medical practice identified below (the "Covered Entity") engages DenialOps (the "Business Associate") to manage denied insurance claims on its behalf.
+1. Parties. The medical practice identified below (the "Covered Entity") engages Proclaim (the "Business Associate") to manage denied insurance claims on its behalf.
 
 2. Purpose and permitted uses. The Covered Entity authorizes the Business Associate to create, receive, maintain and transmit protected health information (PHI) solely to review denied claims, prepare and submit appeals and corrected claims, communicate with payers about payment, and track claim status. These are payment and health care operations activities under 45 CFR 164.506. PHI will not be sold, used for marketing, or used to train models for other customers.
 

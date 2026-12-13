@@ -1,4 +1,4 @@
-# DenialOps — medical claim denial recovery (Cloudflare Workers)
+# Proclaim — Medical Care Protocol (Cloudflare Workers)
 
 One Worker serves the static site (`public/`), the JSON API, and a remote MCP server. Storage: **D1** (data), **R2** (uploaded files).
 
@@ -10,17 +10,32 @@ One Worker serves the static site (`public/`), the JSON API, and a remote MCP se
 | `/account.html` | Log out, create a new account, **delete account** (password + typed DELETE; wipes DB rows and R2 files) |
 | `/hipaa.html` | HIPAA release + BAA acknowledgment with e-signature (required before uploads/ingest/MCP) |
 | `/dashboard.html` | Onboarding checklist + claims tracking (status workflow, appeal drafts) |
-| `/upload.html` | Upload X12 835 / CSV / denial letters; add single denials |
+| `/upload.html` | Upload X12 835 / CSV / remittance documents; add single claims |
 | `/integrations.html` | **EZ Quick Connect** (7-day link + ingest credentials) and **MCP tokens** |
 | `/connect/<token>` | Public, token-gated page where the practice's EHR/billing admin submits integration credentials (AES-GCM encrypted) |
 
 ## Billing & bonus
 Fees = 3% of denied pre-auth claims (CARC 15/197/198) + ⅓ of all other denied claims. The sign-up bonus matches fees dollar for dollar as billing credit, capped at the tier ($1,000 / $2,500 / $5,000). Computed in `feesAndCredit()` (`src/lib.ts`); shown on the dashboard. Currently based on denied amounts, not recovered amounts.
 
+## Sign-in (Clerk)
+When `CLERK_PUBLISHABLE_KEY` is set, `/login.html` and `/signup.html` mount Clerk's sign-in/sign-up components (clerk-js loaded from the instance's Frontend API). After the first Clerk sign-up the user enters practice details once (`POST /api/onboard`), which creates the practice and links it to the Clerk user (`users.clerk_user_id`). The Worker verifies Clerk session tokens itself (RS256 against the instance JWKS, or `CLERK_JWT_KEY`), from `Authorization: Bearer` or the `__session` cookie, checking `exp`/`nbf`, `iss` and `azp`. Legacy email/password routes return 410 unless `ALLOW_PASSWORD_AUTH=true`; existing password sessions keep working. Without any Clerk config the app behaves exactly as before.
+
+Clerk dev app: **Proclaim (Medical Care Protocol)** (`app_3NP4DKksrNN5DNaQjRCwrSo9vBK`). Production needs a Clerk production instance on the real domain.
+
+## Billing (Stripe)
+Usage-based subscription that mirrors `feesAndCredit()`:
+- Meter `proclaim_preauth_denied_cents` × 0.03¢/unit = **3%** of denied pre-auth claims (CARC 15/197/198)
+- Meter `proclaim_other_denied_cents` × 0.333333333333¢/unit = **⅓** of all other denied claims
+- The sign-up bonus is added once as a Stripe customer-balance credit when Checkout completes, so Stripe draws it down against invoices.
+
+Every imported denial writes one `usage_ledger` row per (practice, claim, CARC) on first import only, then `flushUsage()` sends unreported rows as meter events (stable `identifier`, idempotency key) once the practice has an active subscription. An optional cron (`scheduled()`) retries. Routes: `GET /api/billing`, `POST /api/billing/checkout`, `POST /api/billing/portal`, `POST /api/stripe/webhook` (signature-verified, idempotent on event id). Page: `/billing.html`. With `BILLING_REQUIRED=true`, uploads, ingest and MCP return 402 until the subscription is active.
+
+Setup (test mode): `STRIPE_SECRET_KEY=sk_test_… npm run stripe:setup -- --webhook-url https://<worker>/api/stripe/webhook`, then `npx wrangler secret put` each of `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PREAUTH`, `STRIPE_PRICE_OTHER`, `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`. Enable the customer portal in the Stripe dashboard (test mode) for "Manage billing".
+
 ## MCP
-`POST /mcp` (Streamable HTTP, JSON-RPC, `Authorization: Bearer dop_…`). Tools: `get_summary`, `list_claims`, `get_claim`, `update_claim_status`, `add_denial`, `parse_835`, `draft_appeal`, `list_connections`.
+`POST /mcp` (Streamable HTTP, JSON-RPC, `Authorization: Bearer dop_…` per-practice API key, or a signed-in user's Clerk session token). Tools: `get_summary`, `list_claims`, `get_claim`, `update_claim_status`, `add_denial`, `parse_835`, `draft_appeal`, `list_connections`.
 ```bash
-claude mcp add --transport http denialops https://<your-worker>/mcp --header "Authorization: Bearer <token>"
+claude mcp add --transport http proclaim https://<your-worker>/mcp --header "Authorization: Bearer <token>"
 ```
 
 ## Ingest API (for connected systems)
