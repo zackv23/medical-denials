@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The protocol — Proclaim</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header class="top"><div class="wrap" id="nav"></div></header>
+<main class="wrap" style="max-width:900px;padding-top:24px;padding-bottom:48px">
+<h1>The Medical Care Protocol (MCP)</h1>
+<p>Proclaim is a remote <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server for the revenue cycle. Any MCP client (Claude, Claude Code, or your own agent) connects to it and works your practice's denied claims: read remittances, triage by CARC, draft appeals, and track every claim to payment.</p>
+
+<h2 id="connect" style="margin-top:28px">1. Connect</h2>
+<ol>
+<li><a href="/signup.html">Create an account</a> and sign the <a href="/hipaa.html">HIPAA release</a> (required before any claim data flows).</li>
+<li>On <a href="/integrations.html#mcp">Integrations &amp; AI</a>, create an MCP token. It is shown once.</li>
+<li>Add the server to your client:</li>
+</ol>
+<pre id="cmd">claude mcp add --transport http proclaim <span class="origin"></span>/mcp --header "Authorization: Bearer &lt;your token&gt;"</pre>
+<p>Transport: Streamable HTTP, JSON-RPC 2.0 over <code>POST <span class="origin"></span>/mcp</code>, bearer-token auth.</p>
+
+<h2 id="tools" style="margin-top:28px">2. Tools</h2>
+<div class="card tbl"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>get_summary</code></td><td>Denied revenue and claim counts by status.</td></tr>
+<tr><td><code>list_claims</code></td><td>List denied claims, optionally filtered by status.</td></tr>
+<tr><td><code>get_claim</code></td><td>One claim by internal id or claim number.</td></tr>
+<tr><td><code>update_claim_status</code></td><td>Move a claim through new → in_review → appealed → resubmitted → paid / written_off, with notes.</td></tr>
+<tr><td><code>add_denial</code></td><td>Record a denial manually (claim number, CARC, amount).</td></tr>
+<tr><td><code>parse_835</code></td><td>Parse raw X12 835 remittance text; set <code>import</code> to save the denials.</td></tr>
+<tr><td><code>draft_appeal</code></td><td>Draft an appeal letter for a claim (human review required).</td></tr>
+<tr><td><code>list_connections</code></td><td>Connected EHR, practice management and billing systems.</td></tr>
+</tbody></table></div>
+
+<h2 id="ingest" style="margin-top:28px">3. Feed it data</h2>
+<p>Three ways claims enter the protocol:</p>
+<ul>
+<li><strong>Upload</strong> an 835 or CSV on the <a href="/upload.html">Upload</a> page.</li>
+<li><strong>Push</strong> from your EHR or clearinghouse: <code>POST <span class="origin"></span>/api/ingest</code> with header <code>X-Ingest-Key</code> and a raw X12 835 body, or JSON <code>{"claims":[{"claim_id","carc","denied"}]}</code>. Keys are issued per connection on <a href="/integrations.html">Integrations</a>.</li>
+<li><strong>Ask your AI</strong> to call <code>parse_835</code> or <code>add_denial</code>.</li>
+</ul>
+
+<h2 id="status" style="margin-top:28px">4. Status</h2>
+<pre id="health">Checking…</pre>
+<p><a class="btn" href="/signup.html">Get access</a> <a class="btn ghost" href="/integrations.html#mcp">Connect via MCP</a></p>
+</main><script src="/app.js"></script><script>
+(async()=>{const u=await me({required:false});nav(u&&u.user,"/protocol.html");
+document.querySelectorAll(".origin").forEach(e=>e.textContent=location.origin);
+try{const h=await api("/api/health");health.textContent=JSON.stringify(h,null,2)}catch(x){health.textContent="Unavailable: "+x.message}})();
+</script></body></html>

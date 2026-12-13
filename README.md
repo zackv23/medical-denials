@@ -1,4 +1,4 @@
-# DenialOps — medical claim denial recovery (Cloudflare Workers)
+# Proclaim — Medical Care Protocol (Cloudflare Workers)
 
 One Worker serves the static site (`public/`), the JSON API, and a remote MCP server. Storage: **D1** (data), **R2** (uploaded files).
 
@@ -10,7 +10,7 @@ One Worker serves the static site (`public/`), the JSON API, and a remote MCP se
 | `/account.html` | Log out, create a new account, **delete account** (password + typed DELETE; wipes DB rows and R2 files) |
 | `/hipaa.html` | HIPAA release + BAA acknowledgment with e-signature (required before uploads/ingest/MCP) |
 | `/dashboard.html` | Onboarding checklist + claims tracking (status workflow, appeal drafts) |
-| `/upload.html` | Upload X12 835 / CSV / denial letters; add single denials |
+| `/upload.html` | Upload X12 835 / CSV / remittance documents; add single claims |
 | `/integrations.html` | **EZ Quick Connect** (7-day link + ingest credentials) and **MCP tokens** |
 | `/connect/<token>` | Public, token-gated page where the practice's EHR/billing admin submits integration credentials (AES-GCM encrypted) |
 
@@ -20,7 +20,7 @@ Fees = 3% of denied pre-auth claims (CARC 15/197/198) + ⅓ of all other denied 
 ## MCP
 `POST /mcp` (Streamable HTTP, JSON-RPC, `Authorization: Bearer dop_…`). Tools: `get_summary`, `list_claims`, `get_claim`, `update_claim_status`, `add_denial`, `parse_835`, `draft_appeal`, `list_connections`.
 ```bash
-claude mcp add --transport http denialops https://<your-worker>/mcp --header "Authorization: Bearer <token>"
+claude mcp add --transport http proclaim https://<your-worker>/mcp --header "Authorization: Bearer <token>"
 ```
 
 ## Ingest API (for connected systems)
