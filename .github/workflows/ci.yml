@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, wzv81/eager-hamilton-pecgbc]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Pre-check sample visits
+        run: npm run test:precheck
+      - name: Score 1,000 synthetic claims
+        run: npm run test:synthetic
+      - name: Synthetic score must stay at 100%
+        run: |
+          node -e '
+            const s = require("./synthetic/results/score-after-2026-12-11.json");
+            const o = s.overall;
+            console.log("exact", s.exact_match_pct, "precision", o.precision, "recall", o.recall);
+            if (s.exact_match_pct < 100 || o.precision < 100 || o.recall < 100) process.exit(1);
+          '
+      - name: npm audit (high and up)
+        run: npm audit --audit-level=high --omit=dev
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Local D1 migrations
+        run: npm run db:migrate:local
+      - name: Smoke test against wrangler dev
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          echo "ENCRYPTION_KEY=ci-test-key-not-a-secret" > .dev.vars
+          npx wrangler dev --port 8787 > wrangler.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8787/ && break; sleep 2; done
+          npm test || { tail -50 wrangler.log; exit 1; }
