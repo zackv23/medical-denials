@@ -22,6 +22,8 @@
 - src/claimcheck.ts — checkClaim(claim, { ptp, mue, coverage }) / checkClaimBatch. Not wired to an API route yet.
 - src/eras.ts — 835 parser, CARC_MAP, appeal drafts.
 - synthetic/ — generator, answer key, forms, screenshots, X12 test files, scores (see synthetic/README.md).
+- .github/workflows/ci.yml (2026-12-13) — runs on every PR and on push to the default branch: typecheck, test:precheck, test:synthetic (gate: score-after must stay 100% exact/precision/recall), npm audit --audit-level=high --omit=dev, local D1 migrations + npm test against wrangler dev. No secrets used.
+- .github/dependabot.yml — weekly npm + Actions updates, targeting the default branch.
 
 ## Rules
 - Synthetic data only in this repo: SSN area 666, TEST member IDs, NPIs starting with 9, ISA15 = T.
