@@ -56,7 +56,7 @@ const me = (await call("/api/me", { token: tok })).j;
 const evt = (type, object) => ({ id: "evt_" + randomUUID().replace(/-/g, ""), type, data: { object } });
 const sign = (payload, t = Math.floor(Date.now() / 1000)) => `t=${t},v1=${createHmac("sha256", whsec).update(`${t}.${payload}`).digest("hex")}`;
 const subEvt = JSON.stringify(evt("customer.subscription.updated", { id: "sub_test", customer: "cus_test_" + sub, status: "active", metadata: { practice_id: me.practice.id }, items: { data: [{ current_period_end: Math.floor(Date.now() / 1000) + 86400 * 30 }] } }));
-r = await call("/api/stripe/webhook", { method: "POST", raw: subEvt, headers: { "stripe-signature": sign(subEvt).replace(/.$/, "0") } }); ok("webhook bad signature rejected", r.status === 400, r);
+r = await call("/api/stripe/webhook", { method: "POST", raw: subEvt, headers: { "stripe-signature": sign(subEvt).replace(/.$/, (ch) => (ch === "0" ? "1" : "0")) } }); ok("webhook bad signature rejected", r.status === 400, r);
 r = await call("/api/stripe/webhook", { method: "POST", raw: subEvt, headers: { "stripe-signature": sign(subEvt, Math.floor(Date.now() / 1000) - 3600) } }); ok("webhook stale timestamp rejected", r.status === 400, r);
 r = await call("/api/stripe/webhook", { method: "POST", raw: subEvt, headers: { "stripe-signature": sign(subEvt) } }); ok("webhook accepted", r.status === 200 && r.j.ok, r);
 r = await call("/api/stripe/webhook", { method: "POST", raw: subEvt, headers: { "stripe-signature": sign(subEvt) } }); ok("webhook replay is idempotent", r.j.duplicate === true, r);

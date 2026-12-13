@@ -18,7 +18,7 @@
 - PR #1 (specialty support) also edits src/index.ts imports.
 
 ## Clerk + Stripe (branch clerk-stripe-billing-2026-12-13, 2026-12-13)
-- src/clerk.ts (JWT verify via JWKS/CLERK_JWT_KEY), src/billing.ts (Stripe fetch client, webhook verify, meters, flushUsage), migrations/0002_clerk_stripe.sql (users.clerk_user_id, billing_accounts, usage_ledger, stripe_events).
+- src/clerk.ts (JWT verify via JWKS/CLERK_JWT_KEY), src/billing.ts (Stripe fetch client, webhook verify, meters, flushUsage), migrations/0003_clerk_stripe.sql (users.clerk_user_id, billing_accounts, usage_ledger, stripe_events).
 - public/billing.html; login/signup mount Clerk when /api/config returns a publishable key; app.js sends Clerk Bearer token.
 - Clerk dev app app_3NP4DKksrNN5DNaQjRCwrSo9vBK (pk_test_ZGFybGluZy1jYXQtMzI2OS5jbGVyay5hY2NvdW50cy5kZXYk).
 - Stripe products/prices are created by scripts/stripe-setup.mjs (no Stripe test account was connected).
