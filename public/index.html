@@ -15,8 +15,8 @@
   --teal:     #0d7f86;
   --teal-lt:  #e6f4f5;
   --teal-d:   #0a6069;
-  --amber:    #d97706;
-  --amber-lt: #fffbeb;
+  --amber:    #2563eb;
+  --amber-lt: #eff6ff;
   --r:        12px;
   --ff-serif: 'DM Serif Display', Georgia, serif;
   --ff-sans:  'DM Sans', system-ui, sans-serif;
@@ -34,8 +34,8 @@
     --teal:    #2dd4db;
     --teal-lt: #0d2b2d;
     --teal-d:  #25b8be;
-    --amber:   #fbbf24;
-    --amber-lt:#1f1a08;
+    --amber:   #60a5fa;
+    --amber-lt:#1e3058;
     color-scheme: dark;
   }
 }
@@ -50,8 +50,8 @@
   --teal:    #2dd4db;
   --teal-lt: #0d2b2d;
   --teal-d:  #25b8be;
-  --amber:   #fbbf24;
-  --amber-lt:#1f1a08;
+  --amber:   #60a5fa;
+  --amber-lt:#1e3058;
   color-scheme: dark;
 }
 
@@ -204,6 +204,26 @@ nav a:hover { background: var(--surface); color: var(--ink); }
 .hero-art svg {
   width: 100%; max-width: 540px; height: auto;
   display: block;
+}
+.hero-photo {
+  width: 100%; max-width: 540px; height: 400px;
+  border-radius: var(--r);
+  background:
+    linear-gradient(160deg,
+      rgba(15,23,42,.18) 0%,
+      rgba(15,23,42,.08) 40%,
+      rgba(15,23,42,.22) 100%),
+    linear-gradient(135deg,
+      #b8cfe8 0%, #d4e6f1 25%, #e8f4f8 45%,
+      #c9dde8 60%, #a8c5d8 80%, #8fb3c8 100%);
+  position: relative; overflow: hidden;
+}
+.hero-photo::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 60%, rgba(255,255,255,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 50% at 20% 70%, rgba(37,99,235,.12) 0%, transparent 60%);
 }
 
 /* ── divider ── */
@@ -369,14 +389,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <h1>We're not software<br>a human logs into.<br><em>We're infrastructure<br>that AI talks to.</em></h1>
         <p class="lead">Proclaim is the standard of care for how a claim gets built, verified, and submitted. Not a feature inside your billing stack — a protocol your entire revenue cycle connects to. We're not competing in a category. We're defining one.</p>
         <div class="hero-actions">
-          <a class="btn btn-amber btn-lg" href="/integrations.html#mcp">Connect via MCP →</a>
-          <a class="btn btn-outline btn-lg" href="/protocol.html">Read the protocol</a>
+          <a class="btn btn-amber btn-lg" href="#" id="waitlist-btn">Connect via MCP →</a>
+          <a class="btn btn-outline btn-lg" href="#features">Read the protocol</a>
         </div>
       </div>
 
-      <!-- Office photo: doctor meeting in office -->
+      <!-- Hero art panel -->
       <div class="hero-art">
-        <img src="/_blob/8d66a9709da5d3c248b89515b345989c" alt="Medical office professionals reviewing claims together" style="width:100%;height:100%;object-fit:cover;border-radius:var(--r);">
+        <div class="hero-photo" role="img" aria-label="Medical office professionals reviewing claims together"></div>
         <div class="diploma" aria-hidden="true">
           <svg class="diploma-doc" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -842,8 +862,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <h2>Your AI is ready.<br>Is your claims infrastructure?</h2>
     <p>Connect Proclaim before December 31 and get up to $5,000 in protocol credit — matched dollar for dollar on your first month's fees.</p>
     <div class="cta-row">
-      <a class="btn btn-amber btn-lg" href="/integrations.html#mcp">Connect via MCP →</a>
-      <a class="btn btn-outline btn-lg" href="/protocol.html">Read the protocol</a>
+      <a class="btn btn-amber btn-lg" href="#" id="cta-waitlist-btn">Connect via MCP →</a>
+      <a class="btn btn-outline btn-lg" href="#features">Read the protocol</a>
     </div>
   </div>
 </section>
@@ -855,3 +875,96 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <span>Not legal advice — have counsel review the HIPAA form before production use.</span>
   </div>
 </footer>
+
+<!-- WAITLIST MODAL -->
+<div id="waitlist-modal" role="dialog" aria-modal="true" aria-labelledby="wl-title" style="display:none;position:fixed;inset:0;z-index:9000;display:none;">
+  <div id="wl-backdrop" style="position:absolute;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);"></div>
+  <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:40px;max-width:440px;width:100%;box-shadow:0 24px 64px rgba(0,0,0,.24);">
+      <button id="wl-close" aria-label="Close" style="position:absolute;top:16px;right:20px;background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.4rem;line-height:1;">×</button>
+      <div style="font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Early Access</div>
+      <h2 id="wl-title" style="margin:0 0 8px;font-size:1.5rem;">Connect via MCP</h2>
+      <p style="color:var(--muted);margin:0 0 24px;font-size:.95rem;">Proclaim is infrastructure, not a portal. Drop your info and we'll send the MCP server credentials when your slot opens.</p>
+      <form id="wl-form">
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:.85rem;font-weight:500;margin-bottom:5px;">Work email <span style="color:var(--teal);">*</span></label>
+          <input id="wl-email" type="email" required placeholder="you@practice.com" style="width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:.95rem;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:.85rem;font-weight:500;margin-bottom:5px;">Practice or company name</label>
+          <input id="wl-practice" type="text" placeholder="Acme Medical Group" style="width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:.95rem;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:24px;">
+          <label style="display:block;font-size:.85rem;font-weight:500;margin-bottom:5px;">Your role</label>
+          <select id="wl-role" style="width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:.95rem;box-sizing:border-box;">
+            <option value="">Select one…</option>
+            <option value="cmo">CMO / Medical Director</option>
+            <option value="billing">Billing Manager</option>
+            <option value="cfo">CFO / Finance</option>
+            <option value="it">IT / Engineering</option>
+            <option value="ai_engineer">AI Engineer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit" id="wl-submit" class="btn btn-amber btn-lg" style="width:100%;justify-content:center;">Get early access →</button>
+        <p id="wl-msg" style="margin:12px 0 0;text-align:center;font-size:.88rem;min-height:1.2em;"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const modal = document.getElementById('waitlist-modal');
+  const form  = document.getElementById('wl-form');
+  const msg   = document.getElementById('wl-msg');
+
+  function openModal(){ modal.style.display='flex'; document.body.style.overflow='hidden'; }
+  function closeModal(){ modal.style.display='none'; document.body.style.overflow=''; }
+
+  document.querySelectorAll('#waitlist-btn, #cta-waitlist-btn').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+  });
+  document.getElementById('wl-close').addEventListener('click', closeModal);
+  document.getElementById('wl-backdrop').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = document.getElementById('wl-submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    msg.style.color = 'var(--muted)';
+    msg.textContent = '';
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          email: document.getElementById('wl-email').value,
+          practice_name: document.getElementById('wl-practice').value,
+          role: document.getElementById('wl-role').value
+        })
+      });
+      const data = await res.json();
+      if(res.ok){
+        msg.style.color = 'var(--teal)';
+        msg.textContent = "You're on the list. We'll be in touch.";
+        form.querySelectorAll('input,select,button').forEach(function(el){ el.disabled=true; });
+      } else {
+        msg.style.color = '#ef4444';
+        msg.textContent = data.error || 'Something went wrong. Try again.';
+        btn.disabled = false;
+        btn.textContent = 'Get early access →';
+      }
+    } catch(err){
+      msg.style.color = '#ef4444';
+      msg.textContent = 'Network error. Try again.';
+      btn.disabled = false;
+      btn.textContent = 'Get early access →';
+    }
+  });
+})();
+</script>
+</body>
+</html>

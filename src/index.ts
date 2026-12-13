@@ -64,6 +64,23 @@ const requireAuth = async (c: C, next: () => Promise<void>) => {
 const hipaaSigned = async (c: C) =>
   !!(await c.env.DB.prepare("SELECT 1 x FROM hipaa_forms WHERE practice_id=? AND form_version=?").bind(c.get("practice").id, FORM_VERSION).first());
 
+app.post("/api/waitlist", async (c) => {
+  const b = await c.req.json<any>().catch(() => ({}));
+  const email = String(b.email ?? "").trim().toLowerCase();
+  if (!email || !email.includes("@")) return c.json({ error: "Valid email required." }, 400);
+  const practice_name = String(b.practice_name ?? "").trim().slice(0, 200) || null;
+  const role = String(b.role ?? "").trim().slice(0, 50) || null;
+  try {
+    await c.env.DB.prepare(
+      "INSERT INTO waitlist (email,practice_name,role,ip) VALUES (?,?,?,?)"
+    ).bind(email, practice_name, role, c.req.header("cf-connecting-ip") ?? "unknown").run();
+    return c.json({ ok: true });
+  } catch (e: any) {
+    if (e?.message?.includes("UNIQUE")) return c.json({ error: "Already on the list." }, 409);
+    return c.json({ error: "Server error." }, 500);
+  }
+});
+
 app.post("/api/auth/signup", async (c: C) => {
   const b = await c.req.json<any>().catch(() => ({}));
   const email = String(b.email ?? "").trim().toLowerCase();
