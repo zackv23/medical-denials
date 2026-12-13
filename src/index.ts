@@ -459,8 +459,8 @@ app.post("/api/ingest", async (c: C) => {
 // Visit notes are PHI, so the HIPAA release must be signed first. Nothing is stored; suggestions only.
 app.post("/api/precheck", async (c: C) => {
   if (!(await hipaaSigned(c))) return c.json({ error: "sign the HIPAA release first" }, 409);
-  const body = await c.req.json().catch(() => null);
-  const visits: Visit[] = Array.isArray(body) ? body : body?.visits;
+  const body = await c.req.json<{ visits?: Visit[] } | Visit[]>().catch(() => null);
+  const visits: Visit[] = Array.isArray(body) ? body : body?.visits ?? [];
   if (!Array.isArray(visits) || !visits.length) return c.json({ error: "send { visits: [...] }" }, 400);
   if (visits.length > 500) return c.json({ error: "max 500 visits per request" }, 400);
   const bad = visits.find((v) => !v || typeof v.visit_id !== "string" || typeof v.note !== "string" || !Array.isArray(v.billed) || !["new", "established"].includes(v.patient_type));
