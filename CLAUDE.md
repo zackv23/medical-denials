@@ -1,4 +1,4 @@
-# DenialOps (medical-denials) — notes for Claude sessions
+# Proclaim (medical-denials) — notes for Claude sessions
 
 ## Deployment state (2026-12-13)
 - Product name on all pages: Proclaim (Medical Care Protocol). Worker name stays `denialops`.
