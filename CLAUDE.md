@@ -1,7 +1,18 @@
 # DenialOps (medical-denials) — notes for Claude sessions
 
+## Deployment state (2026-12-13)
+- Product name on all pages: Proclaim (Medical Care Protocol). Worker name stays `denialops`.
+- Cloudflare account 942e50de2b259c5d0290bb04b5821ebe, workers.dev subdomain `zvalos` -> https://denialops.zvalos.workers.dev
+- D1 `denialops` id 7e8ef4aa-75ac-4321-b903-ace2d1e07016 (ENAM); 0001_init.sql applied and recorded in d1_migrations.
+- R2 is NOT enabled on the account, so the FILES binding is removed from wrangler.jsonc and `Env.FILES` is optional.
+  Uploads are parsed/imported; original files are not stored; /api/files/:id/download returns 404 with a message.
+- GET /api/health reports database, migrations, file_storage, credential_encryption.
+- public/protocol.html documents the MCP endpoint and tools; every landing-page link points at a real page.
+- login.html honors ?next= (same-origin path only); app.js me() sends 401s to /login.html?next=<path>.
+- Branch deploy-full-app-2026-12-13. Smoke test (npm test against wrangler dev): 31/31 pass.
+
 ## Active build state (2026-12-11)
-- Default branch `wzv81/eager-hamilton-pecgbc` (no `main`; deploy workflow runs only on `main`). No PR CI checks.
+- Default branch `wzv81/eager-hamilton-pecgbc` (no `main`). deploy.yml now runs on push to main or this default branch, and on workflow_dispatch. No PR CI checks.
 - PR #3 `precheck-first-check-2026-11-27`: first pre-check (src/precheck.ts). Waits on Zack's review.
 - Branch `synthetic-claims-2026-12-11` (stacked on PR #3): src/claimcheck.ts, precheck.ts refinements, eras.ts CARC map, synthetic/.
 - PR #1 (specialty support) also edits src/index.ts imports.

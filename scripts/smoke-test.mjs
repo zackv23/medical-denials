@@ -42,7 +42,7 @@ r = await call("/api/tokens", { method: "POST", body: { name: "Claude" } }); ok(
 const tok = r.j.token, mcp = (m) => call("/mcp", { method: "POST", headers: { authorization: "Bearer " + tok }, body: m });
 cookie = "";
 r = await call("/mcp", { method: "POST", body: { jsonrpc: "2.0", id: 1, method: "tools/list" } }); ok("mcp unauthorized", r.status === 401);
-r = await mcp({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }); ok("mcp initialize", r.j.result?.serverInfo?.name === "denialops", r);
+r = await mcp({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }); ok("mcp initialize", r.j.result?.serverInfo?.name === "proclaim", r);
 r = await mcp({ jsonrpc: "2.0", id: 2, method: "tools/list" }); ok("mcp tools/list", r.j.result?.tools?.length >= 8, r);
 r = await mcp({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_claims", arguments: {} } }); ok("mcp list_claims = 3", JSON.parse(r.j.result.content[0].text).length === 3, r);
 cookie = saved;
