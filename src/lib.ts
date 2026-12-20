@@ -14,7 +14,8 @@ export interface Env {
   STRIPE_WEBHOOK_SECRET?: string;
   STRIPE_PRICE_PREAUTH?: string;
   STRIPE_PRICE_OTHER?: string;
-  BILLING_REQUIRED?: string;        // "true" blocks uploads, ingest and MCP until a subscription is active
+  BILLING_REQUIRED?: string;        // "true" blocks uploads, ingest, MCP and /api/v1/check until a subscription is active
+  STRIPE_API_BASE?: string;         // tests only: local Stripe stand-in; ignored unless STRIPE_SECRET_KEY is sk_test_…
 }
 
 export const BONUS_DEADLINE = "2026-12-31";

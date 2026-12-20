@@ -8,6 +8,7 @@ import { carcInfo, draftAppeal, looksLike835, parse835, parseCsv, type Denial } 
 import { importDenials } from "./claims";
 import { handleMcp } from "./mcp";
 import { precheckBatch, type Visit } from "./precheck";
+import { CLAIM_SCHEMA, ENGINE_VERSION, MAX_BATCH, checkRequest, rulesCatalog } from "./engine";
 import { clerkUserProfile, frontendApiFromPublishableKey, verifyClerkToken, type ClerkClaims } from "./clerk";
 import {
   billingAccount, billingRequired, createCheckout, createPortal, flushAllUsage, flushUsage, handleStripeEvent,
@@ -33,7 +34,7 @@ app.use("/api/*", async (c, next) => {
   if (!["GET", "HEAD", "OPTIONS"].includes(c.req.method)) {
     const origin = c.req.header("origin");
     const path = new URL(c.req.url).pathname;
-    const machine = path === "/api/ingest" || path.startsWith("/api/connect/");
+    const machine = path === "/api/ingest" || path.startsWith("/api/connect/") || (path.startsWith("/api/v1/") && (c.req.header("authorization") ?? "").startsWith("Bearer "));
     if (origin && new URL(origin).host !== new URL(c.req.url).host && !machine) return c.json({ error: "cross-origin request blocked" }, 403);
   }
   await next();
@@ -353,9 +354,8 @@ app.delete("/api/tokens/:id", async (c: C) => {
   return c.json({ ok: true });
 });
 
-app.all("/mcp", async (c: C) => {
-  if (c.req.method === "GET") return c.json({ error: "Use POST with a JSON-RPC body." }, 405);
-  if (c.req.method !== "POST") return c.json({ error: "method not allowed" }, 405);
+/** Machine auth for AI agents: `Authorization: Bearer dop_…` (practice API key) or a Clerk session token. */
+async function bearerPractice(c: C) {
   const auth = c.req.header("authorization") ?? "";
   const tok = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   let row: any = null;
@@ -366,16 +366,59 @@ app.all("/mcp", async (c: C) => {
     const claims = await verifyClerkToken(c.env, tok, new URL(c.req.url).origin);
     if (claims) row = await c.env.DB.prepare("SELECT NULL id, p.id pid, p.name pname, p.specialty FROM users u JOIN practices p ON p.id=u.practice_id WHERE u.clerk_user_id=?").bind(claims.sub).first<any>();
   }
+  if (row?.id) c.executionCtx.waitUntil(c.env.DB.prepare("UPDATE api_tokens SET last_used_at=datetime('now') WHERE id=?").bind(row.id).run());
+  return row as null | { id: string | null; pid: string; pname: string; specialty: string | null };
+}
+const hipaaSignedFor = async (env: Env, practiceId: string) =>
+  !!(await env.DB.prepare("SELECT 1 x FROM hipaa_forms WHERE practice_id=? AND form_version=?").bind(practiceId, FORM_VERSION).first());
+
+app.all("/mcp", async (c: C) => {
+  if (c.req.method === "GET") return c.json({ error: "Use POST with a JSON-RPC body." }, 405);
+  if (c.req.method !== "POST") return c.json({ error: "method not allowed" }, 405);
+  const row = await bearerPractice(c);
   if (!row) return c.json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "Unauthorized: send 'Authorization: Bearer <token>'" } }, 401);
-  const signed = await c.env.DB.prepare("SELECT 1 x FROM hipaa_forms WHERE practice_id=? AND form_version=?").bind(row.pid, FORM_VERSION).first();
-  if (!signed) return c.json({ jsonrpc: "2.0", id: null, error: { code: -32002, message: "HIPAA release form not signed" } }, 403);
+  if (!(await hipaaSignedFor(c.env, row.pid))) return c.json({ jsonrpc: "2.0", id: null, error: { code: -32002, message: "HIPAA release form not signed" } }, 403);
   if (await needsBilling(c.env, row.pid)) return c.json({ jsonrpc: "2.0", id: null, error: { code: -32003, message: "Billing required: start a subscription at /billing.html" } }, 402);
-  if (row.id) c.executionCtx.waitUntil(c.env.DB.prepare("UPDATE api_tokens SET last_used_at=datetime('now') WHERE id=?").bind(row.id).run());
   const body = await c.req.json<any>().catch(() => null);
   if (!body) return c.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   const out = await handleMcp(c.env, row.pid, row.pname, body, row.specialty ?? "other");
   c.executionCtx.waitUntil(flushUsage(c.env, row.pid).catch((e) => console.error("flushUsage", e)));
   return out === null || (Array.isArray(out) && !out.length) ? new Response(null, { status: 202 }) : c.json(out);
+});
+
+// ---------- claim-check API for AI agents (v1) ----------
+// Discovery, rules and schema are public. POST /api/v1/check needs a Bearer API key (or Clerk token, or a signed-in
+// browser session), a signed HIPAA release, and (when BILLING_REQUIRED=true) an active subscription. Nothing is stored.
+app.get("/api/v1", (c: C) => c.json({
+  service: "proclaim", engine_version: ENGINE_VERSION,
+  about: "Pre-submission claim checks for AI agents: send a CMS-1500/837P or UB-04/837I claim as JSON, get a verdict, findings, likely CARC/RARC codes, dollars at risk and fixes.",
+  auth: "Authorization: Bearer dop_... (create a key at /integrations.html#mcp) or a Clerk session token",
+  endpoints: {
+    check: { method: "POST", path: "/api/v1/check", body: "claim | claim[] | { claim } | { claims: [...], options?: { ncci_ptp?, mue? } }", max_claims: MAX_BATCH },
+    rules: { method: "GET", path: "/api/v1/rules" }, schema: { method: "GET", path: "/api/v1/schema" },
+    mcp: { method: "POST", path: "/mcp", tools: ["check_claim", "check_claims", "list_check_rules", "get_claim_schema"] },
+  },
+}));
+app.get("/api/v1/rules", (c: C) => c.json(rulesCatalog()));
+app.get("/api/v1/schema", (c: C) => c.json(CLAIM_SCHEMA));
+app.post("/api/v1/check", async (c: C) => {
+  let pid: string | null = null, userId: string | null = null;
+  const bearer = (c.req.header("authorization") ?? "").startsWith("Bearer ");
+  if (bearer) pid = (await bearerPractice(c))?.pid ?? null;
+  else {
+    const res = await requireAuth(c, async () => {});
+    if (res) return res; // 401/403 from the session check
+    pid = c.get("practice").id; userId = c.get("user").id;
+  }
+  if (!pid) return c.json({ error: "unauthenticated", hint: "send Authorization: Bearer dop_..." }, 401);
+  if (!(await hipaaSignedFor(c.env, pid))) return c.json({ error: "hipaa_required", hint: "sign the HIPAA release at /hipaa.html" }, 403);
+  if (await needsBilling(c.env, pid)) return c.json({ error: "billing_required", hint: "start a subscription at /billing.html" }, 402);
+  const body = await c.req.json<any>().catch(() => undefined);
+  if (body === undefined) return c.json({ error: "body must be JSON" }, 400);
+  const out = checkRequest(body);
+  if (!out.ok) return c.json({ error: out.error, errors: out.errors }, out.status);
+  await audit(c, pid, userId, "claim_check", `${out.result.claims} claims, ${out.result.fix_before_submit} to fix`);
+  return c.json(out.result);
 });
 
 // ---------- EZ quick connect ----------

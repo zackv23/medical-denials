@@ -87,3 +87,16 @@ Try it on made-up visits: `npm run test:precheck` (samples in `samples/precheck-
 `src/claimcheck.ts` adds claim-level edits (CMS-1500/837P and UB-04/837I), Medicare medical-necessity rules and NCCI/MUE engines on top of the pre-check.
 `synthetic/` holds 1,000 made-up test claims with an answer key, rendered forms, screenshots, 837/835 test files and scores. See `synthetic/README.md`.
 `npm run test:synthetic` scores the checker against the answer key.
+
+## Claim-check API for AI agents (2026-12-20)
+`src/engine.ts` wraps the scrubber and pre-check in a stable contract for agents. Nothing is stored.
+- `POST /api/v1/check` (Bearer `dop_…` key, Clerk token or browser session; HIPAA release signed; 402 when `BILLING_REQUIRED=true` and no subscription). Body: a claim, an array, `{ claim }` or `{ claims: [...], options?: { ncci_ptp, mue } }`, up to 500.
+- Each claim gets `verdict` (`ready` | `fix_before_submit` | `review`), `denial_risk`, `dollars_at_risk`, `predicted_carcs`, and findings with rule, severity, field, likely CARC/RARC, affected lines, dollars at risk and the fix. Bad input returns 422 with JSON paths.
+- Public: `GET /api/v1` (discovery), `/api/v1/rules` (rules catalog), `/api/v1/schema` (claim JSON Schema).
+- MCP tools: `check_claim`, `check_claims`, `list_check_rules`, `get_claim_schema`.
+- New rules: preventive + problem visit without modifier 25, preventive code vs age band, 90460/90461 on patients 19+, routine preventive visit billed to Medicare.
+
+Tests: `npm run test:engine` (2,000 synthetic claims + 180 real-format CMS claims), `npm run test:e2e` (Clerk sign-in → Stripe test-mode checkout → webhook → checks → metering → cancel, against local stand-ins).
+
+## Real-format test claims from CMS data (2026-12-20)
+`synthetic/cms/`: codes and 2024 national average submitted charges from CMS's public "Medicare Physician & Other Practitioners by Geography and Service" file (`cms-puf-2024-national-codes-2026-12-20.json`), with real ICD-10-CM codes per visit type and errors from published CMS/NCCI/CPT rules. People, IDs and NPIs are fake. Rebuild with `npm run build:cms-testset`.

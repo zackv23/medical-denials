@@ -16,6 +16,10 @@
 
 <h2 id="tools" style="margin-top:28px">2. Tools</h2>
 <div class="card tbl"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>check_claim</code></td><td>Check one claim before it goes out: verdict, denial risk, the CARC/RARC a payer would likely send, dollars at risk and the fix for each finding.</td></tr>
+<tr><td><code>check_claims</code></td><td>Check up to 500 claims at once; optionally pass your licensed CMS NCCI/MUE tables.</td></tr>
+<tr><td><code>list_check_rules</code></td><td>Every rule the checker runs, with severity, likely CARC/RARC and fix.</td></tr>
+<tr><td><code>get_claim_schema</code></td><td>JSON Schema for the claim object.</td></tr>
 <tr><td><code>get_summary</code></td><td>Denied revenue and claim counts by status.</td></tr>
 <tr><td><code>list_claims</code></td><td>List denied claims, optionally filtered by status.</td></tr>
 <tr><td><code>get_claim</code></td><td>One claim by internal id or claim number.</td></tr>
@@ -25,6 +29,8 @@
 <tr><td><code>draft_appeal</code></td><td>Draft an appeal letter for a claim (human review required).</td></tr>
 <tr><td><code>list_connections</code></td><td>Connected EHR, practice management and billing systems.</td></tr>
 </tbody></table></div>
+
+<p>Same checks over plain HTTP: <code>POST <span class="origin"></span>/api/v1/check</code> with <code>Authorization: Bearer dop_…</code> and a claim (or <code>{"claims":[…]}</code>). <a href="/api/v1">/api/v1</a> lists the endpoints; <a href="/api/v1/rules">/api/v1/rules</a> and <a href="/api/v1/schema">/api/v1/schema</a> are public.</p>
 
 <h2 id="ingest" style="margin-top:28px">3. Feed it data</h2>
 <p>Three ways claims enter the protocol:</p>

@@ -38,6 +38,8 @@ jobs:
             console.log("exact", s.exact_match_pct, "precision", o.precision, "recall", o.recall);
             if (s.exact_match_pct < 100 || o.precision < 100 || o.recall < 100) process.exit(1);
           '
+      - name: Claim-check engine (synthetic + real-format CMS claims)
+        run: npm run test:engine
       - name: npm audit (high and up)
         run: npm audit --audit-level=high --omit=dev
 
@@ -61,3 +63,18 @@ jobs:
           npx wrangler dev --port 8787 > wrangler.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8787/ && break; sleep 2; done
           npm test || { tail -50 wrangler.log; exit 1; }
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Clerk + Stripe (test mode) end to end, local stand-ins
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: npm run test:e2e

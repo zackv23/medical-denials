@@ -19,3 +19,5 @@ STRIPE_PRICE_PREAUTH=
 STRIPE_PRICE_OTHER=
 # true = uploads, ingest and MCP need an active subscription
 BILLING_REQUIRED=false
+# Tests only: local Stripe stand-in (scripts/clerk-stripe-e2e-*.mjs). Ignored unless STRIPE_SECRET_KEY starts with sk_test_.
+STRIPE_API_BASE=

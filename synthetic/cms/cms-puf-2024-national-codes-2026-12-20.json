@@ -1,0 +1,679 @@
+{
+ "_source": "CMS, Medicare Physician & Other Practitioners - by Geography and Service, data year 2024 (release 2024-12-01, modified 2026-05-21), National rows. data.cms.gov dataset 6fea9d79-0129-4e4c-b1b8-23cd86a4f435. Aggregated Original Medicare Part B claims; no patient-level data. U.S. Government work.",
+ "_retrieved": "2026-12-20",
+ "_place_of_service": "O = office/non-facility, F = facility",
+ "rows": [
+  {
+   "HCPCS_Cd": "10060",
+   "HCPCS_Desc": "Simple or single drainage of skin abscess",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "32237",
+   "Avg_Sbmtd_Chrg": "448.99065453",
+   "Avg_Mdcr_Alowd_Amt": "98.493362596"
+  },
+  {
+   "HCPCS_Cd": "10060",
+   "HCPCS_Desc": "Simple or single drainage of skin abscess",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "234031",
+   "Avg_Sbmtd_Chrg": "249.62638044",
+   "Avg_Mdcr_Alowd_Amt": "120.50623764"
+  },
+  {
+   "HCPCS_Cd": "12001",
+   "HCPCS_Desc": "Simple repair of surface wound of scalp, neck, underarms, trunk, arms, or legs, 2.5 cm or less",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "100674",
+   "Avg_Sbmtd_Chrg": "404.7978481",
+   "Avg_Mdcr_Alowd_Amt": "41.085903014"
+  },
+  {
+   "HCPCS_Cd": "12001",
+   "HCPCS_Desc": "Simple repair of surface wound of scalp, neck, underarms, trunk, arms, or legs, 2.5 cm or less",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "45671",
+   "Avg_Sbmtd_Chrg": "286.74490092",
+   "Avg_Mdcr_Alowd_Amt": "79.158123755"
+  },
+  {
+   "HCPCS_Cd": "12002",
+   "HCPCS_Desc": "Simple repair of surface wound of scalp, neck, underarms, trunk, arms, or legs, 2.6-7.5 cm",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "97324",
+   "Avg_Sbmtd_Chrg": "494.86225618",
+   "Avg_Mdcr_Alowd_Amt": "54.629507624"
+  },
+  {
+   "HCPCS_Cd": "12002",
+   "HCPCS_Desc": "Simple repair of surface wound of scalp, neck, underarms, trunk, arms, or legs, 2.6-7.5 cm",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "25187",
+   "Avg_Sbmtd_Chrg": "322.8054953",
+   "Avg_Mdcr_Alowd_Amt": "95.184637313"
+  },
+  {
+   "HCPCS_Cd": "29125",
+   "HCPCS_Desc": "Application of nonmoveable forearm to hand splint",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "27902",
+   "Avg_Sbmtd_Chrg": "275.92877679",
+   "Avg_Mdcr_Alowd_Amt": "36.396568346"
+  },
+  {
+   "HCPCS_Cd": "29125",
+   "HCPCS_Desc": "Application of nonmoveable forearm to hand splint",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "37658",
+   "Avg_Sbmtd_Chrg": "221.95811966",
+   "Avg_Mdcr_Alowd_Amt": "62.143463806"
+  },
+  {
+   "HCPCS_Cd": "29515",
+   "HCPCS_Desc": "Application of short leg splint from calf to foot",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "15046",
+   "Avg_Sbmtd_Chrg": "307.44880433",
+   "Avg_Mdcr_Alowd_Amt": "43.604106075"
+  },
+  {
+   "HCPCS_Cd": "29515",
+   "HCPCS_Desc": "Application of short leg splint from calf to foot",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "19824",
+   "Avg_Sbmtd_Chrg": "208.04598366",
+   "Avg_Mdcr_Alowd_Amt": "66.865688055"
+  },
+  {
+   "HCPCS_Cd": "36415",
+   "HCPCS_Desc": "Insertion of needle into vein for collection of blood sample",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "76459",
+   "Avg_Sbmtd_Chrg": "21.48316261",
+   "Avg_Mdcr_Alowd_Amt": "8.6064053937"
+  },
+  {
+   "HCPCS_Cd": "36415",
+   "HCPCS_Desc": "Insertion of needle into vein for collection of blood sample",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "40204077.9",
+   "Avg_Sbmtd_Chrg": "21.815220279",
+   "Avg_Mdcr_Alowd_Amt": "8.4877338803"
+  },
+  {
+   "HCPCS_Cd": "71045",
+   "HCPCS_Desc": "X-ray of chest, 1 view",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "11962911",
+   "Avg_Sbmtd_Chrg": "52.957583758",
+   "Avg_Mdcr_Alowd_Amt": "8.3169155159"
+  },
+  {
+   "HCPCS_Cd": "71045",
+   "HCPCS_Desc": "X-ray of chest, 1 view",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "725151",
+   "Avg_Sbmtd_Chrg": "41.071204742",
+   "Avg_Mdcr_Alowd_Amt": "14.399786486"
+  },
+  {
+   "HCPCS_Cd": "71046",
+   "HCPCS_Desc": "X-ray of chest, 2 views",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "3463842",
+   "Avg_Sbmtd_Chrg": "55.402705577",
+   "Avg_Mdcr_Alowd_Amt": "10.261410734"
+  },
+  {
+   "HCPCS_Cd": "71046",
+   "HCPCS_Desc": "X-ray of chest, 2 views",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "3250829",
+   "Avg_Sbmtd_Chrg": "89.415070214",
+   "Avg_Mdcr_Alowd_Amt": "23.133710653"
+  },
+  {
+   "HCPCS_Cd": "73100",
+   "HCPCS_Desc": "X-ray of wrist, 2 views",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "65589",
+   "Avg_Sbmtd_Chrg": "43.309731205",
+   "Avg_Mdcr_Alowd_Amt": "8.0452193203"
+  },
+  {
+   "HCPCS_Cd": "73100",
+   "HCPCS_Desc": "X-ray of wrist, 2 views",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "142839",
+   "Avg_Sbmtd_Chrg": "87.041359433",
+   "Avg_Mdcr_Alowd_Amt": "26.570524997"
+  },
+  {
+   "HCPCS_Cd": "73110",
+   "HCPCS_Desc": "X-ray of wrist, minimum of 3 views",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "376582",
+   "Avg_Sbmtd_Chrg": "48.660970413",
+   "Avg_Mdcr_Alowd_Amt": "8.3422848941"
+  },
+  {
+   "HCPCS_Cd": "73110",
+   "HCPCS_Desc": "X-ray of wrist, minimum of 3 views",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "671082",
+   "Avg_Sbmtd_Chrg": "118.49902922",
+   "Avg_Mdcr_Alowd_Amt": "33.754336132"
+  },
+  {
+   "HCPCS_Cd": "73600",
+   "HCPCS_Desc": "X-ray of ankle, 2 views",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "68140",
+   "Avg_Sbmtd_Chrg": "44.803943058",
+   "Avg_Mdcr_Alowd_Amt": "7.7221945994"
+  },
+  {
+   "HCPCS_Cd": "73600",
+   "HCPCS_Desc": "X-ray of ankle, 2 views",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "128700",
+   "Avg_Sbmtd_Chrg": "80.643487646",
+   "Avg_Mdcr_Alowd_Amt": "25.004567444"
+  },
+  {
+   "HCPCS_Cd": "73610",
+   "HCPCS_Desc": "X-ray of ankle, minimum of 3 views",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "421970",
+   "Avg_Sbmtd_Chrg": "48.084274806",
+   "Avg_Mdcr_Alowd_Amt": "8.3262279309"
+  },
+  {
+   "HCPCS_Cd": "73610",
+   "HCPCS_Desc": "X-ray of ankle, minimum of 3 views",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "746729",
+   "Avg_Sbmtd_Chrg": "104.38908076",
+   "Avg_Mdcr_Alowd_Amt": "29.917475443"
+  },
+  {
+   "HCPCS_Cd": "80053",
+   "HCPCS_Desc": "Blood test, comprehensive group of blood chemicals",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "8565",
+   "Avg_Sbmtd_Chrg": "43.451175715",
+   "Avg_Mdcr_Alowd_Amt": "10.339952131"
+  },
+  {
+   "HCPCS_Cd": "80053",
+   "HCPCS_Desc": "Blood test, comprehensive group of blood chemicals",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "27211637.2",
+   "Avg_Sbmtd_Chrg": "61.449669718",
+   "Avg_Mdcr_Alowd_Amt": "10.329231958"
+  },
+  {
+   "HCPCS_Cd": "81002",
+   "HCPCS_Desc": "Urinalysis, manual test",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "238",
+   "Avg_Sbmtd_Chrg": "13.508319328",
+   "Avg_Mdcr_Alowd_Amt": "3.3615546218"
+  },
+  {
+   "HCPCS_Cd": "81002",
+   "HCPCS_Desc": "Urinalysis, manual test",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "2205580",
+   "Avg_Sbmtd_Chrg": "15.036017964",
+   "Avg_Mdcr_Alowd_Amt": "3.3920989854"
+  },
+  {
+   "HCPCS_Cd": "81003",
+   "HCPCS_Desc": "Automated urinalysis test",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "2072",
+   "Avg_Sbmtd_Chrg": "22.595617761",
+   "Avg_Mdcr_Alowd_Amt": "2.1426013514"
+  },
+  {
+   "HCPCS_Cd": "81003",
+   "HCPCS_Desc": "Automated urinalysis test",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "5686899",
+   "Avg_Sbmtd_Chrg": "15.179424045",
+   "Avg_Mdcr_Alowd_Amt": "2.1888045013"
+  },
+  {
+   "HCPCS_Cd": "82962",
+   "HCPCS_Desc": "Blood glucose (sugar) test performed by hand-held instrument",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "1025",
+   "Avg_Sbmtd_Chrg": "10.628429268",
+   "Avg_Mdcr_Alowd_Amt": "3.1811902439"
+  },
+  {
+   "HCPCS_Cd": "82962",
+   "HCPCS_Desc": "Blood glucose (sugar) test performed by hand-held instrument",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "761696",
+   "Avg_Sbmtd_Chrg": "16.21649007",
+   "Avg_Mdcr_Alowd_Amt": "3.1838288241"
+  },
+  {
+   "HCPCS_Cd": "83036",
+   "HCPCS_Desc": "Hemoglobin a1c level",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "3935",
+   "Avg_Sbmtd_Chrg": "38.540663278",
+   "Avg_Mdcr_Alowd_Amt": "9.412111817"
+  },
+  {
+   "HCPCS_Cd": "83036",
+   "HCPCS_Desc": "Hemoglobin a1c level",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "14587445.1",
+   "Avg_Sbmtd_Chrg": "58.044761153",
+   "Avg_Mdcr_Alowd_Amt": "9.4890258275"
+  },
+  {
+   "HCPCS_Cd": "85025",
+   "HCPCS_Desc": "Complete blood cell count (red cells, white blood cell, platelets), automated test and automated differential white blood cell count",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "10685",
+   "Avg_Sbmtd_Chrg": "31.678119794",
+   "Avg_Mdcr_Alowd_Amt": "7.5991268133"
+  },
+  {
+   "HCPCS_Cd": "85025",
+   "HCPCS_Desc": "Complete blood cell count (red cells, white blood cell, platelets), automated test and automated differential white blood cell count",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "26189197.1",
+   "Avg_Sbmtd_Chrg": "37.119407643",
+   "Avg_Mdcr_Alowd_Amt": "7.5937628977"
+  },
+  {
+   "HCPCS_Cd": "86308",
+   "HCPCS_Desc": "Screening test for mononucleosis (mono)",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "14585",
+   "Avg_Sbmtd_Chrg": "37.362577305",
+   "Avg_Mdcr_Alowd_Amt": "5.0472889955"
+  },
+  {
+   "HCPCS_Cd": "87426",
+   "HCPCS_Desc": "Detection test by immunoassay technique for severe acute respiratory syndrome coronavirus",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "12",
+   "Avg_Sbmtd_Chrg": "72.541666667",
+   "Avg_Mdcr_Alowd_Amt": "31.9"
+  },
+  {
+   "HCPCS_Cd": "87426",
+   "HCPCS_Desc": "Detection test by immunoassay technique for severe acute respiratory syndrome coronavirus",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "624247",
+   "Avg_Sbmtd_Chrg": "97.915107786",
+   "Avg_Mdcr_Alowd_Amt": "34.301153245"
+  },
+  {
+   "HCPCS_Cd": "87804",
+   "HCPCS_Desc": "Detection test by immunoassay with direct visual observation for influenza virus",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "107",
+   "Avg_Sbmtd_Chrg": "38.794579439",
+   "Avg_Mdcr_Alowd_Amt": "15.985046729"
+  },
+  {
+   "HCPCS_Cd": "87804",
+   "HCPCS_Desc": "Detection test by immunoassay with direct visual observation for influenza virus",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "1486200.2",
+   "Avg_Sbmtd_Chrg": "43.909338264",
+   "Avg_Mdcr_Alowd_Amt": "16.074784265"
+  },
+  {
+   "HCPCS_Cd": "87811",
+   "HCPCS_Desc": "Detection test by immunoassay with direct visual observation for severe acute respiratory syndrome coronavirus 2 (covid-19)",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "91",
+   "Avg_Sbmtd_Chrg": "66.332967033",
+   "Avg_Mdcr_Alowd_Amt": "40.55"
+  },
+  {
+   "HCPCS_Cd": "87811",
+   "HCPCS_Desc": "Detection test by immunoassay with direct visual observation for severe acute respiratory syndrome coronavirus 2 (covid-19)",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "856025",
+   "Avg_Sbmtd_Chrg": "145.03861024",
+   "Avg_Mdcr_Alowd_Amt": "40.11853551"
+  },
+  {
+   "HCPCS_Cd": "87880",
+   "HCPCS_Desc": "Detection test by immunoassay with direct visual observation for streptococcus, group a (strep)",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "85",
+   "Avg_Sbmtd_Chrg": "36.464470588",
+   "Avg_Mdcr_Alowd_Amt": "15.507647059"
+  },
+  {
+   "HCPCS_Cd": "87880",
+   "HCPCS_Desc": "Detection test by immunoassay with direct visual observation for streptococcus, group a (strep)",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "711132",
+   "Avg_Sbmtd_Chrg": "45.059203678",
+   "Avg_Mdcr_Alowd_Amt": "16.027509928"
+  },
+  {
+   "HCPCS_Cd": "90471",
+   "HCPCS_Desc": "Administration of vaccine",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "121",
+   "Avg_Sbmtd_Chrg": "36.472644628",
+   "Avg_Mdcr_Alowd_Amt": "17.574545455"
+  },
+  {
+   "HCPCS_Cd": "90471",
+   "HCPCS_Desc": "Administration of vaccine",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "283509",
+   "Avg_Sbmtd_Chrg": "49.985871771",
+   "Avg_Mdcr_Alowd_Amt": "18.790303412"
+  },
+  {
+   "HCPCS_Cd": "90715",
+   "HCPCS_Desc": "Diphtheria, tetanus, and acellular pertussis vaccine (7 years or older)",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "69",
+   "Avg_Sbmtd_Chrg": "141.52072464",
+   "Avg_Mdcr_Alowd_Amt": "36.907391304"
+  },
+  {
+   "HCPCS_Cd": "90715",
+   "HCPCS_Desc": "Diphtheria, tetanus, and acellular pertussis vaccine (7 years or older)",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "89496.5",
+   "Avg_Sbmtd_Chrg": "87.913238283",
+   "Avg_Mdcr_Alowd_Amt": "37.477859805"
+  },
+  {
+   "HCPCS_Cd": "93000",
+   "HCPCS_Desc": "Routine electrocardiogram (ecg) using at least 12 leads with interpretation and report",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "19697",
+   "Avg_Sbmtd_Chrg": "62.817042697",
+   "Avg_Mdcr_Alowd_Amt": "13.321623598"
+  },
+  {
+   "HCPCS_Cd": "93000",
+   "HCPCS_Desc": "Routine electrocardiogram (ecg) using at least 12 leads with interpretation and report",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "10124374",
+   "Avg_Sbmtd_Chrg": "69.032964445",
+   "Avg_Mdcr_Alowd_Amt": "14.199206821"
+  },
+  {
+   "HCPCS_Cd": "93010",
+   "HCPCS_Desc": "Routine electrocardiogram (ecg) using at least 12 leads with interpretation and report only",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "14525655",
+   "Avg_Sbmtd_Chrg": "45.368420137",
+   "Avg_Mdcr_Alowd_Amt": "7.958494247"
+  },
+  {
+   "HCPCS_Cd": "93010",
+   "HCPCS_Desc": "Routine electrocardiogram (ecg) using at least 12 leads with interpretation and report only",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "960999",
+   "Avg_Sbmtd_Chrg": "35.729137751",
+   "Avg_Mdcr_Alowd_Amt": "7.8086847957"
+  },
+  {
+   "HCPCS_Cd": "94640",
+   "HCPCS_Desc": "Inhalation treatment for airway obstruction or sputum production",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "469",
+   "Avg_Sbmtd_Chrg": "16.378251599",
+   "Avg_Mdcr_Alowd_Amt": "8.1839445629"
+  },
+  {
+   "HCPCS_Cd": "94640",
+   "HCPCS_Desc": "Inhalation treatment for airway obstruction or sputum production",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "236002.5",
+   "Avg_Sbmtd_Chrg": "52.816551731",
+   "Avg_Mdcr_Alowd_Amt": "7.3920124999"
+  },
+  {
+   "HCPCS_Cd": "96372",
+   "HCPCS_Desc": "Injection of drug or substance under skin or into muscle",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "7323",
+   "Avg_Sbmtd_Chrg": "41.794208658",
+   "Avg_Mdcr_Alowd_Amt": "13.053588693"
+  },
+  {
+   "HCPCS_Cd": "96372",
+   "HCPCS_Desc": "Injection of drug or substance under skin or into muscle",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "6920643.8",
+   "Avg_Sbmtd_Chrg": "55.332981336",
+   "Avg_Mdcr_Alowd_Amt": "13.422120708"
+  },
+  {
+   "HCPCS_Cd": "99202",
+   "HCPCS_Desc": "New patient office or other outpatient visit with straightforward medical decision making, if using time, 15 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "58759",
+   "Avg_Sbmtd_Chrg": "174.67440732",
+   "Avg_Mdcr_Alowd_Amt": "44.680458653"
+  },
+  {
+   "HCPCS_Cd": "99202",
+   "HCPCS_Desc": "New patient office or other outpatient visit with straightforward medical decision making, if using time, 15 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "774129",
+   "Avg_Sbmtd_Chrg": "171.22332659",
+   "Avg_Mdcr_Alowd_Amt": "67.876273838"
+  },
+  {
+   "HCPCS_Cd": "99203",
+   "HCPCS_Desc": "New patient office or other outpatient visit with low level of medical decision making, if using time, 30 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "585963",
+   "Avg_Sbmtd_Chrg": "248.2090826",
+   "Avg_Mdcr_Alowd_Amt": "77.457335156"
+  },
+  {
+   "HCPCS_Cd": "99203",
+   "HCPCS_Desc": "New patient office or other outpatient visit with low level of medical decision making, if using time, 30 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "8070604",
+   "Avg_Sbmtd_Chrg": "267.25210363",
+   "Avg_Mdcr_Alowd_Amt": "105.32667074"
+  },
+  {
+   "HCPCS_Cd": "99204",
+   "HCPCS_Desc": "New patient office or other outpatient visit with moderate level of medical decision making, if using time, 45 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "1261473",
+   "Avg_Sbmtd_Chrg": "386.9123665",
+   "Avg_Mdcr_Alowd_Amt": "127.13096374"
+  },
+  {
+   "HCPCS_Cd": "99204",
+   "HCPCS_Desc": "New patient office or other outpatient visit with moderate level of medical decision making, if using time, 45 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "11402207",
+   "Avg_Sbmtd_Chrg": "410.81996051",
+   "Avg_Mdcr_Alowd_Amt": "160.28076982"
+  },
+  {
+   "HCPCS_Cd": "99205",
+   "HCPCS_Desc": "New patient office or other outpatient visit with a high level of medical decision making, if using time, 60 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "714026",
+   "Avg_Sbmtd_Chrg": "545.87615959",
+   "Avg_Mdcr_Alowd_Amt": "176.33301583"
+  },
+  {
+   "HCPCS_Cd": "99205",
+   "HCPCS_Desc": "New patient office or other outpatient visit with a high level of medical decision making, if using time, 60 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "2338334",
+   "Avg_Sbmtd_Chrg": "560.91724735",
+   "Avg_Mdcr_Alowd_Amt": "213.6670814"
+  },
+  {
+   "HCPCS_Cd": "99211",
+   "HCPCS_Desc": "Office or other outpatient visit for the evaluation and management of established patient that may not require presence of healthcare professional",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "61708",
+   "Avg_Sbmtd_Chrg": "59.496336942",
+   "Avg_Mdcr_Alowd_Amt": "8.7980793414"
+  },
+  {
+   "HCPCS_Cd": "99211",
+   "HCPCS_Desc": "Office or other outpatient visit for the evaluation and management of established patient that may not require presence of healthcare professional",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "1240746",
+   "Avg_Sbmtd_Chrg": "60.227730293",
+   "Avg_Mdcr_Alowd_Amt": "22.940400606"
+  },
+  {
+   "HCPCS_Cd": "99212",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with straightforward medical decision making, if using time, 10 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "528845",
+   "Avg_Sbmtd_Chrg": "111.85781832",
+   "Avg_Mdcr_Alowd_Amt": "32.790148267"
+  },
+  {
+   "HCPCS_Cd": "99212",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with straightforward medical decision making, if using time, 10 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "6241712.6",
+   "Avg_Sbmtd_Chrg": "118.02894947",
+   "Avg_Mdcr_Alowd_Amt": "53.591808444"
+  },
+  {
+   "HCPCS_Cd": "99213",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with low level od decision making, if using time, 20 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "4505351",
+   "Avg_Sbmtd_Chrg": "175.75403586",
+   "Avg_Mdcr_Alowd_Amt": "61.145347854"
+  },
+  {
+   "HCPCS_Cd": "99213",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with low level od decision making, if using time, 20 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "64778139.1",
+   "Avg_Sbmtd_Chrg": "189.25214309",
+   "Avg_Mdcr_Alowd_Amt": "85.366781205"
+  },
+  {
+   "HCPCS_Cd": "99214",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with moderate level of decision making, if using time, 30 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "8298038",
+   "Avg_Sbmtd_Chrg": "257.03479204",
+   "Avg_Mdcr_Alowd_Amt": "90.365069147"
+  },
+  {
+   "HCPCS_Cd": "99214",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with moderate level of decision making, if using time, 30 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "95439230.1",
+   "Avg_Sbmtd_Chrg": "276.45170785",
+   "Avg_Mdcr_Alowd_Amt": "119.70540381"
+  },
+  {
+   "HCPCS_Cd": "99215",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with high level of medical decision making, if using time, 40 minutes or more",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "2595818",
+   "Avg_Sbmtd_Chrg": "409.06575784",
+   "Avg_Mdcr_Alowd_Amt": "136.70360745"
+  },
+  {
+   "HCPCS_Cd": "99215",
+   "HCPCS_Desc": "Established patient office or other outpatient visit with high level of medical decision making, if using time, 40 minutes or more",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "10326407",
+   "Avg_Sbmtd_Chrg": "406.36008139",
+   "Avg_Mdcr_Alowd_Amt": "169.67398399"
+  },
+  {
+   "HCPCS_Cd": "J0696",
+   "HCPCS_Desc": "Injection, ceftriaxone sodium, per 250 mg",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "336",
+   "Avg_Sbmtd_Chrg": "29.390357143",
+   "Avg_Mdcr_Alowd_Amt": "0.4518154762"
+  },
+  {
+   "HCPCS_Cd": "J0696",
+   "HCPCS_Desc": "Injection, ceftriaxone sodium, per 250 mg",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "2331376.9",
+   "Avg_Sbmtd_Chrg": "16.558534156",
+   "Avg_Mdcr_Alowd_Amt": "0.4503411739"
+  },
+  {
+   "HCPCS_Cd": "J1100",
+   "HCPCS_Desc": "Injection, dexamethasone sodium phosphate, 1 mg",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "12445",
+   "Avg_Sbmtd_Chrg": "26.492605062",
+   "Avg_Mdcr_Alowd_Amt": "0.112010446"
+  },
+  {
+   "HCPCS_Cd": "J1100",
+   "HCPCS_Desc": "Injection, dexamethasone sodium phosphate, 1 mg",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "16647184.7",
+   "Avg_Sbmtd_Chrg": "4.5612408559",
+   "Avg_Mdcr_Alowd_Amt": "0.1124193468"
+  },
+  {
+   "HCPCS_Cd": "J1885",
+   "HCPCS_Desc": "Injection, ketorolac tromethamine, per 15 mg",
+   "Place_Of_Srvc": "F",
+   "Tot_Srvcs": "568",
+   "Avg_Sbmtd_Chrg": "22.507359155",
+   "Avg_Mdcr_Alowd_Amt": "0.6557746479"
+  },
+  {
+   "HCPCS_Cd": "J1885",
+   "HCPCS_Desc": "Injection, ketorolac tromethamine, per 15 mg",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "1452860.8",
+   "Avg_Sbmtd_Chrg": "13.2281689",
+   "Avg_Mdcr_Alowd_Amt": "0.6530471192"
+  },
+  {
+   "HCPCS_Cd": "90460",
+   "HCPCS_Desc": "Administration of first vaccine or toxoid component with counseling (18 years or younger)",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "135",
+   "Avg_Sbmtd_Chrg": "49.103111111",
+   "Avg_Mdcr_Alowd_Amt": "21.494444444"
+  },
+  {
+   "HCPCS_Cd": "90686",
+   "HCPCS_Desc": "Influenza vaccine, quadrivalent, preservative free, 0.5 ml dosage",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "61281",
+   "Avg_Sbmtd_Chrg": "37.676824138",
+   "Avg_Mdcr_Alowd_Amt": "21.417239601"
+  },
+  {
+   "HCPCS_Cd": "G0439",
+   "HCPCS_Desc": "Annual wellness visit, includes a personalized prevention plan of service (pps), subsequent visit",
+   "Place_Of_Srvc": "O",
+   "Tot_Srvcs": "10019161",
+   "Avg_Sbmtd_Chrg": "277.81869471",
+   "Avg_Mdcr_Alowd_Amt": "118.08330822"
+  }
+ ]
+}
