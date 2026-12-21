@@ -2,6 +2,8 @@ import type { Env } from "./lib";
 import { CLAIM_STATUSES, uid } from "./lib";
 import { carcInfo, draftAppeal, parse835 } from "./eras";
 import { importDenials } from "./claims";
+import { checkClaim, type Claim } from "./claimcheck";
+import { searchPolicies } from "./policies";
 
 const TOOLS = [
   { name: "get_summary", description: "Totals of denied revenue and claim counts by status for the practice.", inputSchema: { type: "object", properties: {} } },
@@ -12,6 +14,8 @@ const TOOLS = [
   { name: "parse_835", description: "Parse raw X12 835 text into denials; set import=true to save them.", inputSchema: { type: "object", properties: { edi_text: { type: "string" }, import: { type: "boolean" } }, required: ["edi_text"] } },
   { name: "draft_appeal", description: "Draft an appeal letter for a claim (human review required).", inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
   { name: "list_connections", description: "List connected EHR/EMR/practice-management/billing systems and their status.", inputSchema: { type: "object", properties: {} } },
+  { name: "check_claim", description: "Run CMS-1500/UB-04 claim scrubber (NCCI/MUE/LCD/precheck) on a claim object.", inputSchema: { type: "object", properties: { claim: { type: "object" } }, required: ["claim"] } },
+  { name: "search_policies", description: "Search indexed payer medical policies (CMS NCD/LCD, commercial CPBs) by payer, CPT, CARC, or clinical text.", inputSchema: { type: "object", properties: { payer: { type: "string" }, cpt: { type: "string" }, carc: { type: "string" }, query: { type: "string" }, limit: { type: "number" } } } },
 ];
 
 type Rpc = { jsonrpc: "2.0"; id?: string | number | null; method: string; params?: any };
@@ -64,6 +68,20 @@ async function callTool(env: Env, practiceId: string, practiceName: string, name
     case "list_connections": {
       const r = await db.prepare("SELECT id, system_name, category, status, created_at FROM connections WHERE practice_id=?").bind(practiceId).all();
       return text(r.results);
+    }
+    case "check_claim": {
+      if (!a.claim || typeof a.claim !== "object") return { ...text("claim object is required"), isError: true };
+      return text(checkClaim(a.claim as Claim));
+    }
+    case "search_policies": {
+      const hits = await searchPolicies(env, {
+        payer: a.payer ? String(a.payer) : undefined,
+        cpt: a.cpt ? String(a.cpt) : undefined,
+        carc: a.carc ? String(a.carc) : undefined,
+        query: a.query ? String(a.query) : undefined,
+        limit: a.limit ? Number(a.limit) : 5,
+      });
+      return text(hits);
     }
   }
   return { ...text("Unknown tool"), isError: true };

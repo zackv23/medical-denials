@@ -1,0 +1,62 @@
+name: Medical Denials Continuous Pipeline & 100% Model Gate
+
+on:
+  push:
+    branches: [main, "deploy-*", "wzv81/*"]
+  pull_request:
+  schedule:
+    # Continuous 6-hour verification of the deterministic clinical-to-claim engine
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medical-denials-continuous-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  continuous-model-gate:
+    name: Typecheck, Precheck & 1,000-Claim 100% Synthetic Regression Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: AMA 2021 E/M & Modifier 25 precheck suite
+        run: npm run test:precheck
+      - name: Score 1,000 synthetic CMS-1500 & UB-04 claims
+        run: npm run test:synthetic
+      - name: Enforce 100% Exact Match / Precision / Recall & Publish Summary
+        run: |
+          node -e '
+            const fs = require("fs");
+            const s = require("./synthetic/results/score-after-2026-12-11.json");
+            const o = s.overall;
+            const summary = [
+              "## Medical Denials 24/7 Continuous QA Gate",
+              "",
+              `- **Claims Evaluated:** \`${s.total_claims ?? 1000}\``,
+              `- **Exact Match:** \`${s.exact_match_pct}%\``,
+              `- **Precision:** \`${o.precision}%\``,
+              `- **Recall:** \`${o.recall}%\``,
+              "",
+            ].join("\n");
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+            }
+            console.log(summary);
+            if (s.exact_match_pct < 100 || o.precision < 100 || o.recall < 100) process.exit(1);
+          '
+      - name: Validate Wrangler config & D1 migrations
+        run: |
+          test -f wrangler.jsonc
+          test -f migrations/0001_init.sql
+          npm run db:migrate:local

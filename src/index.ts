@@ -8,6 +8,8 @@ import { carcInfo, draftAppeal, looksLike835, parse835, parseCsv, type Denial } 
 import { importDenials } from "./claims";
 import { handleMcp } from "./mcp";
 import { precheckBatch, type Visit } from "./precheck";
+import { checkClaimBatch, type Claim } from "./claimcheck";
+import { searchPolicies, upsertPolicy, type PolicyInput } from "./policies";
 
 type Vars = { user: { id: string; email: string; name: string; practice_id: string }; practice: { id: string; name: string; doctor_count: number; bonus_cents: number } };
 type C = Context<{ Bindings: Env; Variables: Vars }>;
@@ -111,6 +113,9 @@ app.use("/api/uploads", requireAuth); app.use("/api/files/*", requireAuth); app.
 app.use("/api/tokens/*", requireAuth); app.use("/api/tokens", requireAuth);
 app.use("/api/connections/*", requireAuth); app.use("/api/connections", requireAuth);
 app.use("/api/precheck", requireAuth);
+app.use("/api/claimcheck", requireAuth);
+app.use("/api/policies", requireAuth);
+app.use("/api/policies/*", requireAuth);
 
 app.get("/api/me", async (c: C) => c.json({ user: c.get("user"), practice: c.get("practice"), hipaa_signed: await hipaaSigned(c), bonus_deadline: BONUS_DEADLINE }));
 
@@ -372,6 +377,74 @@ app.post("/api/precheck", async (c: C) => {
   const out = precheckBatch(visits);
   await audit(c, c.get("practice").id, c.get("user").id, "precheck", `${out.visits} visits, ${out.visits_flagged} flagged`);
   return c.json(out);
+});
+
+// ---------- claim scrubber (CMS-1500/837P & UB-04/837I + NCCI/MUE/LCD) ----------
+app.post("/api/claimcheck", async (c: C) => {
+  if (!(await hipaaSigned(c))) return c.json({ error: "sign the HIPAA release first" }, 409);
+  const body = await c.req.json().catch(() => null);
+  const claims: Claim[] = Array.isArray(body) ? body : body?.claims;
+  if (!Array.isArray(claims) || !claims.length) return c.json({ error: "send { claims: [...] }" }, 400);
+  if (claims.length > 200) return c.json({ error: "max 200 claims per request" }, 400);
+  const bad = claims.find((cl) => !cl || typeof cl.claim_id !== "string" || !["CMS-1500", "UB-04"].includes(cl.form) || !Array.isArray(cl.lines) || !cl.claim_info);
+  if (bad) return c.json({ error: "each claim needs claim_id, form (CMS-1500|UB-04), claim_info and lines[]" }, 400);
+  const out = checkClaimBatch(claims);
+  if (body?.include_policies) {
+    const enriched = await Promise.all(out.results.map(async (r, i) => {
+      const cl = claims[i];
+      const cpts = [...new Set(cl.lines.map((l) => l.cpt).filter(Boolean))];
+      const payer = cl.payer?.name ?? cl.payer?.type ?? "";
+      const policies = cpts.length
+        ? (await Promise.all(cpts.slice(0, 5).map((cpt) => searchPolicies(c.env, { payer, cpt, limit: 2 })))).flat()
+        : [];
+      return { ...r, policies };
+    }));
+    await audit(c, c.get("practice").id, c.get("user").id, "claimcheck", `${out.claims} claims, ${out.claims_flagged} flagged`);
+    return c.json({ ...out, results: enriched });
+  }
+  await audit(c, c.get("practice").id, c.get("user").id, "claimcheck", `${out.claims} claims, ${out.claims_flagged} flagged`);
+  return c.json(out);
+});
+
+// ---------- payer medical policies (RAG store & hybrid search) ----------
+app.get("/api/policies/search", async (c: C) => {
+  const hits = await searchPolicies(c.env, {
+    payer: c.req.query("payer") ?? undefined,
+    cpt: c.req.query("cpt") ?? undefined,
+    carc: c.req.query("carc") ?? undefined,
+    query: c.req.query("q") ?? undefined,
+    limit: c.req.query("limit") ? Number(c.req.query("limit")) : 5,
+  });
+  return c.json({ count: hits.length, results: hits });
+});
+
+app.get("/api/policies/:id", async (c: C) => {
+  const policy = await c.env.DB.prepare("SELECT * FROM payer_policies WHERE id=?").bind(c.req.param("id")).first<any>();
+  if (!policy) return c.json({ error: "policy not found" }, 404);
+  const chunks = (await c.env.DB.prepare("SELECT id, chunk_index, section, content FROM policy_chunks WHERE policy_id=? ORDER BY chunk_index").bind(policy.id).all()).results;
+  return c.json({
+    ...policy,
+    cpt_codes: JSON.parse(policy.cpt_codes || "[]"),
+    icd10_codes: JSON.parse(policy.icd10_codes || "[]"),
+    criteria: JSON.parse(policy.criteria_json || "[]"),
+    chunks,
+  });
+});
+
+app.post("/api/policies", async (c: C) => {
+  const body = await c.req.json().catch(() => null);
+  const items: PolicyInput[] = Array.isArray(body) ? body : Array.isArray(body?.policies) ? body.policies : body ? [body] : [];
+  if (!items.length) return c.json({ error: "send a policy object or { policies: [...] }" }, 400);
+  if (items.length > 50) return c.json({ error: "max 50 policies per request" }, 400);
+  for (const p of items) {
+    if (!p?.payer_name || !p?.policy_number || !p?.title || !p?.full_text) {
+      return c.json({ error: "each policy needs payer_name, policy_number, title and full_text" }, 400);
+    }
+  }
+  const results = [];
+  for (const p of items) results.push(await upsertPolicy(c.env, p));
+  await audit(c, c.get("practice").id, c.get("user").id, "policies_upserted", `${results.length} policies`);
+  return c.json({ ok: true, count: results.length, results });
 });
 
 app.notFound((c) => (c.req.path.startsWith("/api/") ? c.json({ error: "not found" }, 404) : c.env.ASSETS.fetch(c.req.raw)));
