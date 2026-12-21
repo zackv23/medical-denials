@@ -61,3 +61,22 @@ jobs:
           npx wrangler dev --port 8787 > wrangler.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8787/ && break; sleep 2; done
           npm test || { tail -50 wrangler.log; exit 1; }
+
+  platform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r platform/backend/requirements.txt httpx pytest
+      - name: Backend tests (837 / 835 scanners and API)
+        working-directory: platform/backend
+        run: python -m pytest -q tests
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Frontend build
+        working-directory: platform/frontend
+        run: npm ci && npx next build
