@@ -40,6 +40,8 @@ jobs:
           '
       - name: Claim-check engine (synthetic + real-format CMS claims)
         run: npm run test:engine
+      - name: ANSI X12 837P/837I parser round trip
+        run: npm run test:x12
       - name: npm audit (high and up)
         run: npm audit --audit-level=high --omit=dev
 

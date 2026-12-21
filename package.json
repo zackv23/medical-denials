@@ -13,6 +13,7 @@
     "test:auth-billing": "node scripts/auth-billing-test.mjs",
     "stripe:setup": "node scripts/stripe-setup.mjs",
     "test:precheck": "node --experimental-strip-types scripts/precheck-samples-2026-11-27.mjs",
+    "test:x12": "node --experimental-strip-types --no-warnings scripts/x12-837-test-2026-12-21.mjs",
     "test:engine": "node --experimental-strip-types --no-warnings scripts/engine-test-2026-12-20.mjs",
     "test:e2e": "node scripts/clerk-stripe-e2e-2026-12-20.mjs",
     "build:cms-testset": "node synthetic/cms/build-cms-testset-2026-12-20.mjs",
