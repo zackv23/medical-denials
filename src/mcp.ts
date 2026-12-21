@@ -2,6 +2,7 @@ import type { Env } from "./lib";
 import { CLAIM_STATUSES, uid } from "./lib";
 import { carcInfo, draftAppeal, SPECIALTY_DENIAL_PATTERNS, parse835 } from "./eras";
 import { importDenials } from "./claims";
+import { CLAIM_SCHEMA, MAX_BATCH, RULES, checkRequest, rulesCatalog } from "./engine";
 
 const TOOLS = [
   { name: "get_summary", description: "Totals of denied revenue and claim counts by status for the practice.", inputSchema: { type: "object", properties: {} } },
@@ -11,6 +12,10 @@ const TOOLS = [
   { name: "add_denial", description: "Record a denied claim manually.", inputSchema: { type: "object", properties: { claim_id: { type: "string" }, carc: { type: "string" }, denied_amount: { type: "number" }, payer_icn: { type: "string" }, payer: { type: "string" }, notes: { type: "string" } }, required: ["claim_id", "carc", "denied_amount"] } },
   { name: "parse_835", description: "Parse raw X12 835 text into denials; set import=true to save them.", inputSchema: { type: "object", properties: { edi_text: { type: "string" }, import: { type: "boolean" } }, required: ["edi_text"] } },
   { name: "draft_appeal", description: "Draft an appeal letter for a claim (human review required).", inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
+  { name: "check_claim", description: "Check one claim BEFORE it is submitted. Returns verdict (ready | fix_before_submit | review), denial risk, dollars at risk, the CARC/RARC a payer would likely send, and a fix for each finding. Nothing is stored. Call get_claim_schema for the full field list.", inputSchema: { type: "object", properties: { claim: CLAIM_SCHEMA }, required: ["claim"] } },
+  { name: "check_claims", description: `Check up to ${MAX_BATCH} claims in one call. Optional options.ncci_ptp ([col1, col2, modifier_indicator] triples) and options.mue ({ code: max_units }) load the practice's licensed CMS NCCI/MUE tables for this call.`, inputSchema: { type: "object", properties: { claims: { type: "array", items: CLAIM_SCHEMA, maxItems: MAX_BATCH }, options: { type: "object", properties: { ncci_ptp: { type: "array", items: { type: "array", items: { type: "string" } } }, mue: { type: "object", additionalProperties: { type: "number" } } } } }, required: ["claims"] } },
+  { name: "list_check_rules", description: "Every rule the claim checker runs, with severity, the CARC/RARC a payer would send, and how to fix it. Pass rule to get one.", inputSchema: { type: "object", properties: { rule: { type: "string" } } } },
+  { name: "get_claim_schema", description: "JSON Schema for the claim object that check_claim and check_claims take.", inputSchema: { type: "object", properties: {} } },
   { name: "list_connections", description: "List connected EHR/EMR/practice-management/billing systems and their status.", inputSchema: { type: "object", properties: {} } },
 ];
 
@@ -62,6 +67,17 @@ async function callTool(env: Env, practiceId: string, practiceName: string, name
       const c = await findClaim(env, practiceId, String(a.id));
       return c ? text(draftAppeal(c, practiceName, specialty)) : { ...text("Claim not found"), isError: true };
     }
+    case "check_claim":
+    case "check_claims": {
+      const out = checkRequest(name === "check_claim" ? { claim: a.claim } : { claims: a.claims, options: a.options });
+      if (!out.ok) return { ...text({ error: out.error, errors: out.errors }), isError: true };
+      return text(name === "check_claim" ? { engine_version: out.result.engine_version, ...out.result.results[0], disclaimer: out.result.disclaimer } : out.result);
+    }
+    case "list_check_rules": {
+      if (a.rule) return RULES[a.rule] ? text(RULES[a.rule]) : { ...text(`Unknown rule. Known: ${Object.keys(RULES).join(", ")}`), isError: true };
+      return text(rulesCatalog());
+    }
+    case "get_claim_schema": return text(CLAIM_SCHEMA);
     case "list_connections": {
       const r = await db.prepare("SELECT id, system_name, category, status, created_at FROM connections WHERE practice_id=?").bind(practiceId).all();
       return text(r.results);
@@ -76,8 +92,8 @@ export async function handleMcp(env: Env, practiceId: string, practiceName: stri
     try {
       switch (m.method) {
         case "initialize":
-          return ok(m.id, { protocolVersion: m.params?.protocolVersion ?? "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "proclaim", version: "0.2.0" },
-            instructions: "Tools for managing a medical practice's denied claims. Contains PHI: use only within HIPAA-compliant workflows." });
+          return ok(m.id, { protocolVersion: m.params?.protocolVersion ?? "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "proclaim", version: "0.3.0" },
+            instructions: "Proclaim checks medical claims before they are submitted (check_claim, check_claims) and manages a practice's denied claims. Contains PHI: use only within HIPAA-compliant workflows. Findings are suggestions; a certified coder or the clinician confirms each change." });
         case "ping": return ok(m.id, {});
         case "tools/list": return ok(m.id, { tools: TOOLS });
         case "tools/call": return ok(m.id, await callTool(env, practiceId, practiceName, m.params?.name, m.params?.arguments ?? {}, specialty));

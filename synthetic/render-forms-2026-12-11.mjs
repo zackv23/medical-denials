@@ -134,6 +134,7 @@ function x12(c, ctrl) {
     if (inst) add("SV2", l.revenue_code, l.cpt ? proc : "", l.charge.toFixed(2), "UN", String(l.units));
     else add("SV1", proc, l.charge.toFixed(2), "UN", String(l.units), "", "", l.dx_pointers.map((x) => "ABCDEFGHIJKL".indexOf(x) + 1).filter((n) => n > 0).join(":"));
     add("DTP", "472", "D8", d8(l.dos_from));
+    if (l.ndc) { add("LIN", "", "N4", l.ndc.replace(/-/g, "")); add("CTP", "", "", "", String(l.units), "UN"); } // 2410 drug identification
   });
   add("SE", String(seg.length + 1), pad4(ctrl));
   return seg;

@@ -13,6 +13,22 @@
   RAILWAY_RUN_UID=0. URL https://proclaim-web-production.up.railway.app. Source branch claim-precheck-platform-2026-12-21 (PR #26).
 - Tests: `cd platform/backend && python -m pytest -q tests` (6 pass). CI job `platform` in ci.yml.
 
+## Build state (2026-12-20, branch claim-check-api-2026-12-20)
+- PR #5 (rebrand), #7 (deploy-full-app) and #8 (clerk-stripe-billing) were already merged on 2026-12-13. Open: dependabot #21-#23.
+- MERGING TO THE DEFAULT BRANCH DEPLOYS TO PRODUCTION (Cloudflare Workers Builds). Only merge with Zack's yes.
+- src/engine.ts: agent contract over claimcheck.ts + precheck.ts. RULES catalog (severity critical|high|revenue|compliance, predicted CARC/RARC,
+  scope, fix), validateClaim (422 with JSON paths), normalizeClaim, runCheck, checkRequest (claim | claim[] | {claim} | {claims, options}), CLAIM_SCHEMA.
+- Routes: GET /api/v1, /api/v1/rules, /api/v1/schema (public); POST /api/v1/check (bearerPractice(): dop_ key or Clerk token; or session).
+  CSRF middleware lets /api/v1/* through cross-origin only with a Bearer header. MCP tools added: check_claim, check_claims, list_check_rules, get_claim_schema (server 0.3.0).
+- claimcheck.ts new rules: preventive_problem_no_25, age_code_mismatch, vaccine_admin_age, medicare_noncovered_preventive (ageOn()).
+- billing.ts: stripeBase(env) honors STRIPE_API_BASE only with sk_test_ keys (local Stripe stand-in for tests).
+- Tests: npm run test:engine (2,000 synthetic + 180 CMS real-format, all exact), npm run test:e2e (28 checks: Clerk JWT -> onboard -> HIPAA -> 402 ->
+  checkout -> webhook -> $ bonus credit -> /api/v1/check + MCP -> meter events -> portal -> cancel -> 402), npm test (31). CI runs all three.
+- synthetic/cms/: CMS 2024 national charges (cms-puf-2024-national-codes-2026-12-20.json), builder, README; data/cms-realformat-2026-12-20.json.
+- Network from Claude's cloud sandbox: downloads.cms.gov, www.cms.gov, api.stripe.com and *.clerk.accounts.dev are blocked; data.cms.gov works through Firecrawl.
+- Not done / waiting on Zack: a Stripe test account for Proclaim (only the two live Big Bank Bonus accounts are connected; Proclaim must stay separate);
+  CLERK_SECRET_KEY + Stripe test keys as Worker secrets; CMS NCCI/MUE files need the AMA license accepted; ICD-10 billable/deleted-code check needs the code table.
+
 ## Deployment state (2026-12-13)
 - Product name on all pages: Proclaim (Medical Care Protocol). Worker name stays `denialops`.
 - Cloudflare account 942e50de2b259c5d0290bb04b5821ebe, workers.dev subdomain `zvalos` -> https://denialops.zvalos.workers.dev
@@ -39,7 +55,7 @@
 
 ## Key paths
 - src/precheck.ts — note vs code E/M, add-ons, modifier 25. Visit.diagnoses (ICD-10) is optional input.
-- src/claimcheck.ts — checkClaim(claim, { ptp, mue, coverage }) / checkClaimBatch. Not wired to an API route yet.
+- src/claimcheck.ts — checkClaim(claim, { ptp, mue, coverage }) / checkClaimBatch. Served through src/engine.ts (/api/v1/check, MCP check_claim).
 - src/eras.ts — 835 parser, CARC_MAP, appeal drafts.
 - synthetic/ — generator, answer key, forms, screenshots, X12 test files, scores (see synthetic/README.md).
 - .github/workflows/ci.yml (2026-12-13) — runs on every PR and on push to the default branch: typecheck, test:precheck, test:synthetic (gate: score-after must stay 100% exact/precision/recall), npm audit --audit-level=high --omit=dev, local D1 migrations + npm test against wrangler dev. No secrets used.
@@ -54,3 +70,4 @@
 ## Env keys
 - ENCRYPTION_KEY (wrangler secret), CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (GitHub Actions secrets).
 - Worker secrets: CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY, CLERK_JWT_KEY (opt), CLERK_AUTHORIZED_PARTIES (opt), ALLOW_PASSWORD_AUTH, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_PREAUTH, STRIPE_PRICE_OTHER, BILLING_REQUIRED.
+- Test-only: STRIPE_API_BASE (ignored unless STRIPE_SECRET_KEY is sk_test_…).

@@ -13,14 +13,18 @@
     "test:auth-billing": "node scripts/auth-billing-test.mjs",
     "stripe:setup": "node scripts/stripe-setup.mjs",
     "test:precheck": "node --experimental-strip-types scripts/precheck-samples-2026-11-27.mjs",
+    "test:x12": "node --experimental-strip-types --no-warnings scripts/x12-837-test-2026-12-21.mjs",
+    "test:engine": "node --experimental-strip-types --no-warnings scripts/engine-test-2026-12-20.mjs",
+    "test:e2e": "node scripts/clerk-stripe-e2e-2026-12-20.mjs",
+    "build:cms-testset": "node synthetic/cms/build-cms-testset-2026-12-20.mjs",
     "test:synthetic": "node --experimental-strip-types --no-warnings synthetic/score-2026-12-11.mjs after-2026-12-11"
   },
   "dependencies": {
-    "hono": "^5.0.0"
+    "hono": "^5.0.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261208.1",
+    "@cloudflare/workers-types": "^5.20261211.1",
     "typescript": "^7.0.2",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.173.1"
   }
 }

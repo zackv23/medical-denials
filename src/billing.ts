@@ -29,13 +29,17 @@ export function formEncode(obj: Record<string, unknown>, prefix = ""): string {
   return out.filter(Boolean).join("&");
 }
 
+/** Stripe API host. STRIPE_API_BASE (a local stand-in for end-to-end tests) is honored only with a test-mode key. */
+export const stripeBase = (env: Env) =>
+  env.STRIPE_API_BASE && env.STRIPE_SECRET_KEY?.startsWith("sk_test_") ? env.STRIPE_API_BASE.replace(/\/$/, "") : "https://api.stripe.com";
+
 export async function stripe<T = any>(env: Env, method: "GET" | "POST", path: string, params?: Record<string, unknown>, idempotencyKey?: string, fetcher: typeof fetch = fetch): Promise<T> {
   if (!env.STRIPE_SECRET_KEY) throw new Error("STRIPE_SECRET_KEY is not configured");
   const qs = method === "GET" && params ? `?${formEncode(params)}` : "";
   const headers: Record<string, string> = { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "stripe-version": "2025-03-31.basil" };
   if (method === "POST") headers["content-type"] = "application/x-www-form-urlencoded";
   if (idempotencyKey) headers["idempotency-key"] = idempotencyKey;
-  const r = await fetcher(`https://api.stripe.com${path}${qs}`, { method, headers, body: method === "POST" ? formEncode(params ?? {}) : undefined });
+  const r = await fetcher(`${stripeBase(env)}${path}${qs}`, { method, headers, body: method === "POST" ? formEncode(params ?? {}) : undefined });
   const j: any = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`Stripe ${path}: ${j?.error?.message ?? r.status}`);
   return j as T;
