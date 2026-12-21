@@ -1,5 +1,11 @@
 # Proclaim (medical-denials) — notes for Claude sessions
 
+## Marketing launch (2026-12-21, branch marketing-launch-2026-12-21, PR #25 stacked on #24)
+- public/audit.html: free denial audit page (urgent care + pediatrics). Form POSTs /api/waitlist with role audit_<type>[:<src>]; ?type=urgent_care|pediatrics|primary_care&src=email1 preselects type and tags the source.
+- index.html: Free audit nav + CTAs, tier labels now 1 / 2 / 3+ providers (matches bonusForDoctors), #features anchor, meta/OG. public/robots.txt, public/sitemap.xml.
+- Outreach: 5 Gmail drafts (zvalos@gmail.com) to prospects from Drive sheet proclaim-beta-prospects-npi-2026-12-19_v3; not sent.
+- Open: landing pricing copy says fees on "recovered" claims; feesAndCredit()/Stripe meters bill on denied amounts. Zack to decide which is right.
+
 ## Build state (2026-12-20, branch claim-check-api-2026-12-20)
 - PR #5 (rebrand), #7 (deploy-full-app) and #8 (clerk-stripe-billing) were already merged on 2026-12-13. Open: dependabot #21-#23.
 - MERGING TO THE DEFAULT BRANCH DEPLOYS TO PRODUCTION (Cloudflare Workers Builds). Only merge with Zack's yes.
