@@ -57,3 +57,11 @@ function nav(user, here) {
 
 // Same-origin path from ?next= (used after login/signup).
 function nextPath(fallback) { const n = new URLSearchParams(location.search).get("next") || ""; return /^\/(?!\/)/.test(n) ? n : fallback; }
+
+// Clerk components styled to the Proclaim brand (login, sign-up).
+const CLERK_LOOK = {
+  variables: { colorPrimary: "#c8202f", colorText: "#12284a", colorTextSecondary: "#5a6478", colorBackground: "#ffffff",
+    colorInputText: "#12284a", fontFamily: "'Public Sans', system-ui, sans-serif", borderRadius: "6px", fontSize: "16px" },
+  elements: { rootBox: { width: "100%" }, cardBox: { width: "100%", boxShadow: "none", border: "0" }, card: { boxShadow: "none", border: "0" },
+    headerTitle: { display: "none" }, headerSubtitle: { display: "none" }, footer: { display: "none" } },
+};

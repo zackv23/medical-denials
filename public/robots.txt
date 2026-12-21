@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /connect/
+Sitemap: https://denialops.zvalos.workers.dev/sitemap.xml

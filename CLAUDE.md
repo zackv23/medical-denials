@@ -13,6 +13,12 @@
   RAILWAY_RUN_UID=0. URL https://proclaim-web-production.up.railway.app. Source branch claim-precheck-platform-2026-12-21 (PR #26).
 - Tests: `cd platform/backend && python -m pytest -q tests` (6 pass). CI job `platform` in ci.yml.
 
+## Marketing launch (2026-12-21, branch marketing-launch-2026-12-21, PR #25 stacked on #24)
+- public/audit.html: free denial audit page (urgent care + pediatrics). Form POSTs /api/waitlist with role audit_<type>[:<src>]; ?type=urgent_care|pediatrics|primary_care&src=email1 preselects type and tags the source.
+- index.html: Free audit nav + CTAs, tier labels now 1 / 2 / 3+ providers (matches bonusForDoctors), #features anchor, meta/OG. public/robots.txt, public/sitemap.xml.
+- 2026-12-21 redesign: index.html, login.html, signup.html rebuilt on public/brand.css + public/auth.css (Public Sans, CMS-1500 red #c8202f, navy #12284a), favicon.svg brand mark, CLERK_LOOK appearance in app.js. Pricing copy now matches code (3% prior-auth denials, ⅓ other denied).
+- Outreach: 5 Gmail drafts (zvalos@gmail.com) to prospects from Drive sheet proclaim-beta-prospects-npi-2026-12-19_v3; not sent.
+
 ## Build state (2026-12-20, branch claim-check-api-2026-12-20)
 - PR #5 (rebrand), #7 (deploy-full-app) and #8 (clerk-stripe-billing) were already merged on 2026-12-13. Open: dependabot #21-#23.
 - MERGING TO THE DEFAULT BRANCH DEPLOYS TO PRODUCTION (Cloudflare Workers Builds). Only merge with Zack's yes.
