@@ -1,5 +1,18 @@
 # Proclaim (medical-denials) — notes for Claude sessions
 
+## Claim precheck platform on Railway (2026-12-21) — `platform/`
+- FastAPI backend (`platform/backend/app`): x12.py (837P/837I parser), rules.py (49 pre-claim rules, remediation, recovery value),
+  era.py (835 post-claim triage: CARC/RARC work paths, appeal deadlines), payers.py (AHCCCS plan detection, AZ windows),
+  db.py (SQLAlchemy: batches, claims, audit_events; kind = pre|post), auth.py (Clerk JWT via JWKS; APP_ACCESS_TOKEN fallback), main.py (API + static).
+- API: POST /api/claims/upload (auto-detects 837 vs 835), GET /api/stats, /api/batches, /api/batches/{id}, DELETE /api/batches/{id},
+  GET/PATCH /api/claims/{id}, GET /api/claims, /api/rules, /api/config, /api/health, /api/docs.
+- Next.js 16 static export (`platform/frontend`): / homepage, /login, /signup (Clerk @clerk/react), /dashboard, /batch?id=.
+- `platform/Dockerfile` builds both. Config from `.env.master` (git-ignored; `.env.master.example`), env vars win.
+- Env keys: DATABASE_URL, CLERK_PUBLISHABLE_KEY, CLERK_JWT_KEY, CLERK_AUTHORIZED_PARTIES, APP_ACCESS_TOKEN, MAX_UPLOAD_MB, CORS_ORIGINS, STATIC_DIR, PORT.
+- Railway: project `proclaim` (efb743d9-bd9d-4763-a461-32138bf854d5), service proclaim-web, volume /data, rootDirectory /platform,
+  RAILWAY_RUN_UID=0. URL https://proclaim-web-production.up.railway.app. Source branch claim-precheck-platform-2026-12-21 (PR #26).
+- Tests: `cd platform/backend && python -m pytest -q tests` (6 pass). CI job `platform` in ci.yml.
+
 ## Marketing launch (2026-12-21, branch marketing-launch-2026-12-21, PR #25 stacked on #24)
 - public/audit.html: free denial audit page (urgent care + pediatrics). Form POSTs /api/waitlist with role audit_<type>[:<src>]; ?type=urgent_care|pediatrics|primary_care&src=email1 preselects type and tags the source.
 - index.html: Free audit nav + CTAs, tier labels now 1 / 2 / 3+ providers (matches bonusForDoctors), #features anchor, meta/OG. public/robots.txt, public/sitemap.xml.

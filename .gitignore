@@ -2,3 +2,10 @@ node_modules
 .wrangler
 .dev.vars
 .env
+.env.master
+__pycache__/
+.venv/
+*.db
+platform/frontend/.next/
+platform/frontend/out/
+!.env.master.example

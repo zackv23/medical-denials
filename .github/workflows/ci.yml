@@ -80,3 +80,22 @@ jobs:
         env:
           WRANGLER_SEND_METRICS: "false"
         run: npm run test:e2e
+
+  platform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r platform/backend/requirements.txt httpx pytest
+      - name: Backend tests (837 / 835 scanners and API)
+        working-directory: platform/backend
+        run: python -m pytest -q tests
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Frontend build
+        working-directory: platform/frontend
+        run: npm ci && npx next build
