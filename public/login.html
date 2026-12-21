@@ -1,26 +1,37 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Log in — Proclaim</title><link rel="stylesheet" href="/styles.css"></head><body>
-<header class="top"><div class="wrap" id="nav"></div></header>
-<main class="wrap"><div class="card auth"><h1>Log in</h1>
-<div id="clerk-signin"></div>
-<form class="stack" id="f" hidden>
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-<button class="btn">Log in</button></form>
-<div class="msg err" id="m" hidden role="alert"></div>
-<p>New here? <a href="/signup.html">Create a new account</a></p></div></main>
+<title>Sign in — Proclaim</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/auth.css"></head><body>
+<header class="bar"><div class="shell">
+  <a class="mark" href="/" aria-label="Proclaim home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="#fff" stroke="#12284a" stroke-width="3"/><path d="M2.5 11.5h27M2.5 20.5h27" stroke="#f2c9cc" stroke-width="2"/><path d="M9 16.5l5 5 9.5-11" fill="none" stroke="#c8202f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Proclaim</a>
+</div></header>
+<main class="auth-main"><div class="auth-col">
+  <h1>Sign in</h1>
+  <p class="sub">Your denials, appeals and claim checks are where you left them.</p>
+  <div class="auth-card">
+    <div id="clerk-signin"></div>
+    <form id="f" hidden>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="b b-red" type="submit">Sign in</button>
+    </form>
+    <p class="auth-msg" id="m" hidden role="alert"></p>
+  </div>
+  <p class="auth-alt">New to Proclaim? <a href="/signup.html">Create an account</a> or <a href="/audit.html">get a free denial audit</a> first.</p>
+</div></main>
 <script src="/app.js"></script><script>
-nav(null,"/login.html");
 (async()=>{
+  const f=document.getElementById("f"),m=document.getElementById("m");
+  const err=t=>{m.textContent=t;m.hidden=false};
   const cfg=await config();
-  let ck=null; try{ck=await clerk()}catch(x){show(m,x.message)}
+  let ck=null; try{ck=await clerk()}catch(x){err("Sign-in didn't load. Refresh the page to try again.")}
   if(ck){
     if(ck.user){location.href=nextPath("/dashboard.html");return}
-    ck.mountSignIn(document.getElementById("clerk-signin"),{signUpUrl:"/signup.html",forceRedirectUrl:nextPath("/dashboard.html"),signUpForceRedirectUrl:"/signup.html"});
+    ck.mountSignIn(document.getElementById("clerk-signin"),{appearance:CLERK_LOOK,signUpUrl:"/signup.html",forceRedirectUrl:nextPath("/dashboard.html"),signUpForceRedirectUrl:"/signup.html"});
   }
   if(!ck||cfg.password_auth){
     f.hidden=false;
-    f.onsubmit=async e=>{e.preventDefault();try{await api("/api/auth/login",{method:"POST",body:Object.fromEntries(new FormData(f))});location.href=nextPath("/dashboard.html")}catch(x){show(m,x.message)}};
+    f.onsubmit=async e=>{e.preventDefault();m.hidden=true;try{await api("/api/auth/login",{method:"POST",body:Object.fromEntries(new FormData(f))});location.href=nextPath("/dashboard.html")}catch(x){err(x.message)}};
   }
 })();
 </script></body></html>

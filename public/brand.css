@@ -1,0 +1,29 @@
+/* Proclaim brand shell: home, login, sign-up. Tokens follow the CMS-1500 form: red drop-out ink, payer navy, plain paper. */
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap");
+:root{
+  --paper:#ffffff; --wash:#f6f7f9; --ink:#12284a; --slate:#5a6478; --rule:#dfe3ea;
+  --red:#c8202f; --pink:#f2c9cc; --pink-wash:#fdf3f4; --green:#17784a; --green-wash:#e9f5ee;
+  --sans:"Public Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:2px}
+.shell{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* header */
+.bar{border-bottom:1px solid var(--rule)}
+.bar .shell{display:flex;align-items:center;gap:28px;min-height:68px}
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.mark svg{width:30px;height:30px;flex:none}
+.bar nav{display:flex;gap:22px;margin-left:auto}
+.bar nav a{text-decoration:none;color:var(--slate);font-weight:500;font-size:.95rem}
+.bar nav a:hover{color:var(--ink)}
+@media (max-width:720px){.bar nav{display:none}.bar .b{margin-left:auto}}
+
+/* buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;font:600 1rem var(--sans);border-radius:6px;padding:13px 22px;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:#a91a27}
+.b-line{border-color:var(--ink);color:var(--ink);background:transparent}.b-line:hover{background:var(--wash)}
+.b-sm{padding:8px 14px;font-size:.92rem}

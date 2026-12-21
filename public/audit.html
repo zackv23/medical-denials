@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free denial audit for urgent care and pediatric practices — Proclaim</title>
+<meta name="description" content="Send last month's remittances (835s or EOBs). Proclaim checks every denied and underpaid claim and shows what is recoverable and what to fix before it happens again. Free, no contract.">
+<meta property="og:title" content="Free denial audit — Proclaim">
+<meta property="og:description" content="We check last month's denials and show you the dollars you can still recover. Free for urgent care and pediatric practices.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="/audit.html">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.au-hero{background:linear-gradient(135deg,#0b3c49,#0b7f86);color:#fff;padding:56px 0 64px}
+.au-hero h1{font-size:clamp(2rem,4.6vw,3rem);max-width:780px}
+.au-hero p{font-size:1.15rem;max-width:640px;opacity:.95}
+.au-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+@media (max-width:820px){.au-grid{grid-template-columns:1fr}}
+.au-list{margin:0;padding-left:1.1em}.au-list li{margin:.35em 0}
+.au-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.au-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.au-steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.au-form{position:sticky;top:76px}
+.au-fine{color:var(--muted);font-size:.85rem}
+</style>
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">Pro<b>claim</b></a>
+  <nav><a href="/">Home</a><a href="/audit.html" aria-current="page">Free audit</a><a href="/protocol.html">Protocol</a><a href="/#pricing">Pricing</a></nav>
+  <a class="btn ghost sm" href="/login.html">Sign in</a>
+</div></header>
+
+<section class="au-hero"><div class="wrap">
+  <span class="badge">Free · no contract · 48-hour turnaround</span>
+  <h1>Find the money your clinic already earned.</h1>
+  <p>Send us last month's remittances. Proclaim checks every denied and underpaid claim, tells you which ones you can still recover, and what to change so the same denial doesn't come back.</p>
+</div></section>
+
+<main class="wrap">
+<section><div class="au-grid">
+  <div>
+    <h2>Built for urgent care and pediatrics</h2>
+    <p>Walk-in and pediatric claims get denied for the same handful of reasons, over and over. Proclaim checks each claim for them:</p>
+    <ul class="au-list">
+      <li><b>Modifier 25</b> missing when a sick visit is billed with a well-child visit, a procedure, or vaccines.</li>
+      <li><b>Vaccine claims</b>: admin codes (90460/90461, 90471–90474) that don't match the vaccine, the patient's age, or VFC (-SL) supply.</li>
+      <li><b>Under-coded E/M levels</b> where the note supports a higher level than was billed.</li>
+      <li><b>Bundling edits</b> (CO-97) and <b>missing information</b> (CO-16) that a corrected claim fixes.</li>
+      <li><b>Prior auth</b> (CO-197) and <b>timely filing</b> (CO-29) deadlines, ranked by dollars at risk.</li>
+    </ul>
+
+    <h2 style="margin-top:28px">How the audit works</h2>
+    <ol class="au-steps">
+      <li><div><b>Request the audit</b> with the form. Takes a minute.</div></li>
+      <li><div><b>Sign the HIPAA release and BAA</b> online before any claim data is shared.</div></li>
+      <li><div><b>Upload last month's 835 files</b> (or EOB exports) from your clearinghouse or billing system.</div></li>
+      <li><div><b>Get your report</b>: every denial grouped by cause, the dollars recoverable, and a ready-to-send appeal for each one worth appealing.</div></li>
+    </ol>
+    <p class="au-fine" style="margin-top:20px">You keep the report whether or not you sign up. Appeal letters are drafts for your team to review before sending.</p>
+  </div>
+
+  <div class="card au-form">
+    <h2 style="font-size:1.35rem">Request your free audit</h2>
+    <form id="audit-form" class="stack">
+      <label>Work email *<input id="a-email" type="email" required placeholder="you@yourclinic.com" autocomplete="email"></label>
+      <label>Practice name *<input id="a-practice" type="text" required placeholder="Desert Walk-In Care" autocomplete="organization"></label>
+      <label>Practice type
+        <select id="a-type">
+          <option value="audit_urgent_care">Urgent care</option>
+          <option value="audit_pediatrics">Pediatrics</option>
+          <option value="audit_primary_care">Primary / family care</option>
+          <option value="audit_other">Other</option>
+        </select>
+      </label>
+      <button class="btn" type="submit" id="a-submit" style="width:100%">Request free audit →</button>
+      <div id="a-msg" role="status"></div>
+    </form>
+    <p class="au-fine">We reply within one business day with the secure upload link. No claim data is collected on this form.</p>
+  </div>
+</div></section>
+</main>
+
+<footer>© 2026 Proclaim · Medical Care Protocol · <a href="/protocol.html">Protocol</a> · <a href="/hipaa.html">HIPAA</a></footer>
+
+<script>
+(function(){
+  var form=document.getElementById('audit-form'),msg=document.getElementById('a-msg'),btn=document.getElementById('a-submit');
+  var p=new URLSearchParams(location.search),t=p.get('type');
+  if(t){var o=document.querySelector('#a-type option[value="audit_'+t+'"]');if(o)o.selected=true;}
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();btn.disabled=true;btn.textContent='Sending…';msg.className='';msg.textContent='';
+    var role=document.getElementById('a-type').value;
+    var src=p.get('src');if(src)role=(role+':'+src.replace(/[^a-z0-9_-]/gi,'')).slice(0,50);
+    try{
+      var r=await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        email:document.getElementById('a-email').value,practice_name:document.getElementById('a-practice').value,role:role})});
+      var d=await r.json().catch(function(){return{}});
+      if(r.ok||r.status===409){msg.className='msg ok';msg.textContent=r.ok?"Got it. We'll email your secure upload link within one business day.":"You're already on our list. We'll be in touch shortly.";
+        form.querySelectorAll('input,select,button').forEach(function(x){x.disabled=true});btn.textContent='Requested ✓';}
+      else{throw new Error(d.error||'Something went wrong.');}
+    }catch(err){msg.className='msg err';msg.textContent=err.message||'Network error. Try again.';btn.disabled=false;btn.textContent='Request free audit →';}
+  });
+})();
+</script>
+</body></html>

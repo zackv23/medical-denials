@@ -1,0 +1,20 @@
+/* Sign-in and sign-up pages. Loaded after brand.css. */
+body{background:var(--wash);min-height:100vh;display:flex;flex-direction:column}
+.bar{background:var(--paper)}
+.auth-main{flex:1;display:flex;justify-content:center;padding:56px 20px 72px}
+.auth-col{width:100%;max-width:440px}
+.auth-col h1{font-weight:800;font-size:2rem;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px}
+.auth-col .sub{color:var(--slate);margin:0 0 28px}
+.auth-card{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:6px;padding:28px}
+.auth-card:has(#clerk-signin:not(:empty)),.auth-card:has(#clerk-signup:not(:empty)){padding:8px}
+.auth-card form{display:grid;gap:16px}
+.auth-card label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.auth-card input,.auth-card select{font:inherit;font-weight:400;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:6px;padding:11px 12px;width:100%}
+.auth-card input:focus,.auth-card select:focus{border-color:var(--ink);outline:none}
+.auth-card .b{width:100%;margin-top:4px}
+.auth-msg{margin:14px 0 0;padding:12px 14px;border-radius:6px;background:var(--pink-wash);color:#8a1420;font-size:.94rem}
+.auth-alt{margin:22px 0 0;color:var(--slate);font-size:.95rem}
+.auth-alt a{color:var(--ink);font-weight:600}
+.credit{margin:0 0 20px;padding:14px 16px;border-left:4px solid var(--red);background:var(--paper);font-size:.95rem}
+.credit strong{font-size:1.1rem}
+[hidden]{display:none!important}
