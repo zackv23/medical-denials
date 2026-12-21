@@ -109,6 +109,12 @@ try {
   r = await call("/api/v1/check", { method: "POST", token: tok, body: { claims: [cleanClaim, badClaim] } });
   ok("batch: missing QW flagged with CARC 4 and dollars at risk", r.j.fix_before_submit === 1 && r.j.results[1].findings[0].rule === "missing_qw" && r.j.results[1].predicted_carcs.includes("4") && r.j.results[1].dollars_at_risk > 0, r.j);
   r = await call("/api/v1/check", { method: "POST", token: tok, body: { claim: { claim_id: "X" } } }); ok("bad shape -> 422 with paths", r.status === 422 && r.j.errors?.some((e) => e.path === "claim.lines"), r);
+  // Raw ANSI X12 837 upload (what the iOS app and the web upload send): the first 40 claims of the synthetic 837P file.
+  const x12 = readFileSync(join(root, "synthetic/data/x12/837p-test-2026-12-11.txt"), "utf8").split(/~\n(?=ST\*837)/);
+  const file837 = [x12[0], ...x12.slice(1, 41)].join("~\n").replace(/~\n?$/, "") + "~\nGE*40*1~\nIEA*1*000000001~\n";
+  r = await call("/api/v1/check", { method: "POST", token: tok, headers: { "content-type": "application/edi-x12" }, raw: file837 });
+  ok("raw 837P file: 40 claims parsed and checked", r.status === 200 && r.j.claims === 40 && r.j.source?.transaction === "837P" && r.j.source?.test_file === true && r.j.fix_before_submit > 0, r);
+  r = await call("/api/v1/check", { method: "POST", token: tok, headers: { "content-type": "text/plain" }, raw: "ISA*not a real file" }); ok("garbage body -> 400", r.status === 400, r);
 
   r = await call("/api/tokens", { method: "POST", token: tok, body: { name: "agent" } }); const key = r.j.token; ok("API key issued", /^dop_/.test(key ?? ""), r);
   r = await call("/api/v1/check", { method: "POST", token: key, headers: { origin: "https://agent.example" }, body: cleanClaim }); ok("check with API key from another origin (agent)", r.status === 200 && r.j.claims === 1, r);

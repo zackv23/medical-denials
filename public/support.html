@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support — Proclaim</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header class="top"><div class="wrap" id="nav"></div></header>
+<main class="wrap" style="max-width:860px;padding-top:24px;padding-bottom:48px">
+<h1>Support</h1>
+<h2>Common questions</h2>
+<p><b>Which files can I check?</b> ANSI X12 5010 837P (professional, CMS-1500) and 837I (institutional, UB-04) files, up to 500 claims and 25 MB per file. Export them from your EHR, practice management system or clearinghouse.</p>
+<p><b>Which files can I upload as denials?</b> 835 electronic remittances (ERA) and denial CSVs with claim_id, carc and denied columns.</p>
+<p><b>Why does it ask me to sign a HIPAA release?</b> Claim files contain patient information. Your practice signs the release once before any claim data is sent.</p>
+<p><b>How do I delete my account?</b> In the iOS app: Account → Delete account and practice data. On the web: <a href="/account.html">Account</a>.</p>
+<p><b>Are the findings final?</b> No. Each finding is a suggestion for a certified coder or the treating clinician to confirm against the full record.</p>
+
+<h2 id="contact">Contact us</h2>
+<form id="f" class="card" style="padding:18px;display:grid;gap:10px;max-width:520px">
+<label>Your email <input type="email" name="email" required></label>
+<label>Practice <input name="practice_name"></label>
+<button class="btn" type="submit">Send</button>
+<p id="msg" class="muted"></p>
+</form>
+<p class="muted">We reply by email within one business day.</p>
+</main>
+<script src="/app.js"></script><script>(async()=>{const u=await me({required:false});nav(u&&u.user,"/support.html")})();</script>
+<script>
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target), msg = document.getElementById("msg");
+  const r = await fetch("/api/waitlist", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: fd.get("email"), practice_name: fd.get("practice_name"), role: "support" }) });
+  const j = await r.json().catch(() => ({}));
+  msg.textContent = r.ok || r.status === 409 ? "Thanks. We'll email you." : (j.error || "Something went wrong.");
+});
+</script>
+</body></html>

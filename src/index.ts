@@ -9,6 +9,7 @@ import { importDenials } from "./claims";
 import { handleMcp } from "./mcp";
 import { precheckBatch, type Visit } from "./precheck";
 import { CLAIM_SCHEMA, ENGINE_VERSION, MAX_BATCH, checkRequest, rulesCatalog } from "./engine";
+import { looksLike837, parse837 } from "./x12_837";
 import { clerkUserProfile, frontendApiFromPublishableKey, verifyClerkToken, type ClerkClaims } from "./clerk";
 import {
   billingAccount, billingRequired, createCheckout, createPortal, flushAllUsage, flushUsage, handleStripeEvent,
@@ -391,10 +392,10 @@ app.all("/mcp", async (c: C) => {
 // browser session), a signed HIPAA release, and (when BILLING_REQUIRED=true) an active subscription. Nothing is stored.
 app.get("/api/v1", (c: C) => c.json({
   service: "proclaim", engine_version: ENGINE_VERSION,
-  about: "Pre-submission claim checks for AI agents: send a CMS-1500/837P or UB-04/837I claim as JSON, get a verdict, findings, likely CARC/RARC codes, dollars at risk and fixes.",
+  about: "Pre-submission claim checks for AI agents: send a CMS-1500/837P or UB-04/837I claim as JSON or a raw X12 837 file, get a verdict, findings, likely CARC/RARC codes, dollars at risk and fixes.",
   auth: "Authorization: Bearer dop_... (create a key at /integrations.html#mcp) or a Clerk session token",
   endpoints: {
-    check: { method: "POST", path: "/api/v1/check", body: "claim | claim[] | { claim } | { claims: [...], options?: { ncci_ptp?, mue? } }", max_claims: MAX_BATCH },
+    check: { method: "POST", path: "/api/v1/check", body: "claim | claim[] | { claim } | { claims: [...], options?: { ncci_ptp?, mue? } } | raw ANSI X12 5010 837P/837I text", max_claims: MAX_BATCH },
     rules: { method: "GET", path: "/api/v1/rules" }, schema: { method: "GET", path: "/api/v1/schema" },
     mcp: { method: "POST", path: "/mcp", tools: ["check_claim", "check_claims", "list_check_rules", "get_claim_schema"] },
   },
@@ -413,12 +414,24 @@ app.post("/api/v1/check", async (c: C) => {
   if (!pid) return c.json({ error: "unauthenticated", hint: "send Authorization: Bearer dop_..." }, 401);
   if (!(await hipaaSignedFor(c.env, pid))) return c.json({ error: "hipaa_required", hint: "sign the HIPAA release at /hipaa.html" }, 403);
   if (await needsBilling(c.env, pid)) return c.json({ error: "billing_required", hint: "start a subscription at /billing.html" }, 402);
-  const body = await c.req.json<any>().catch(() => undefined);
-  if (body === undefined) return c.json({ error: "body must be JSON" }, 400);
+  const text = await c.req.text().catch(() => "");
+  if (text.length > MAX_UPLOAD) return c.json({ error: "Body is larger than 25 MB." }, 413);
+  // Raw ANSI X12 837P/837I (an uploaded claim file) or the JSON claim contract.
+  let body: any, source: null | { format: "x12"; transaction: string; test_file: boolean; interchange_control: string | null; warnings: string[] } = null;
+  if (looksLike837(text)) {
+    let parsed;
+    try { parsed = parse837(text); } catch (e: any) { return c.json({ error: e.message }, 400); }
+    if (!parsed.claims.length) return c.json({ error: "No claims (CLM segments) found in the 837 file.", warnings: parsed.warnings }, 422);
+    if (parsed.claims.length > MAX_BATCH) return c.json({ error: `The file has ${parsed.claims.length} claims; send at most ${MAX_BATCH} per request.` }, 413);
+    const { claims, ...meta } = parsed;
+    body = { claims }; source = { format: "x12", ...meta };
+  } else {
+    try { body = JSON.parse(text); } catch { return c.json({ error: "Body must be JSON or an ANSI X12 837 file." }, 400); }
+  }
   const out = checkRequest(body);
   if (!out.ok) return c.json({ error: out.error, errors: out.errors }, out.status);
-  await audit(c, pid, userId, "claim_check", `${out.result.claims} claims, ${out.result.fix_before_submit} to fix`);
-  return c.json(out.result);
+  await audit(c, pid, userId, "claim_check", `${source ? "837 " : ""}${out.result.claims} claims, ${out.result.fix_before_submit} to fix`);
+  return c.json(source ? { ...out.result, source } : out.result);
 });
 
 // ---------- EZ quick connect ----------
