@@ -38,7 +38,9 @@ export type Rule =
   // completeness edits taken from OpenEMR 7's claim builder (reimplemented, not copied)
   | "missing_demographics" | "zip_invalid" | "missing_taxonomy" | "missing_payer_id" | "no_charges" | "missing_ndc"
   // Medicare rule sources
-  | "dx_not_supported" | "ncci_ptp" | "mue_exceeded";
+  | "dx_not_supported" | "ncci_ptp" | "mue_exceeded"
+  // pediatric and preventive rules (2026-12-20, from CPT code descriptors and CMS/AAP published guidance)
+  | "preventive_problem_no_25" | "age_code_mismatch" | "vaccine_admin_age" | "medicare_noncovered_preventive";
 export interface ClaimError { type: "claim_error"; rule: Rule; field: string; message: string }
 export type ClaimFlag = ClaimError | PrecheckFlag;
 
@@ -107,6 +109,16 @@ export function loadMue(text: string): Mue {
 export interface CheckOptions { ptp?: Ptp; mue?: Mue; coverage?: Coverage }
 
 const days = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86400000;
+/** Whole years between a birth date and a service date (both YYYY-MM-DD). */
+export function ageOn(dob: string, dos: string) {
+  const [by, bm, bd] = dob.split("-").map(Number), [y, m, d] = dos.split("-").map(Number);
+  return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
+}
+// Preventive medicine E/M age bands from the CPT descriptors: 99381/99391 under 1, 99382/99392 1-4, 99383/99393 5-11,
+// 99384/99394 12-17, 99385/99395 18-39, 99386/99396 40-64, 99387/99397 65 and over.
+const PREVENTIVE_BANDS: [number, number][] = [[0, 0], [1, 4], [5, 11], [12, 17], [18, 39], [40, 64], [65, 200]];
+const PREVENTIVE = /^993(8[1-7]|9[1-7])$/;
+const PROBLEM_EM = /^992(0[2-5]|1[1-5])$/;
 
 export function checkClaim(c: Claim, opts: CheckOptions = {}) {
   const errs: ClaimError[] = [];
@@ -206,6 +218,24 @@ export function checkClaim(c: Claim, opts: CheckOptions = {}) {
     for (const l of c.lines) units[`${l.cpt}|${l.dos_from}`] = (units[`${l.cpt}|${l.dos_from}`] ?? 0) + Number(l.units || 0);
     const over = Object.entries(units).find(([k, u]) => opts.mue![k.split("|")[0]] !== undefined && u > opts.mue![k.split("|")[0]]);
     if (over) add("mue_exceeded", "24G", `${over[0].split("|")[0]}: ${over[1]} units on one date is over the MUE limit of ${opts.mue[over[0].split("|")[0]]}.`);
+  }
+
+  // ---- preventive visits and vaccines (professional claims) ----
+  if (!inst) {
+    const age = c.patient.dob && firstDos && /^\d{4}-\d{2}-\d{2}$/.test(c.patient.dob) ? ageOn(c.patient.dob, firstDos) : null;
+    const prev = c.lines.find((l) => PREVENTIVE.test(l.cpt));
+    // CPT: a problem-oriented E/M on the same day as a preventive visit is reported with modifier 25.
+    const problem = prev && c.lines.find((l) => PROBLEM_EM.test(l.cpt) && l.dos_from === prev.dos_from && !l.modifiers.includes("25"));
+    if (problem) add("preventive_problem_no_25", "24D", `${problem.cpt} is billed with preventive visit ${prev!.cpt} on the same day without modifier 25; payers bundle the problem visit into the preventive visit.`);
+    if (age !== null) {
+      const wrong = c.lines.find((l) => { if (!PREVENTIVE.test(l.cpt)) return false; const [lo, hi] = PREVENTIVE_BANDS[Number(l.cpt[4]) - 1]; return age < lo || age > hi; });
+      if (wrong) add("age_code_mismatch", "24D", `${wrong.cpt} is for ages ${PREVENTIVE_BANDS[Number(wrong.cpt[4]) - 1].join("-").replace("-200", " and over").replace("0-0", "under 1")}; the patient is ${age} on the date of service.`);
+      // CPT: 90460/90461 (counseling by a physician or QHP) are for patients through age 18; adults use 90471-90474.
+      const adm = c.lines.find((l) => /^9046[01]$/.test(l.cpt));
+      if (adm && age >= 19) add("vaccine_admin_age", "24D", `${adm.cpt} is only for patients through age 18; the patient is ${age}. Use 90471/90472 for adults.`);
+    }
+    // Medicare does not pay routine preventive medicine codes; it pays the Welcome to Medicare visit (G0402) and annual wellness visits (G0438/G0439).
+    if (c.payer.type === "medicare" && prev) add("medicare_noncovered_preventive", "24D", `Medicare does not cover routine preventive visit ${prev.cpt}; bill G0402, G0438 or G0439 when they apply, or get a signed ABN and add modifier GA/GY.`);
   }
 
   // ---- institutional (UB-04 / 837I) ----

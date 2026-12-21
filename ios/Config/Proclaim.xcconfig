@@ -1,0 +1,16 @@
+// Proclaim iOS build settings. Public values only: the Clerk publishable key is meant to ship in apps.
+// Put your Apple team and any overrides in Config/Local.xcconfig (gitignored), e.g.
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   PRODUCT_BUNDLE_IDENTIFIER = com.proclaimhealth.app
+// ios/scripts/sync-env.sh writes Local.xcconfig from the repo's .env.master.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.proclaimhealth.app
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// "//" starts a comment in xcconfig files, hence the $() between the slashes.
+PROCLAIM_API_BASE_URL = https:/$()/denialops.zvalos.workers.dev
+CLERK_PUBLISHABLE_KEY = pk_test_ZGFybGluZy1jYXQtMzI2OS5jbGVyay5hY2NvdW50cy5kZXYk
+CLERK_ASSOCIATED_DOMAIN = webcredentials:darling-cat-3269.clerk.accounts.dev
+
+#include? "Local.xcconfig"

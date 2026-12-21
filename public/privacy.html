@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy — Proclaim</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header class="top"><div class="wrap" id="nav"></div></header>
+<main class="wrap" style="max-width:860px;padding-top:24px;padding-bottom:48px">
+<h1>Privacy policy</h1>
+<p class="muted">Applies to the Proclaim website, API, MCP server and iOS app. Last updated December 21, 2026.</p>
+
+<h2>What Proclaim does</h2>
+<p>Proclaim checks medical claims for problems that cause denials before a practice submits them, and tracks denied claims through appeal. It is used by healthcare practices and their billing staff, not by patients.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li><b>Account:</b> your name and email address, handled by our sign-in provider Clerk, and your practice's name, specialty and number of doctors.</li>
+<li><b>HIPAA release:</b> the signer's name, title, optional NPI, typed signature, IP address and browser or app identifier.</li>
+<li><b>Claim files you check (837):</b> parsed in memory to produce findings. The file and the claims in it are not stored. We keep an audit entry with the number of claims checked.</li>
+<li><b>Remittances and denial files you upload (835, CSV):</b> we store the denied-claim records they contain (claim number, payer, amounts, reason codes, status and your notes). The original file is not stored.</li>
+<li><b>Billing:</b> handled by Stripe. We store your Stripe customer and subscription IDs and usage totals, never card numbers.</li>
+<li><b>Security logs:</b> sign-ins, uploads and changes, with IP address, kept to protect your account.</li>
+</ul>
+<p>Claim and remittance data can contain protected health information (PHI). Proclaim handles it as a business associate under the HIPAA release your practice signs, and only to provide the service.</p>
+
+<h2>What we don't do</h2>
+<ul>
+<li>No advertising, no tracking across apps or websites, no sale or sharing of data for marketing.</li>
+<li>No analytics SDKs in the iOS app.</li>
+</ul>
+
+<h2>Where data is processed</h2>
+<p>Proclaim runs on Cloudflare (Workers and D1 database, United States). Sign-in runs on Clerk; billing on Stripe. Data is encrypted in transit (TLS) and at rest; system credentials you share with us are additionally encrypted with a key only the service holds.</p>
+
+<h2>Keeping and deleting data</h2>
+<p>Data is kept while your practice's account is open. You can delete your account and all practice data at any time: in the iOS app under <b>Account → Delete account and practice data</b>, or on the web under <a href="/account.html">Account</a>. Deletion removes the practice, its users, claims, files, keys and audit entries right away.</p>
+
+<h2>Contact</h2>
+<p>Questions or requests: use the form on the <a href="/support.html">support page</a>.</p>
+</main>
+<script src="/app.js"></script><script>(async()=>{const u=await me({required:false});nav(u&&u.user,"/privacy.html")})();</script>
+</body></html>
