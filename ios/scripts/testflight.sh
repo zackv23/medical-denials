@@ -22,11 +22,11 @@ fi
 rm -rf build/Proclaim.xcarchive build/export
 xcodebuild -project Proclaim.xcodeproj -scheme Proclaim -configuration Release \
   -destination 'generic/platform=iOS' -archivePath build/Proclaim.xcarchive \
-  -allowProvisioningUpdates "${auth[@]}" archive | tail -25
+  -allowProvisioningUpdates ${auth[@]+"${auth[@]}"} archive | tail -25
 
 dest=export; [ $upload = 1 ] && dest=upload
 /usr/libexec/PlistBuddy -c "Set :destination $dest" Config/ExportOptions.plist
 xcodebuild -exportArchive -archivePath build/Proclaim.xcarchive -exportPath build/export \
-  -exportOptionsPlist Config/ExportOptions.plist -allowProvisioningUpdates "${auth[@]}" | tail -25
+  -exportOptionsPlist Config/ExportOptions.plist -allowProvisioningUpdates ${auth[@]+"${auth[@]}"} | tail -25
 /usr/libexec/PlistBuddy -c "Set :destination upload" Config/ExportOptions.plist
 [ $upload = 1 ] && echo "Uploaded. The build shows in App Store Connect > TestFlight after processing (about 10-30 minutes)." || echo "Exported to ios/build/export"
