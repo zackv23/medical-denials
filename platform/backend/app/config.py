@@ -6,7 +6,9 @@ from pathlib import Path
 
 
 def _load_env_master() -> None:
-    for cand in (os.getenv("ENV_MASTER_PATH"), "/app/.env.master", str(Path(__file__).resolve().parents[3] / ".env.master"), ".env.master"):
+    here = Path(__file__).resolve()
+    # ENV_MASTER_PATH, then .env.master in the working directory or any parent of this file (repo root locally, /app in Docker).
+    for cand in (os.getenv("ENV_MASTER_PATH"), ".env.master", *(str(p / ".env.master") for p in here.parents)):
         if cand and Path(cand).is_file():
             for raw in Path(cand).read_text().splitlines():
                 line = raw.strip()
@@ -27,7 +29,7 @@ class Settings:
     clerk_authorized_parties: list[str] = [x.strip() for x in os.getenv("CLERK_AUTHORIZED_PARTIES", "").split(",") if x.strip()]
     access_token: str = os.getenv("APP_ACCESS_TOKEN", "")
     max_upload_mb: int = int(os.getenv("MAX_UPLOAD_MB", "25"))
-    static_dir: str = os.getenv("STATIC_DIR", str(Path(__file__).resolve().parents[2] / "frontend" / "out"))
+    static_dir: str = os.getenv("STATIC_DIR", str(Path(__file__).resolve().parent.parent.parent / "frontend" / "out"))
     cors_origins: list[str] = [x.strip() for x in os.getenv("CORS_ORIGINS", "").split(",") if x.strip()]
 
 
