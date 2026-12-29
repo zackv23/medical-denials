@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import json
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
@@ -13,7 +14,8 @@ from sqlalchemy import func, select, text
 from . import __version__
 from .auth import clerk_frontend_api, current_owner
 from .config import settings
-from .db import AuditEvent, Batch, Claim, SessionLocal, init_db
+from . import billing
+from .db import Account, AuditEvent, Batch, Claim, SessionLocal, init_db
 from .era import PATH_LABEL
 from .rules import CATEGORY_LABEL, R, check_claim
 from .era import parse_835, triage
@@ -49,6 +51,7 @@ def health():
         "database_engine": settings.database_url.split(":", 1)[0],
         "auth": "clerk" if settings.clerk_publishable_key else ("token" if settings.access_token else "not_configured"),
         "rules": len(R),
+        "billing": billing.mode(),
     }
 
 
@@ -56,7 +59,7 @@ def health():
 def config():
     return {"clerk_publishable_key": settings.clerk_publishable_key, "clerk_frontend_api": clerk_frontend_api(),
             "auth": "clerk" if settings.clerk_publishable_key else ("token" if settings.access_token else "none"),
-            "max_upload_mb": settings.max_upload_mb}
+            "max_upload_mb": settings.max_upload_mb, "billing": billing.mode()}
 
 
 @app.get("/api/rules")
@@ -283,6 +286,130 @@ def _stats(owner: str, kind: str) -> dict:
 
 # ---------- static Next.js export ----------
 STATIC = Path(settings.static_dir)
+
+
+PRICING = {"prior_auth_rate": 0.03, "other_rate": 1 / 3, "setup_fee": 0, "monthly_minimum": 0,
+           "prior_auth_carcs": ["15", "197", "198"]}
+
+
+class BillingIn(BaseModel):
+    clinic_name: str = ""
+    email: str = ""
+    providers: int = 1
+
+
+def _account_out(a: Account | None) -> dict:
+    return {"configured": billing.configured(), "mode": billing.mode(), "pricing": PRICING,
+            "status": a.billing_status if a else "none", "clinic_name": a.clinic_name if a else "",
+            "email": a.email if a else "", "providers": a.providers if a else 1,
+            "has_customer": bool(a and a.stripe_customer_id)}
+
+
+def _base_url(request: Request) -> str:
+    if settings.public_base_url:
+        return settings.public_base_url
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme)
+    host = request.headers.get("x-forwarded-host", request.headers.get("host", request.url.netloc))
+    return f"{proto}://{host}"
+
+
+@app.get("/api/pricing")
+def pricing():
+    return PRICING
+
+
+@app.get("/api/billing")
+def billing_status(owner: str = Depends(current_owner)):
+    with SessionLocal() as db:
+        return _account_out(db.get(Account, owner))
+
+
+@app.post("/api/billing/checkout")
+def billing_checkout(body: BillingIn, request: Request, owner: str = Depends(current_owner)):
+    if not billing.configured():
+        raise HTTPException(503, "Card setup is not open yet. Your scans stay free until it is.")
+    clinic, email = body.clinic_name.strip()[:255], body.email.strip()[:255]
+    if not clinic or "@" not in email:
+        raise HTTPException(422, "Enter the clinic name and a billing email.")
+    with SessionLocal() as db:
+        a = db.get(Account, owner) or Account(owner_id=owner)
+        a.clinic_name, a.email, a.providers = clinic, email, max(1, min(body.providers, 500))
+        try:
+            if not a.stripe_customer_id:
+                a.stripe_customer_id = billing.create_customer(owner, email, clinic)
+            url = billing.checkout_setup(a.stripe_customer_id, owner, _base_url(request))
+        except RuntimeError as e:
+            raise HTTPException(502, f"Stripe: {e}")
+        if a.billing_status != "active":
+            a.billing_status = "pending"
+        db.add(a)
+        _audit(db, owner, "billing.checkout", a.stripe_customer_id)
+        db.commit()
+    return {"url": url}
+
+
+@app.post("/api/billing/confirm")
+def billing_confirm(session_id: str = Query(..., max_length=255), owner: str = Depends(current_owner)):
+    if not billing.configured():
+        raise HTTPException(503, "Billing is not configured.")
+    try:
+        s = billing.session(session_id)
+    except RuntimeError as e:
+        raise HTTPException(502, f"Stripe: {e}")
+    with SessionLocal() as db:
+        a = db.get(Account, owner)
+        if not a or s.get("customer") != a.stripe_customer_id:
+            raise HTTPException(404, "Checkout session not found.")
+        _apply_session(a, s)
+        db.commit()
+        return _account_out(a)
+
+
+def _apply_session(a: Account, s: dict) -> None:
+    si = s.get("setup_intent") or {}
+    if s.get("status") == "complete" and (not isinstance(si, dict) or si.get("status") in (None, "succeeded")):
+        a.billing_status = "active"
+        if isinstance(si, dict) and si.get("payment_method"):
+            a.payment_method = str(si["payment_method"])
+
+
+@app.post("/api/billing/portal")
+def billing_portal(request: Request, owner: str = Depends(current_owner)):
+    with SessionLocal() as db:
+        a = db.get(Account, owner)
+    if not billing.configured() or not a or not a.stripe_customer_id:
+        raise HTTPException(404, "No billing account yet.")
+    try:
+        return {"url": billing.portal(a.stripe_customer_id, _base_url(request))}
+    except RuntimeError as e:
+        raise HTTPException(502, f"Stripe: {e}")
+
+
+@app.post("/api/billing/webhook", include_in_schema=False)
+async def billing_webhook(request: Request):
+    if not settings.stripe_webhook_secret:
+        raise HTTPException(503, "Webhook secret not set.")
+    payload = await request.body()
+    try:
+        ev = billing.verify_webhook(payload, request.headers.get("stripe-signature", ""), settings.stripe_webhook_secret)
+    except (ValueError, json.JSONDecodeError) as e:
+        raise HTTPException(400, f"Invalid webhook: {e}")
+    obj = ev.get("data", {}).get("object", {})
+    if ev.get("type") == "checkout.session.completed" and obj.get("mode") == "setup":
+        owner = obj.get("client_reference_id") or obj.get("metadata", {}).get("owner_id")
+        with SessionLocal() as db:
+            a = db.get(Account, owner) if owner else None
+            if a and obj.get("customer") == a.stripe_customer_id:
+                si = obj.get("setup_intent")
+                if isinstance(si, str):
+                    try:
+                        obj = {**obj, "setup_intent": billing.stripe("GET", f"/setup_intents/{si}")}
+                    except RuntimeError:
+                        obj = {**obj, "setup_intent": None}
+                _apply_session(a, obj)
+                _audit(db, owner, "billing.active", a.stripe_customer_id)
+                db.commit()
+    return {"received": True}
 
 
 @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)

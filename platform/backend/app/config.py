@@ -30,6 +30,9 @@ class Settings:
     access_token: str = os.getenv("APP_ACCESS_TOKEN", "")
     max_upload_mb: int = int(os.getenv("MAX_UPLOAD_MB", "25"))
     static_dir: str = os.getenv("STATIC_DIR", str(Path(__file__).resolve().parent.parent.parent / "frontend" / "out"))
+    stripe_secret_key: str = os.getenv("STRIPE_SECRET_KEY", "")
+    stripe_webhook_secret: str = os.getenv("STRIPE_WEBHOOK_SECRET", "")
+    public_base_url: str = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")
     cors_origins: list[str] = [x.strip() for x in os.getenv("CORS_ORIGINS", "").split(",") if x.strip()]
 
 

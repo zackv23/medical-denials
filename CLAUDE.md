@@ -10,8 +10,13 @@
 - `platform/Dockerfile` builds both. Config from `.env.master` (git-ignored; `.env.master.example`), env vars win.
 - Env keys: DATABASE_URL, CLERK_PUBLISHABLE_KEY, CLERK_JWT_KEY, CLERK_AUTHORIZED_PARTIES, APP_ACCESS_TOKEN, MAX_UPLOAD_MB, CORS_ORIGINS, STATIC_DIR, PORT.
 - Railway: project `proclaim` (efb743d9-bd9d-4763-a461-32138bf854d5), service proclaim-web, volume /data, rootDirectory /platform,
-  RAILWAY_RUN_UID=0. URL https://proclaim-web-production.up.railway.app. Source branch claim-precheck-platform-2026-12-21 (PR #26).
-- Tests: `cd platform/backend && python -m pytest -q tests` (6 pass). CI job `platform` in ci.yml.
+  RAILWAY_RUN_UID=0. URL https://proclaim-web-production.up.railway.app. PR #26 merged 2026-12-21; Railway source = default branch, watch pattern /platform/** (pushes outside platform/ skip the deploy).
+- Billing (2026-12-29, branch polish-paid-signup-2026-12-29): app/billing.py (Stripe REST via urllib; Checkout mode=setup saves card/ACH, nothing charged at signup),
+  db.Account table (owner_id, clinic_name, email, providers, stripe_customer_id, payment_method, billing_status none|pending|active; created by create_all).
+  API: GET /api/pricing, GET /api/billing, POST /api/billing/checkout {clinic_name,email,providers}, POST /api/billing/confirm?session_id=, POST /api/billing/portal, POST /api/billing/webhook (checkout.session.completed).
+  /api/config and /api/health report billing off|test|live. Frontend: /pricing, /billing, homepage #demo video (public/media/proclaim-demo.mp4 + poster jpg, under the hero), #pricing (3% prior-auth CARC 15/197/198, 1/3 other denied, scans free), dashboard "Set up billing" notice.
+  New env keys: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, PUBLIC_BASE_URL (optional; else from X-Forwarded-Host). Not set on Railway yet: Proclaim has no Stripe account of its own (the connected Stripe account is another business; never use it).
+- Tests: `cd platform/backend && python -m pytest -q tests` (9 pass). CI job `platform` in ci.yml.
 
 ## Marketing launch (2026-12-21, branch marketing-launch-2026-12-21, PR #25 stacked on #24)
 - public/audit.html: free denial audit page (urgent care + pediatrics). Form POSTs /api/waitlist with role audit_<type>[:<src>]; ?type=urgent_care|pediatrics|primary_care&src=email1 preselects type and tags the source.
