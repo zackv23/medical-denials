@@ -38,7 +38,11 @@ export default function Home() {
           <video src="/media/proclaim-demo.mp4" poster="/media/proclaim-demo-poster.jpg" autoPlay muted loop playsInline controls preload="metadata"
             aria-label="Proclaim demo: the same claim scanned before submission and triaged after the remit" />
         </div>
-        <p className="muted small" style={{ textAlign: "center", marginTop: 10 }}>76-second demo with synthetic test claims: pre-claim 837 scan and post-claim 835 triage side by side.</p>
+        <p className="muted small" style={{ textAlign: "center", marginTop: 10 }}>79-second demo with synthetic test claims: pre-claim 837 scan and post-claim 835 triage side by side.</p>
+        <div className="row" style={{ justifyContent: "center", marginTop: 14 }}>
+          <Link href="/signup" className="btn">Scan your first file free</Link>
+          <a href="https://denialops.zvalos.workers.dev/audit.html?src=railway_demo" className="btn ghost">Get a free denial audit</a>
+        </div>
       </section>
 
       <section id="scanners" className="section wrap">
