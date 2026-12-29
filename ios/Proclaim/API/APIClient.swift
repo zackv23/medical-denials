@@ -14,7 +14,7 @@ enum APIError: LocalizedError {
     case .unauthenticated: "Your session ended. Sign in again."
     case .onboardingRequired: "Finish setting up your practice first."
     case .hipaaRequired: "Sign the HIPAA release before sending claims."
-    case .billingRequired: "Your practice needs an active Proclaim plan. Ask your administrator to start one on the web."
+    case .billingRequired: "Your practice doesn't have an active Proclaim plan. Contact your practice administrator."
     case .server(_, let message): message
     case .decoding(let detail): "Unexpected response from Proclaim (\(detail))."
     }

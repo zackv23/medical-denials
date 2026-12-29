@@ -42,6 +42,7 @@ struct AccountView: View {
       }
       .navigationTitle("Account")
       .proclaimBackground()
+      .refreshable { await session.refresh() }
       .sheet(isPresented: $showProfile) { UserProfileView().environment(\.clerkTheme, Theme.clerk) }
       .confirmationDialog("Delete your Proclaim account?", isPresented: $confirmDelete, titleVisibility: .visible) {
         Button("Delete everything", role: .destructive) { Task { await deleteAccount() } }
