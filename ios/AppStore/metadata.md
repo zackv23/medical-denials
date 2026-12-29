@@ -43,11 +43,14 @@ Not collected: location, contacts, browsing, purchases, usage data, diagnostics,
 Uses only standard HTTPS/TLS from the OS: ITSAppUsesNonExemptEncryption = NO (already in Info.plist).
 
 ## App Review notes
-Proclaim is a business tool for medical practices. Sign in with the demo account below. The practice is already set up and its HIPAA release signed.
-To try the precheck: download https://denialops.zvalos.workers.dev/samples/sample-837p.txt in Safari (it saves to Files > Downloads), then in the app open Precheck > Choose 837 file and pick it.
-All data in the demo account is synthetic (test indicator T); no real patients.
-The app has no in-app purchases; practices subscribe on the web.
-Demo account: (add in App Store Connect)
+Proclaim is a business tool for medical billing staff at primary care, pediatric and urgent care practices. It has no in-app purchases; practices subscribe on the web.
+
+Demo account (practice already set up, HIPAA release signed):
+- Tap "Sign in", enter appreview+clerk_test@example.com, then enter the code 424242 (no email is sent; this test code always works for this account).
+
+To try the precheck: Precheck tab > "Try a sample file". It checks 25 synthetic test claims (ANSI X12 837P, test indicator T). Tap any claim for its findings, fixes, likely payer reason codes and dollars at risk.
+All data in the demo account is synthetic. No real patients.
+Account deletion: Account tab > "Delete account and practice data".
 
 ## Screenshots needed
 6.9" iPhone (1320 x 2868) and 13" iPad (2064 x 2752): Welcome, Precheck results, Claim detail, Dashboard, Denials.

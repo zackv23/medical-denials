@@ -34,6 +34,17 @@ struct PrecheckView: View {
               }
               .buttonStyle(GradientButtonStyle())
               .disabled(running)
+              Button {
+                Task { await runSample() }
+              } label: {
+                Label("Try a sample file", systemImage: "sparkles")
+                  .font(.subheadline.weight(.semibold))
+                  .frame(maxWidth: .infinity)
+                  .padding(.vertical, 10)
+                  .overlay(Capsule().strokeBorder(Theme.cardStroke))
+              }
+              .disabled(running)
+              .accessibilityHint("Checks 25 synthetic test claims so you can see how results look")
               if let fileName { Label(fileName, systemImage: "doc.text").font(.footnote).foregroundStyle(.secondary) }
             }
           }
@@ -49,6 +60,8 @@ struct PrecheckView: View {
       }
       .navigationTitle("Precheck")
       .proclaimBackground()
+      .sensoryFeedback(.success, trigger: response?.results.count ?? -1) { _, new in new > 0 }
+      .sensoryFeedback(.error, trigger: error) { _, new in new != nil }
       .navigationDestination(for: ClaimResult.self) { ClaimResultView(result: $0) }
       .fileImporter(isPresented: $importing, allowedContentTypes: Self.types) { picked in
         Task { await run(picked) }
@@ -76,7 +89,10 @@ struct PrecheckView: View {
     if rows.isEmpty { Text("No claims in this view.").foregroundStyle(.secondary).frame(maxWidth: .infinity).padding() }
     LazyVStack(spacing: 10) {
       ForEach(rows) { c in
-        NavigationLink(value: c) { ClaimRow(result: c) }.buttonStyle(.plain)
+        NavigationLink(value: c) { ClaimRow(result: c) }
+          .buttonStyle(.plain)
+          .accessibilityElement(children: .combine)
+          .accessibilityHint("Shows findings and fixes")
       }
     }
     Text(r.disclaimer).font(.caption2).foregroundStyle(.secondary)
@@ -89,12 +105,36 @@ struct PrecheckView: View {
       let scoped = url.startAccessingSecurityScopedResource()
       defer { if scoped { url.stopAccessingSecurityScopedResource() } }
       let data = try Data(contentsOf: url)
-      guard data.count <= 25 * 1024 * 1024 else { throw APIError.server(status: 413, message: "That file is larger than 25 MB.") }
-      guard String(decoding: data.prefix(3), as: UTF8.self) == "ISA" || String(decoding: data.prefix(200), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("ISA") else {
-        throw APIError.server(status: 400, message: "This isn't an ANSI X12 file. Choose the 837 file your system exports (it starts with ISA).")
-      }
-      fileName = url.lastPathComponent
-      running = true; defer { running = false }
+      await check(data, name: url.lastPathComponent)
+    } catch {
+      self.error = "Couldn't open that file: \(error.localizedDescription)"
+    }
+  }
+
+  /// The 25-claim synthetic 837P test file the site publishes (test indicator T, no real patients).
+  private func runSample() async {
+    error = nil
+    running = true
+    do {
+      let (data, resp) = try await URLSession.shared.data(from: AppConfig.apiBaseURL.appendingPathComponent("samples/sample-837p.txt"))
+      guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+      running = false
+      await check(data, name: "Sample 837P (25 synthetic test claims)")
+    } catch {
+      running = false
+      self.error = "Couldn't download the sample file. Check your connection and try again."
+    }
+  }
+
+  private func check(_ data: Data, name: String) async {
+    guard data.count <= 25 * 1024 * 1024 else { error = "That file is larger than 25 MB. Split it into smaller batches."; return }
+    guard String(decoding: data.prefix(200), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("ISA") else {
+      error = "This isn't an ANSI X12 file. Choose the 837 file your system exports (it starts with ISA)."
+      return
+    }
+    fileName = name
+    running = true; defer { running = false }
+    do {
       response = try await session.api.checkX12(data)
       filter = (response?.fixBeforeSubmit ?? 0) > 0 ? .fix : .all
     } catch APIError.hipaaRequired {
