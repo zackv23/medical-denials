@@ -33,6 +33,14 @@ export default function Home() {
         <p className="muted small" style={{ marginTop: 18 }}>Primary care · Pediatrics · Urgent care · 837P · 837I · 835</p>
       </header>
 
+      <section id="demo" className="wrap" style={{ marginTop: 8 }}>
+        <div className="panel glow demo">
+          <video src="/media/proclaim-demo.mp4" poster="/media/proclaim-demo-poster.jpg" autoPlay muted loop playsInline controls preload="metadata"
+            aria-label="Proclaim demo: the same claim scanned before submission and triaged after the remit" />
+        </div>
+        <p className="muted small" style={{ textAlign: "center", marginTop: 10 }}>64-second demo with synthetic test claims: pre-claim 837 scan and post-claim 835 triage side by side.</p>
+      </section>
+
       <section id="scanners" className="section wrap">
         <div className="grid g2">
           <div className="panel glow">

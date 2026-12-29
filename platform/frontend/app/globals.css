@@ -116,3 +116,5 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-
 .price-row .price { font-size: 1.6rem; font-weight: 900; }
 label.small { display: grid; gap: 6px; }
 .notice { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); margin-bottom: 18px; }
+.demo { padding: 10px; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
