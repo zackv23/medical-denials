@@ -57,6 +57,8 @@ function Dashboard() {
       .then(([s, b]) => { setStats(s); setBatches(b); }).catch((e) => setErr(e.message));
   }, []);
   useEffect(load, [load]);
+  const [bill, setBill] = useState<{ configured: boolean; status: string } | null>(null);
+  useEffect(() => { api<{ configured: boolean; status: string }>("/api/billing").then(setBill).catch(() => {}); }, []);
   const s = stats?.[kind];
   const list = batches.filter((b) => b.kind === kind);
   const maxRule = Math.max(1, ...(s?.top_rules.map((r) => r.value) ?? [1]));
@@ -71,6 +73,14 @@ function Dashboard() {
         </div>
       </div>
       {err && <div className="err">{err}</div>}
+      {bill?.configured && bill.status !== "active" && (stats?.pre.claims || stats?.post.claims) ? (
+        <div className="notice">
+          <span className="pill gold">Next step</span>
+          <span className="muted">Add a payment method to keep working recovered denials. No charge until the payer pays.</span>
+          <span className="spacer" />
+          <Link href="/billing" className="btn sm">Set up billing</Link>
+        </div>
+      ) : null}
       <Upload onDone={(b) => { setKind(b.kind as "pre" | "post"); load(); }} />
       {s && (
         <div className="grid g4" style={{ marginTop: 16 }}>

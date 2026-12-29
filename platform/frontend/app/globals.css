@@ -112,3 +112,7 @@ input.text { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px s
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .spacer { flex: 1; }
 code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.price-row { justify-content: space-between; align-items: center; }
+.price-row .price { font-size: 1.6rem; font-weight: 900; }
+label.small { display: grid; gap: 6px; }
+.notice { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); margin-bottom: 18px; }

@@ -23,6 +23,19 @@ class Base(DeclarativeBase):
     pass
 
 
+class Account(Base):
+    """Billing state per owner (clinic). Card is saved through Stripe Checkout setup mode."""
+    __tablename__ = "accounts"
+    owner_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    clinic_name: Mapped[str] = mapped_column(String(255), default="")
+    email: Mapped[str] = mapped_column(String(255), default="")
+    providers: Mapped[int] = mapped_column(Integer, default=1)
+    stripe_customer_id: Mapped[str] = mapped_column(String(64), default="")
+    payment_method: Mapped[str] = mapped_column(String(64), default="")
+    billing_status: Mapped[str] = mapped_column(String(16), default="none")  # none | pending | active
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
+
+
 class Batch(Base):
     __tablename__ = "batches"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

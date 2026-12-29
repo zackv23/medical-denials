@@ -19,6 +19,7 @@ export default function Nav({ right }: { right?: React.ReactNode }) {
           <Link href="/#scanners" className="hide-sm">Scanners</Link>
           <Link href="/#arizona" className="hide-sm">Arizona</Link>
           <Link href="/#how" className="hide-sm">How it works</Link>
+          <Link href="/pricing" className="hide-sm">Pricing</Link>
           {right ?? (
             <>
               <Link href="/login">Sign in</Link>

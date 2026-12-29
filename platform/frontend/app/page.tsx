@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import Pricing from "@/components/Pricing";
 
 const PRE = [
   ["🩺", "Missing documentation", "Prior auth, HMO referrals, CLIA numbers, NDCs on J-codes, accident dates on injury claims and attachments for unlisted codes."],
@@ -102,6 +103,8 @@ export default function Home() {
           <Link href="/signup" className="btn">Create your account</Link>
         </div>
       </section>
+
+      <Pricing />
 
       <footer className="footer">
         <div className="wrap row">

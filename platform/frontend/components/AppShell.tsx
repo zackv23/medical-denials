@@ -11,6 +11,7 @@ function Right() {
   return (
     <div className="links">
       <Link href="/dashboard">Dashboard</Link>
+      <Link href="/billing">Billing</Link>
       {cfg?.auth === "clerk" ? (
         <UserButton />
       ) : (
