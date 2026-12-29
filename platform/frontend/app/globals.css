@@ -118,3 +118,18 @@ label.small { display: grid; gap: 6px; }
 .notice { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); margin-bottom: 18px; }
 .demo { padding: 10px; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.spread { --s: 0; --m: 0; --w: min(40vw, 560px, calc((100vh - 140px) * 16 / 9 / 2.6)); --h: calc(var(--w) * 9 / 16); position: relative; height: 260vh; margin-top: 12px; }
+.spread .stage { position: sticky; top: 64px; height: calc(100vh - 64px); overflow: hidden; }
+.spread .shot { position: absolute; left: 50%; top: 50%; width: var(--w); border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.6); will-change: transform; }
+.spread .shot-a { transform: translate(-50%, -50%) translate(calc(-4% - var(--s) * 55% ), calc(-6% - var(--s) * 70%)) rotate(calc(-4deg * (1 - var(--s)))); z-index: 1; }
+.spread .shot-b { transform: translate(-50%, -50%) translate(calc(4% + var(--s) * 55%), calc(6% + var(--s) * 70%)) rotate(calc(4deg * (1 - var(--s)))); z-index: 2; }
+.spread .msg { position: absolute; left: 50%; top: 50%; z-index: 3; width: min(92vw, 900px); text-align: center; pointer-events: none;
+  opacity: var(--m); transform: translate(-50%, -50%) scale(calc(.85 + .15 * var(--m))); }
+.spread .msg h2 { margin: 0; font-size: clamp(1.8rem, 4.6vw, 3.6rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; text-shadow: 0 6px 30px rgba(0,0,0,.85); }
+.spread .msg p { margin: 10px 0 0; font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 700; color: var(--gold); text-shadow: 0 4px 20px rgba(0,0,0,.85); }
+@media (max-width: 820px), (prefers-reduced-motion: reduce) {
+  .spread { height: auto; padding: 8px 20px 60px; }
+  .spread .stage { position: static; height: auto; overflow: visible; display: grid; gap: 22px; justify-items: center; }
+  .spread .shot, .spread .msg { position: static; transform: none; opacity: 1; width: 100%; max-width: 760px; }
+  .spread .msg { order: 2; } .spread .shot-b { order: 3; }
+}
