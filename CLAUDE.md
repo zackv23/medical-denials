@@ -1,5 +1,12 @@
 # Proclaim (medical-denials) — notes for Claude sessions
 
+## Accuracy eval (2026-12-30, branch accuracy-eval-2026-12-30)
+- eval/: run-eval-2026-12-30.mjs scores web engine (src/engine.ts, default config) and platform rules.py (via eval/run-platform.py on X12 837 from eval/lib/to837.mjs) on 4 labeled sets; results in eval/results/accuracy-2026-12-30.json. npm run eval:accuracy.
+- eval/datasets/build-mac-top-denials-2026-12-30.mjs: 192 claims from MAC-published top Part B denials (CGS J15 with counts, Noridian JF/JE, FCSO JN).
+- eval/score-clinic-files-2026-12-30.mjs (npm run eval:clinic -- --837 ... --835 ...): scores both checkers against a clinic's real 835 answers, locally.
+- Headline: MAC set catch web 44%, platform 67%, either 73%; false flags 0/3%. 33% of CGS top-10 denial volume needs eligibility/enrollment data. Report: /mnt/project-files/proclaim/proclaim-accuracy-report-2026-12-30.md.
+- Gaps: reporting-only codes, add-on without primary, CPT code validity, lab necessity beyond 15 tests, CARC 49 routine dx; MUE/NCCI need the AMA-licensed CMS tables.
+
 ## Claim precheck platform on Railway (2026-12-21) — `platform/`
 - FastAPI backend (`platform/backend/app`): x12.py (837P/837I parser), rules.py (49 pre-claim rules, remediation, recovery value),
   era.py (835 post-claim triage: CARC/RARC work paths, appeal deadlines), payers.py (AHCCCS plan detection, AZ windows),
