@@ -17,6 +17,8 @@
     "test:engine": "node --experimental-strip-types --no-warnings scripts/engine-test-2026-12-20.mjs",
     "test:e2e": "node scripts/clerk-stripe-e2e-2026-12-20.mjs",
     "build:cms-testset": "node synthetic/cms/build-cms-testset-2026-12-20.mjs",
+    "eval:accuracy": "node eval/datasets/build-mac-top-denials-2026-12-30.mjs && node --experimental-strip-types --no-warnings eval/run-eval-2026-12-30.mjs",
+    "eval:clinic": "node --experimental-strip-types --no-warnings eval/score-clinic-files-2026-12-30.mjs",
     "test:synthetic": "node --experimental-strip-types --no-warnings synthetic/score-2026-12-11.mjs after-2026-12-11"
   },
   "dependencies": {
