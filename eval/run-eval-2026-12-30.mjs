@@ -115,6 +115,7 @@ function macSet(file, key, labelNote) {
 }
 macSet("eval/datasets/mac-top-denials-2026-12-30.json", "mac_top_denials", "Top Part B denial reasons published by 4 Medicare contractors (CGS J15, Noridian JF and JE, First Coast JN); one claim per scenario per payer, each with a clean twin");
 macSet("eval/datasets/mac-holdout-2026-12-31.json", "mac_holdout", "HOLD-OUT: same published reasons, new codes and situations, written 2026-12-31 before the accuracy fixes");
+macSet("eval/datasets/mac-holdout2-2026-12-31.json", "mac_holdout2", "SECOND HOLD-OUT: new codes and situations, written 2026-12-31 after the fixes and before scoring them; no rule changed after scoring");
 
 
 // ---------- set 2: CMS real-format claims (labels from published CMS/NCCI/CPT rules) ----------

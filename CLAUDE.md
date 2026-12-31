@@ -1,5 +1,13 @@
 # Proclaim (medical-denials) — notes for Claude sessions
 
+## Accuracy fixes (2026-12-31, branch accuracy-fixes-2026-12-31, stacked on accuracy-eval-2026-12-30)
+- 10 new rules in both checkers (src/claimcheck.ts + src/engine.ts RULES; platform/backend/app/rules.py): reporting_only_code, addon_without_primary, invalid_code (format + deleted CPT list), routine_dx_problem_visit (Medicare CO-49), em_units, medicare_after_hours, mod25_missing (claim-level, only without a visit note), ncci_mod_on_em, noc_drug_no_detail, clia_missing; 4 PAIRS (skipped when NCCI PTP tables are loaded); 6 lab NCD coverage entries.
+- ClaimError.codes (lines a finding is about) drives engine dollars_at_risk. ClaimLine.note (837 NTE), claim_info.clia (837 REF*X4; "" = known blank, undefined = not sent; parse837 sets "" on 837P lab claims with no X4).
+- Platform: missing_npi when org billing has no NM1*82; referral_missing skipped for POS 20/23; missing_ndc only Medicaid (ndc_recommended low elsewhere); accident_info_missing and vfc_modifier low; Z00 removed from 93000 coverage.
+- Labels corrected: E/M + 94640 needs -25 (CMS builder asthma_neb, MAC builder nebulizer twin); CMS CMSRF-00129 also expects routine_dx_problem_visit. x12 837 test ignores clia_missing (synthetic 837s have no CLIA) and maps note-only missing_modifier to mod25_missing.
+- Second hold-out eval/datasets/build-mac-holdout2-2026-12-31.mjs (150 claims, written after fixes, scored once, rules frozen): either 92% caught, 2.7% false flags. Results eval/results/accuracy-after-fixes-2026-12-31_v2.json; report /mnt/project-files/proclaim/proclaim-accuracy-fixes-2026-12-31.md; workflow image/clip proclaim-workflow-2026-12-31.png/.mp4 (renderer not in repo).
+- Still missed: MUE units and QW on non-waived tests (need AMA-licensed CMS tables), platform 4-digit code typo, eligibility/history denials (33% of CGS volume).
+
 ## Accuracy eval (2026-12-30, branch accuracy-eval-2026-12-30)
 - eval/: run-eval-2026-12-30.mjs scores web engine (src/engine.ts, default config) and platform rules.py (via eval/run-platform.py on X12 837 from eval/lib/to837.mjs) on 4 labeled sets; results in eval/results/accuracy-2026-12-30.json. npm run eval:accuracy.
 - eval/datasets/build-mac-top-denials-2026-12-30.mjs: 192 claims from MAC-published top Part B denials (CGS J15 with counts, Noridian JF/JE, FCSO JN).

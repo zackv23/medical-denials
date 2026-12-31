@@ -1,0 +1,4980 @@
+{
+ "generated": "2026-12-31T10:59:54.170Z",
+ "checkers": {
+  "web": "src/engine.ts default config (no NCCI/MUE tables)",
+  "platform": "platform/backend/app/rules.py on X12 837 (high or medium findings count as a flag)"
+ },
+ "sets": {
+  "mac_top_denials": {
+   "label_source": "Top Part B denial reasons published by 4 Medicare contractors (CGS J15, Noridian JF and JE, First Coast JN); one claim per scenario per payer, each with a clean twin",
+   "sources": {
+    "cgs_j15": {
+     "mac": "CGS Administrators, J15 Part B (KY, OH)",
+     "period": "monthly list, updated 2025-06-27",
+     "url": "https://cgsmedicare.com/partb/education/claim_denials.html",
+     "counts": true
+    },
+    "noridian_jf": {
+     "mac": "Noridian JF Part B (AK, AZ, ID, MT, ND, OR, SD, UT, WA, WY)",
+     "period": "Q4 2025",
+     "url": "https://med.noridianmedicare.com/web/jfb/article-detail/-/view/10534/top-denials-and-solutions-q4-2025"
+    },
+    "noridian_je": {
+     "mac": "Noridian JE Part B (CA, HI, NV, territories)",
+     "period": "Q4 2025",
+     "url": "https://med.noridianmedicare.com/web/jeb/article-detail/-/view/10525/top-denials-and-solutions-q4-2025"
+    },
+    "fcso_jn": {
+     "mac": "First Coast (FCSO) JN Part B (FL, PR, USVI)",
+     "period": "Apr-Jun 2026",
+     "url": "https://medicare.fcso.com/claims/top-claim-errors"
+    }
+   },
+   "engines": {
+    "web": {
+     "claims": 192,
+     "with_denial": 96,
+     "clean": 96,
+     "catch_rate": {
+      "p": 96.9,
+      "lo": 91.2,
+      "hi": 98.9,
+      "k": 93,
+      "n": 96
+     },
+     "false_flag_rate": {
+      "p": 3.1,
+      "lo": 1.1,
+      "hi": 8.8,
+      "k": 3,
+      "n": 96
+     },
+     "precision": {
+      "p": 96.9,
+      "lo": 91.2,
+      "hi": 98.9,
+      "k": 93,
+      "n": 96
+     },
+     "carc_match_of_caught": {
+      "p": 90.3,
+      "lo": 82.6,
+      "hi": 94.8,
+      "k": 84,
+      "n": 93
+     },
+     "dollars_denied": 9868.5,
+     "dollars_caught": 9462.96,
+     "dollars_missed": 405.54,
+     "dollars_caught_pct": 95.9,
+     "by_group": {
+      "duplicate": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 614.34,
+       "dollars_caught": 614.34,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "medical_necessity": {
+       "n": 15,
+       "caught": 15,
+       "carc_ok": 15,
+       "dollars": 896.01,
+       "dollars_caught": 896.01,
+       "catch": {
+        "p": 100,
+        "lo": 79.6,
+        "hi": 100,
+        "k": 15,
+        "n": 15
+       }
+      },
+      "bundled": {
+       "n": 18,
+       "caught": 18,
+       "carc_ok": 18,
+       "dollars": 834.3,
+       "dollars_caught": 834.3,
+       "catch": {
+        "p": 100,
+        "lo": 82.4,
+        "hi": 100,
+        "k": 18,
+        "n": 18
+       }
+      },
+      "reporting_only": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 0,
+       "dollars": 0.06,
+       "dollars_caught": 0.06,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "provider_not_enrolled": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 309.3,
+       "dollars_caught": 309.3,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "noncovered_routine": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1482.75,
+       "dollars_caught": 1482.75,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "mue": {
+       "n": 6,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1541.04,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 50,
+        "lo": 18.8,
+        "hi": 81.2,
+        "k": 3,
+        "n": 6
+       }
+      },
+      "missing_info": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 9,
+       "dollars": 1495.5,
+       "dollars_caught": 1495.5,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "invalid_modifier": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1559.7,
+       "dollars_caught": 1559.7,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "global_period": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      }
+     },
+     "false_flags_by_rule": {
+      "mod25_missing": 3
+     },
+     "by_scenario": {
+      "duplicate: bilateral x-ray billed twice, no 50/RT/LT": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 313.17,
+       "dollars_caught": 313.17,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "duplicate: rapid strep entered twice": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "duplicate: same injection twice, no modifier": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 165.99,
+       "dollars_caught": 165.99,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: rapid strep with ankle sprain only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: EKG with routine exam diagnosis": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 207.09,
+       "dollars_caught": 207.09,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: A1c with no diabetes-related diagnosis": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 174.12,
+       "dollars_caught": 174.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: CBC with ankle sprain only (NCD 190.15)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 111.36,
+       "dollars_caught": 111.36,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: chest x-ray with ankle sprain only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 268.26,
+       "dollars_caught": 268.26,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: EKG global + interpretation": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 107.19,
+       "dollars_caught": 107.19,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: dipstick + automated UA": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 45.12,
+       "dollars_caught": 45.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: IM injection + IV push same encounter": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 165.99,
+       "dollars_caught": 165.99,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: nebulizer + inhaler teaching": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 96,
+       "dollars_caught": 96,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 90472 without primary 90471 (B15)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 99417 without 99205/99215 (B15)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 330,
+       "dollars_caught": 330,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "reporting_only: Category II code 3074F billed with a charge": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "reporting_only: quality G-code G8427 billed with a charge": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled: lab test without a CLIA number": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled: A1c without a CLIA number": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 174.12,
+       "dollars_caught": 174.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: routine preventive visit to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 780,
+       "dollars_caught": 780,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: after-hours code to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135,
+       "dollars_caught": 135,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: problem visit coded with routine exam diagnosis only (CARC 49)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mue: office E/M billed with 2 units": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mue: rapid strep billed with 3 units": {
+       "n": 3,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 405.54,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 56.2,
+        "k": 0,
+        "n": 3
+       }
+      },
+      "missing_info: rendering provider NPI missing (N290)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: deleted CPT 99201 (invalid procedure code, M51)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 285,
+       "dollars_caught": 285,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: unlisted drug J3490 with no drug name or dose (M123)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 75,
+       "dollars_caught": 75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: member ID blank": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier 25 on the procedure, not the E/M": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 860.22,
+       "dollars_caught": 860.22,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier 59 on an E/M code": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: CLIA-waived test without QW (Medicare)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 131.73,
+       "dollars_caught": 131.73,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as laceration repair, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as abscess drainage, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      }
+     },
+     "cgs_volume": {
+      "total_top10_denials": 459188,
+      "needs_outside_data": 151499,
+      "needs_outside_data_pct": 33,
+      "weighted_catch_upper_pct": 67,
+      "weighted_catch_lower_pct": 15.4,
+      "by_reason": [
+       {
+        "id": "duplicate",
+        "volume": 100890,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "wrong_contractor",
+        "volume": 86779,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "medical_necessity",
+        "volume": 62422,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "bundled",
+        "volume": 41584,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "reporting_only",
+        "volume": 38289,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "provider_not_enrolled",
+        "volume": 31926,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "noncovered_routine",
+        "volume": 32578,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "msp",
+        "volume": 26966,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "coverage_dates",
+        "volume": 19525,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "hospice",
+        "volume": 18229,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       }
+      ]
+     }
+    },
+    "platform": {
+     "claims": 192,
+     "with_denial": 96,
+     "clean": 96,
+     "catch_rate": {
+      "p": 96.9,
+      "lo": 91.2,
+      "hi": 98.9,
+      "k": 93,
+      "n": 96
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 3.8,
+      "k": 0,
+      "n": 96
+     },
+     "precision": {
+      "p": 100,
+      "lo": 96,
+      "hi": 100,
+      "k": 93,
+      "n": 93
+     },
+     "carc_match_of_caught": {
+      "p": 87.1,
+      "lo": 78.8,
+      "hi": 92.5,
+      "k": 81,
+      "n": 93
+     },
+     "dollars_denied": 9868.5,
+     "dollars_caught": 9462.96,
+     "dollars_missed": 405.54,
+     "dollars_caught_pct": 95.9,
+     "by_group": {
+      "duplicate": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 614.34,
+       "dollars_caught": 614.34,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "medical_necessity": {
+       "n": 15,
+       "caught": 15,
+       "carc_ok": 15,
+       "dollars": 896.01,
+       "dollars_caught": 896.01,
+       "catch": {
+        "p": 100,
+        "lo": 79.6,
+        "hi": 100,
+        "k": 15,
+        "n": 15
+       }
+      },
+      "bundled": {
+       "n": 18,
+       "caught": 18,
+       "carc_ok": 18,
+       "dollars": 834.3,
+       "dollars_caught": 834.3,
+       "catch": {
+        "p": 100,
+        "lo": 82.4,
+        "hi": 100,
+        "k": 18,
+        "n": 18
+       }
+      },
+      "reporting_only": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 0,
+       "dollars": 0.06,
+       "dollars_caught": 0.06,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "provider_not_enrolled": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 309.3,
+       "dollars_caught": 309.3,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "noncovered_routine": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1482.75,
+       "dollars_caught": 1482.75,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "mue": {
+       "n": 6,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 1541.04,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 50,
+        "lo": 18.8,
+        "hi": 81.2,
+        "k": 3,
+        "n": 6
+       }
+      },
+      "missing_info": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 9,
+       "dollars": 1495.5,
+       "dollars_caught": 1495.5,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "invalid_modifier": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1559.7,
+       "dollars_caught": 1559.7,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "global_period": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      }
+     },
+     "false_flags_by_rule": {},
+     "by_scenario": {
+      "duplicate: bilateral x-ray billed twice, no 50/RT/LT": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 313.17,
+       "dollars_caught": 313.17,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "duplicate: rapid strep entered twice": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "duplicate: same injection twice, no modifier": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 165.99,
+       "dollars_caught": 165.99,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: rapid strep with ankle sprain only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: EKG with routine exam diagnosis": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 207.09,
+       "dollars_caught": 207.09,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: A1c with no diabetes-related diagnosis": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 174.12,
+       "dollars_caught": 174.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: CBC with ankle sprain only (NCD 190.15)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 111.36,
+       "dollars_caught": 111.36,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: chest x-ray with ankle sprain only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 268.26,
+       "dollars_caught": 268.26,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: EKG global + interpretation": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 107.19,
+       "dollars_caught": 107.19,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: dipstick + automated UA": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 45.12,
+       "dollars_caught": 45.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: IM injection + IV push same encounter": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 165.99,
+       "dollars_caught": 165.99,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: nebulizer + inhaler teaching": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 96,
+       "dollars_caught": 96,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 90472 without primary 90471 (B15)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 99417 without 99205/99215 (B15)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 330,
+       "dollars_caught": 330,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "reporting_only: Category II code 3074F billed with a charge": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "reporting_only: quality G-code G8427 billed with a charge": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled: lab test without a CLIA number": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled: A1c without a CLIA number": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 174.12,
+       "dollars_caught": 174.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: routine preventive visit to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 780,
+       "dollars_caught": 780,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: after-hours code to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135,
+       "dollars_caught": 135,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: problem visit coded with routine exam diagnosis only (CARC 49)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mue: office E/M billed with 2 units": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mue: rapid strep billed with 3 units": {
+       "n": 3,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 405.54,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 56.2,
+        "k": 0,
+        "n": 3
+       }
+      },
+      "missing_info: rendering provider NPI missing (N290)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: deleted CPT 99201 (invalid procedure code, M51)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 285,
+       "dollars_caught": 285,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: unlisted drug J3490 with no drug name or dose (M123)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 75,
+       "dollars_caught": 75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: member ID blank": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier 25 on the procedure, not the E/M": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 860.22,
+       "dollars_caught": 860.22,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier 59 on an E/M code": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: CLIA-waived test without QW (Medicare)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 131.73,
+       "dollars_caught": 131.73,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as laceration repair, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as abscess drainage, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      }
+     },
+     "cgs_volume": {
+      "total_top10_denials": 459188,
+      "needs_outside_data": 151499,
+      "needs_outside_data_pct": 33,
+      "weighted_catch_upper_pct": 67,
+      "weighted_catch_lower_pct": 15.4,
+      "by_reason": [
+       {
+        "id": "duplicate",
+        "volume": 100890,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "wrong_contractor",
+        "volume": 86779,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "medical_necessity",
+        "volume": 62422,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "bundled",
+        "volume": 41584,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "reporting_only",
+        "volume": 38289,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "provider_not_enrolled",
+        "volume": 31926,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "noncovered_routine",
+        "volume": 32578,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "msp",
+        "volume": 26966,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "coverage_dates",
+        "volume": 19525,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "hospice",
+        "volume": 18229,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       }
+      ]
+     }
+    },
+    "either": {
+     "claims": 192,
+     "with_denial": 96,
+     "clean": 96,
+     "catch_rate": {
+      "p": 96.9,
+      "lo": 91.2,
+      "hi": 98.9,
+      "k": 93,
+      "n": 96
+     },
+     "false_flag_rate": {
+      "p": 3.1,
+      "lo": 1.1,
+      "hi": 8.8,
+      "k": 3,
+      "n": 96
+     },
+     "precision": {
+      "p": 96.9,
+      "lo": 91.2,
+      "hi": 98.9,
+      "k": 93,
+      "n": 96
+     },
+     "carc_match_of_caught": {
+      "p": 90.3,
+      "lo": 82.6,
+      "hi": 94.8,
+      "k": 84,
+      "n": 93
+     },
+     "dollars_denied": 9868.5,
+     "dollars_caught": 9462.96,
+     "dollars_missed": 405.54,
+     "dollars_caught_pct": 95.9,
+     "by_group": {
+      "duplicate": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 614.34,
+       "dollars_caught": 614.34,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "medical_necessity": {
+       "n": 15,
+       "caught": 15,
+       "carc_ok": 15,
+       "dollars": 896.01,
+       "dollars_caught": 896.01,
+       "catch": {
+        "p": 100,
+        "lo": 79.6,
+        "hi": 100,
+        "k": 15,
+        "n": 15
+       }
+      },
+      "bundled": {
+       "n": 18,
+       "caught": 18,
+       "carc_ok": 18,
+       "dollars": 834.3,
+       "dollars_caught": 834.3,
+       "catch": {
+        "p": 100,
+        "lo": 82.4,
+        "hi": 100,
+        "k": 18,
+        "n": 18
+       }
+      },
+      "reporting_only": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 0,
+       "dollars": 0.06,
+       "dollars_caught": 0.06,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "provider_not_enrolled": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 309.3,
+       "dollars_caught": 309.3,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "noncovered_routine": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1482.75,
+       "dollars_caught": 1482.75,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "mue": {
+       "n": 6,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1541.04,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 50,
+        "lo": 18.8,
+        "hi": 81.2,
+        "k": 3,
+        "n": 6
+       }
+      },
+      "missing_info": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 9,
+       "dollars": 1495.5,
+       "dollars_caught": 1495.5,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "invalid_modifier": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1559.7,
+       "dollars_caught": 1559.7,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "global_period": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      }
+     },
+     "false_flags_by_rule": {
+      "mod25_missing": 3
+     }
+    }
+   }
+  },
+  "mac_holdout": {
+   "label_source": "HOLD-OUT: same published reasons, new codes and situations, written 2026-12-31 before the accuracy fixes",
+   "sources": {
+    "cgs_j15": {
+     "mac": "CGS Administrators, J15 Part B (KY, OH)",
+     "period": "monthly list, updated 2025-06-27",
+     "url": "https://cgsmedicare.com/partb/education/claim_denials.html",
+     "counts": true
+    },
+    "noridian_jf": {
+     "mac": "Noridian JF Part B (AK, AZ, ID, MT, ND, OR, SD, UT, WA, WY)",
+     "period": "Q4 2025",
+     "url": "https://med.noridianmedicare.com/web/jfb/article-detail/-/view/10534/top-denials-and-solutions-q4-2025"
+    },
+    "noridian_je": {
+     "mac": "Noridian JE Part B (CA, HI, NV, territories)",
+     "period": "Q4 2025",
+     "url": "https://med.noridianmedicare.com/web/jeb/article-detail/-/view/10525/top-denials-and-solutions-q4-2025"
+    },
+    "fcso_jn": {
+     "mac": "First Coast (FCSO) JN Part B (FL, PR, USVI)",
+     "period": "Apr-Jun 2026",
+     "url": "https://medicare.fcso.com/claims/top-claim-errors"
+    }
+   },
+   "engines": {
+    "web": {
+     "claims": 120,
+     "with_denial": 60,
+     "clean": 60,
+     "catch_rate": {
+      "p": 100,
+      "lo": 94,
+      "hi": 100,
+      "k": 60,
+      "n": 60
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 6,
+      "k": 0,
+      "n": 60
+     },
+     "precision": {
+      "p": 100,
+      "lo": 94,
+      "hi": 100,
+      "k": 60,
+      "n": 60
+     },
+     "carc_match_of_caught": {
+      "p": 95,
+      "lo": 86.3,
+      "hi": 98.3,
+      "k": 57,
+      "n": 60
+     },
+     "dollars_denied": 7482.09,
+     "dollars_caught": 7482.09,
+     "dollars_missed": 0,
+     "dollars_caught_pct": 100,
+     "by_group": {
+      "duplicate": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 487.23,
+       "dollars_caught": 487.23,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "medical_necessity": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 12,
+       "dollars": 756.12,
+       "dollars_caught": 756.12,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "bundled": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1130.22,
+       "dollars_caught": 1130.22,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "reporting_only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 111.36,
+       "dollars_caught": 111.36,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 960,
+       "dollars_caught": 960,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "mue": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1658.7,
+       "dollars_caught": 1658.7,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 540,
+       "dollars_caught": 540,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "invalid_modifier": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 702.93,
+       "dollars_caught": 702.93,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "global_period": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      }
+     },
+     "false_flags_by_rule": {},
+     "by_scenario": {
+      "duplicate: wrist x-ray entered twice": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 355.5,
+       "dollars_caught": 355.5,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "duplicate: flu test entered twice": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 131.73,
+       "dollars_caught": 131.73,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: lipid panel with a cold only (NCD 190.23)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: TSH with wrist injury only (NCD 190.22)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 105,
+       "dollars_caught": 105,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: urine culture with back pain only (NCD 190.12)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 126,
+       "dollars_caught": 126,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: COVID test with ankle sprain only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 435.12,
+       "dollars_caught": 435.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: two simple repairs at one site (12001 + 12002)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 860.22,
+       "dollars_caught": 860.22,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 90461 without 90460": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 96375 without an initial IV push": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 180,
+       "dollars_caught": 180,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "reporting_only: Category II code 1036F billed with a charge": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled: CBC without a CLIA number": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 111.36,
+       "dollars_caught": 111.36,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: 99050 after-hours code to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 120,
+       "dollars_caught": 120,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: 99387 new-patient preventive to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 840,
+       "dollars_caught": 840,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mue: 99214 billed with 2 units": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1658.7,
+       "dollars_caught": 1658.7,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: deleted consult code 99241": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 450,
+       "dollars_caught": 450,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: unclassified biologic J3590 with no drug detail": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier XS on an E/M code": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier 25 on a lab test": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as skin tag removal, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as splint, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      }
+     },
+     "cgs_volume": {
+      "total_top10_denials": 459188,
+      "needs_outside_data": 151499,
+      "needs_outside_data_pct": 33,
+      "weighted_catch_upper_pct": 67,
+      "weighted_catch_lower_pct": 15.4,
+      "by_reason": [
+       {
+        "id": "duplicate",
+        "volume": 100890,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "wrong_contractor",
+        "volume": 86779,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "medical_necessity",
+        "volume": 62422,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "bundled",
+        "volume": 41584,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "reporting_only",
+        "volume": 38289,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "provider_not_enrolled",
+        "volume": 31926,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "noncovered_routine",
+        "volume": 32578,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "msp",
+        "volume": 26966,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "coverage_dates",
+        "volume": 19525,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "hospice",
+        "volume": 18229,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       }
+      ]
+     }
+    },
+    "platform": {
+     "claims": 120,
+     "with_denial": 60,
+     "clean": 60,
+     "catch_rate": {
+      "p": 100,
+      "lo": 94,
+      "hi": 100,
+      "k": 60,
+      "n": 60
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 6,
+      "k": 0,
+      "n": 60
+     },
+     "precision": {
+      "p": 100,
+      "lo": 94,
+      "hi": 100,
+      "k": 60,
+      "n": 60
+     },
+     "carc_match_of_caught": {
+      "p": 90,
+      "lo": 79.9,
+      "hi": 95.3,
+      "k": 54,
+      "n": 60
+     },
+     "dollars_denied": 7482.09,
+     "dollars_caught": 7482.09,
+     "dollars_missed": 0,
+     "dollars_caught_pct": 100,
+     "by_group": {
+      "duplicate": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 487.23,
+       "dollars_caught": 487.23,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "medical_necessity": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 12,
+       "dollars": 756.12,
+       "dollars_caught": 756.12,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "bundled": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1130.22,
+       "dollars_caught": 1130.22,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "reporting_only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 111.36,
+       "dollars_caught": 111.36,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 960,
+       "dollars_caught": 960,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "mue": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 1658.7,
+       "dollars_caught": 1658.7,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 540,
+       "dollars_caught": 540,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "invalid_modifier": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 702.93,
+       "dollars_caught": 702.93,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "global_period": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      }
+     },
+     "false_flags_by_rule": {},
+     "by_scenario": {
+      "duplicate: wrist x-ray entered twice": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 355.5,
+       "dollars_caught": 355.5,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "duplicate: flu test entered twice": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 131.73,
+       "dollars_caught": 131.73,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: lipid panel with a cold only (NCD 190.23)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: TSH with wrist injury only (NCD 190.22)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 105,
+       "dollars_caught": 105,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: urine culture with back pain only (NCD 190.12)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 126,
+       "dollars_caught": 126,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "medical_necessity: COVID test with ankle sprain only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 435.12,
+       "dollars_caught": 435.12,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: two simple repairs at one site (12001 + 12002)": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 860.22,
+       "dollars_caught": 860.22,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 90461 without 90460": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "bundled: add-on 96375 without an initial IV push": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 180,
+       "dollars_caught": 180,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "reporting_only: Category II code 1036F billed with a charge": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled: CBC without a CLIA number": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 111.36,
+       "dollars_caught": 111.36,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: 99050 after-hours code to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 120,
+       "dollars_caught": 120,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine: 99387 new-patient preventive to Medicare": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 840,
+       "dollars_caught": 840,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mue: 99214 billed with 2 units": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 1658.7,
+       "dollars_caught": 1658.7,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: deleted consult code 99241": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 450,
+       "dollars_caught": 450,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info: unclassified biologic J3590 with no drug detail": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 90,
+       "dollars_caught": 90,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier XS on an E/M code": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "invalid_modifier: modifier 25 on a lab test": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 135.18,
+       "dollars_caught": 135.18,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as skin tag removal, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "global_period: E/M same day as splint, no -25": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 567.75,
+       "dollars_caught": 567.75,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      }
+     },
+     "cgs_volume": {
+      "total_top10_denials": 459188,
+      "needs_outside_data": 151499,
+      "needs_outside_data_pct": 33,
+      "weighted_catch_upper_pct": 67,
+      "weighted_catch_lower_pct": 15.4,
+      "by_reason": [
+       {
+        "id": "duplicate",
+        "volume": 100890,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "wrong_contractor",
+        "volume": 86779,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "medical_necessity",
+        "volume": 62422,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "bundled",
+        "volume": 41584,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "reporting_only",
+        "volume": 38289,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "provider_not_enrolled",
+        "volume": 31926,
+        "claim": "partly",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "noncovered_routine",
+        "volume": 32578,
+        "claim": "yes",
+        "tested": true,
+        "detection": 1
+       },
+       {
+        "id": "msp",
+        "volume": 26966,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "coverage_dates",
+        "volume": 19525,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       },
+       {
+        "id": "hospice",
+        "volume": 18229,
+        "claim": "no",
+        "tested": false,
+        "detection": 0
+       }
+      ]
+     }
+    },
+    "either": {
+     "claims": 120,
+     "with_denial": 60,
+     "clean": 60,
+     "catch_rate": {
+      "p": 100,
+      "lo": 94,
+      "hi": 100,
+      "k": 60,
+      "n": 60
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 6,
+      "k": 0,
+      "n": 60
+     },
+     "precision": {
+      "p": 100,
+      "lo": 94,
+      "hi": 100,
+      "k": 60,
+      "n": 60
+     },
+     "carc_match_of_caught": {
+      "p": 95,
+      "lo": 86.3,
+      "hi": 98.3,
+      "k": 57,
+      "n": 60
+     },
+     "dollars_denied": 7482.09,
+     "dollars_caught": 7482.09,
+     "dollars_missed": 0,
+     "dollars_caught_pct": 100,
+     "by_group": {
+      "duplicate": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 487.23,
+       "dollars_caught": 487.23,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "medical_necessity": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 12,
+       "dollars": 756.12,
+       "dollars_caught": 756.12,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "bundled": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 1130.22,
+       "dollars_caught": 1130.22,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "reporting_only": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 0,
+       "dollars": 0.03,
+       "dollars_caught": 0.03,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "provider_not_enrolled": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 111.36,
+       "dollars_caught": 111.36,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "noncovered_routine": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 960,
+       "dollars_caught": 960,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "mue": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1658.7,
+       "dollars_caught": 1658.7,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "missing_info": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 540,
+       "dollars_caught": 540,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "invalid_modifier": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 702.93,
+       "dollars_caught": 702.93,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "global_period": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 1135.5,
+       "dollars_caught": 1135.5,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      }
+     },
+     "false_flags_by_rule": {}
+    }
+   }
+  },
+  "cms_realformat": {
+   "label_source": "Real codes and CMS 2024 national charges; one published CMS/NCCI/CPT rule broken per error claim (written 2026-12-20 alongside the web engine's rules, so not independent for the web engine). Dollars = whole claim charge.",
+   "engines": {
+    "web": {
+     "claims": 180,
+     "with_denial": 48,
+     "clean": 132,
+     "catch_rate": {
+      "p": 100,
+      "lo": 92.6,
+      "hi": 100,
+      "k": 48,
+      "n": 48
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 2.8,
+      "k": 0,
+      "n": 132
+     },
+     "precision": {
+      "p": 100,
+      "lo": 92.6,
+      "hi": 100,
+      "k": 48,
+      "n": 48
+     },
+     "carc_match_of_caught": {
+      "p": 100,
+      "lo": 92.6,
+      "hi": 100,
+      "k": 48,
+      "n": 48
+     },
+     "dollars_denied": 15281.69,
+     "dollars_caught": 15281.69,
+     "dollars_missed": 0,
+     "dollars_caught_pct": 100,
+     "by_group": {
+      "dx_not_supported": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1973.68,
+       "dollars_caught": 1973.68,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "missing_qw": {
+       "n": 10,
+       "caught": 10,
+       "carc_ok": 10,
+       "dollars": 2771.8,
+       "dollars_caught": 2771.8,
+       "catch": {
+        "p": 100,
+        "lo": 72.2,
+        "hi": 100,
+        "k": 10,
+        "n": 10
+       }
+      },
+      "timely_filing": {
+       "n": 2,
+       "caught": 2,
+       "carc_ok": 2,
+       "dollars": 527.95,
+       "dollars_caught": 527.95,
+       "catch": {
+        "p": 100,
+        "lo": 34.2,
+        "hi": 100,
+        "k": 2,
+        "n": 2
+       }
+      },
+      "icd10_format": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 961.08,
+       "dollars_caught": 961.08,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "duplicate_line": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1437.99,
+       "dollars_caught": 1437.99,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "code_pair": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1970.52,
+       "dollars_caught": 1970.52,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "icd10_missing_7th": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 880.92,
+       "dollars_caught": 880.92,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mod25_non_em": {
+       "n": 5,
+       "caught": 5,
+       "carc_ok": 5,
+       "dollars": 2305.73,
+       "dollars_caught": 2305.73,
+       "catch": {
+        "p": 100,
+        "lo": 56.6,
+        "hi": 100,
+        "k": 5,
+        "n": 5
+       }
+      },
+      "pos_invalid": {
+       "n": 2,
+       "caught": 2,
+       "carc_ok": 2,
+       "dollars": 658.54,
+       "dollars_caught": 658.54,
+       "catch": {
+        "p": 100,
+        "lo": 34.2,
+        "hi": 100,
+        "k": 2,
+        "n": 2
+       }
+      },
+      "age_code_mismatch": {
+       "n": 2,
+       "caught": 2,
+       "carc_ok": 2,
+       "dollars": 678.2,
+       "dollars_caught": 678.2,
+       "catch": {
+        "p": 100,
+        "lo": 34.2,
+        "hi": 100,
+        "k": 2,
+        "n": 2
+       }
+      },
+      "preventive_problem_no_25": {
+       "n": 2,
+       "caught": 2,
+       "carc_ok": 2,
+       "dollars": 768.5,
+       "dollars_caught": 768.5,
+       "catch": {
+        "p": 100,
+        "lo": 34.2,
+        "hi": 100,
+        "k": 2,
+        "n": 2
+       }
+      },
+      "vaccine_admin_age": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 86.78,
+       "dollars_caught": 86.78,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "medicare_noncovered_preventive": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 260,
+       "dollars_caught": 260,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      }
+     },
+     "false_flags_by_rule": {}
+    },
+    "platform": {
+     "claims": 180,
+     "with_denial": 48,
+     "clean": 132,
+     "catch_rate": {
+      "p": 89.6,
+      "lo": 77.8,
+      "hi": 95.5,
+      "k": 43,
+      "n": 48
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 2.8,
+      "k": 0,
+      "n": 132
+     },
+     "precision": {
+      "p": 100,
+      "lo": 91.8,
+      "hi": 100,
+      "k": 43,
+      "n": 43
+     },
+     "carc_match_of_caught": {
+      "p": 100,
+      "lo": 91.8,
+      "hi": 100,
+      "k": 43,
+      "n": 43
+     },
+     "dollars_denied": 15281.69,
+     "dollars_caught": 13552.11,
+     "dollars_missed": 1729.58,
+     "dollars_caught_pct": 88.7,
+     "by_group": {
+      "dx_not_supported": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1973.68,
+       "dollars_caught": 1973.68,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "missing_qw": {
+       "n": 10,
+       "caught": 10,
+       "carc_ok": 10,
+       "dollars": 2771.8,
+       "dollars_caught": 2771.8,
+       "catch": {
+        "p": 100,
+        "lo": 72.2,
+        "hi": 100,
+        "k": 10,
+        "n": 10
+       }
+      },
+      "timely_filing": {
+       "n": 2,
+       "caught": 2,
+       "carc_ok": 2,
+       "dollars": 527.95,
+       "dollars_caught": 527.95,
+       "catch": {
+        "p": 100,
+        "lo": 34.2,
+        "hi": 100,
+        "k": 2,
+        "n": 2
+       }
+      },
+      "icd10_format": {
+       "n": 3,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 961.08,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 56.2,
+        "k": 0,
+        "n": 3
+       }
+      },
+      "duplicate_line": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1437.99,
+       "dollars_caught": 1437.99,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "code_pair": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1970.52,
+       "dollars_caught": 1970.52,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "icd10_missing_7th": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 880.92,
+       "dollars_caught": 880.92,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      },
+      "mod25_non_em": {
+       "n": 5,
+       "caught": 5,
+       "carc_ok": 5,
+       "dollars": 2305.73,
+       "dollars_caught": 2305.73,
+       "catch": {
+        "p": 100,
+        "lo": 56.6,
+        "hi": 100,
+        "k": 5,
+        "n": 5
+       }
+      },
+      "pos_invalid": {
+       "n": 2,
+       "caught": 2,
+       "carc_ok": 2,
+       "dollars": 658.54,
+       "dollars_caught": 658.54,
+       "catch": {
+        "p": 100,
+        "lo": 34.2,
+        "hi": 100,
+        "k": 2,
+        "n": 2
+       }
+      },
+      "age_code_mismatch": {
+       "n": 2,
+       "caught": 2,
+       "carc_ok": 2,
+       "dollars": 678.2,
+       "dollars_caught": 678.2,
+       "catch": {
+        "p": 100,
+        "lo": 34.2,
+        "hi": 100,
+        "k": 2,
+        "n": 2
+       }
+      },
+      "preventive_problem_no_25": {
+       "n": 2,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 768.5,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 65.8,
+        "k": 0,
+        "n": 2
+       }
+      },
+      "vaccine_admin_age": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 86.78,
+       "dollars_caught": 86.78,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "medicare_noncovered_preventive": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 260,
+       "dollars_caught": 260,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      }
+     },
+     "false_flags_by_rule": {}
+    }
+   }
+  },
+  "synthetic_835": {
+   "label_source": "1,000 synthetic claims; payer outcome from the simulated 835 remittances (synthetic/make-835-2026-12-11.mjs), including 36 denials no claim check can see. The web engine's rules were tuned on this set (in-sample).",
+   "engines": {
+    "web": {
+     "claims": 1000,
+     "with_denial": 574,
+     "clean": 426,
+     "catch_rate": {
+      "p": 90.2,
+      "lo": 87.5,
+      "hi": 92.4,
+      "k": 518,
+      "n": 574
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 0.9,
+      "k": 0,
+      "n": 426
+     },
+     "precision": {
+      "p": 100,
+      "lo": 99.3,
+      "hi": 100,
+      "k": 518,
+      "n": 518
+     },
+     "carc_match_of_caught": {
+      "p": 96.5,
+      "lo": 94.6,
+      "hi": 97.8,
+      "k": 500,
+      "n": 518
+     },
+     "dollars_denied": 143314,
+     "dollars_caught": 130074,
+     "dollars_missed": 13240,
+     "dollars_caught_pct": 90.8,
+     "by_group": {
+      "CARC 16": {
+       "n": 352,
+       "caught": 352,
+       "carc_ok": 352,
+       "dollars": 98677,
+       "dollars_caught": 98677,
+       "catch": {
+        "p": 100,
+        "lo": 98.9,
+        "hi": 100,
+        "k": 352,
+        "n": 352
+       }
+      },
+      "CARC 50": {
+       "n": 62,
+       "caught": 62,
+       "carc_ok": 62,
+       "dollars": 4780,
+       "dollars_caught": 4780,
+       "catch": {
+        "p": 100,
+        "lo": 94.2,
+        "hi": 100,
+        "k": 62,
+        "n": 62
+       }
+      },
+      "CARC 5": {
+       "n": 18,
+       "caught": 18,
+       "carc_ok": 18,
+       "dollars": 4525,
+       "dollars_caught": 4525,
+       "catch": {
+        "p": 100,
+        "lo": 82.4,
+        "hi": 100,
+        "k": 18,
+        "n": 18
+       }
+      },
+      "CARC 31": {
+       "n": 25,
+       "caught": 25,
+       "carc_ok": 25,
+       "dollars": 9086,
+       "dollars_caught": 9086,
+       "catch": {
+        "p": 100,
+        "lo": 86.7,
+        "hi": 100,
+        "k": 25,
+        "n": 25
+       }
+      },
+      "CARC 4": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 12,
+       "dollars": 737,
+       "dollars_caught": 737,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "CARC 151": {
+       "n": 19,
+       "caught": 1,
+       "carc_ok": 0,
+       "dollars": 4784,
+       "dollars_caught": 180,
+       "catch": {
+        "p": 5.3,
+        "lo": 0.9,
+        "hi": 24.6,
+        "k": 1,
+        "n": 19
+       }
+      },
+      "not on the claim: coverage ended before the date of service": {
+       "n": 15,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 3791,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 20.4,
+        "k": 0,
+        "n": 15
+       }
+      },
+      "CARC 29": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1877,
+       "dollars_caught": 1877,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "CARC 18": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 945,
+       "dollars_caught": 945,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "not on the claim: no prior authorization": {
+       "n": 5,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 1044,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 43.4,
+        "k": 0,
+        "n": 5
+       }
+      },
+      "CARC 97": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 12,
+       "dollars": 2495,
+       "dollars_caught": 2495,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "rejected_before_payer (no payer ID)": {
+       "n": 17,
+       "caught": 17,
+       "carc_ok": 0,
+       "dollars": 4596,
+       "dollars_caught": 4596,
+       "catch": {
+        "p": 100,
+        "lo": 81.6,
+        "hi": 100,
+        "k": 17,
+        "n": 17
+       }
+      },
+      "not on the claim: not a covered benefit": {
+       "n": 8,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 1754,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 32.4,
+        "k": 0,
+        "n": 8
+       }
+      },
+      "not on the claim: another payer is primary": {
+       "n": 8,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 1863,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 32.4,
+        "k": 0,
+        "n": 8
+       }
+      },
+      "CARC 151/50": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 665,
+       "dollars_caught": 665,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 97/50": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 248,
+       "dollars_caught": 248,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 97/4": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 250,
+       "dollars_caught": 250,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 236": {
+       "n": 2,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 184,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 65.8,
+        "k": 0,
+        "n": 2
+       }
+      },
+      "CARC 97/18": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 265,
+       "dollars_caught": 265,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 236/18": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 183,
+       "dollars_caught": 183,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 97/151": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 565,
+       "dollars_caught": 565,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      }
+     },
+     "false_flags_by_rule": {}
+    },
+    "platform": {
+     "claims": 1000,
+     "with_denial": 574,
+     "clean": 426,
+     "catch_rate": {
+      "p": 80,
+      "lo": 76.5,
+      "hi": 83,
+      "k": 459,
+      "n": 574
+     },
+     "false_flag_rate": {
+      "p": 5.6,
+      "lo": 3.8,
+      "hi": 8.2,
+      "k": 24,
+      "n": 426
+     },
+     "precision": {
+      "p": 95,
+      "lo": 92.7,
+      "hi": 96.6,
+      "k": 459,
+      "n": 483
+     },
+     "carc_match_of_caught": {
+      "p": 93.2,
+      "lo": 90.6,
+      "hi": 95.2,
+      "k": 428,
+      "n": 459
+     },
+     "dollars_denied": 143314,
+     "dollars_caught": 116734,
+     "dollars_missed": 26580,
+     "dollars_caught_pct": 81.5,
+     "by_group": {
+      "CARC 16": {
+       "n": 352,
+       "caught": 293,
+       "carc_ok": 284,
+       "dollars": 98677,
+       "dollars_caught": 85632,
+       "catch": {
+        "p": 83.2,
+        "lo": 79,
+        "hi": 86.8,
+        "k": 293,
+        "n": 352
+       }
+      },
+      "CARC 50": {
+       "n": 62,
+       "caught": 62,
+       "carc_ok": 62,
+       "dollars": 4780,
+       "dollars_caught": 4780,
+       "catch": {
+        "p": 100,
+        "lo": 94.2,
+        "hi": 100,
+        "k": 62,
+        "n": 62
+       }
+      },
+      "CARC 5": {
+       "n": 18,
+       "caught": 18,
+       "carc_ok": 18,
+       "dollars": 4525,
+       "dollars_caught": 4525,
+       "catch": {
+        "p": 100,
+        "lo": 82.4,
+        "hi": 100,
+        "k": 18,
+        "n": 18
+       }
+      },
+      "CARC 31": {
+       "n": 25,
+       "caught": 25,
+       "carc_ok": 25,
+       "dollars": 9086,
+       "dollars_caught": 9086,
+       "catch": {
+        "p": 100,
+        "lo": 86.7,
+        "hi": 100,
+        "k": 25,
+        "n": 25
+       }
+      },
+      "CARC 4": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 12,
+       "dollars": 737,
+       "dollars_caught": 737,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "CARC 151": {
+       "n": 19,
+       "caught": 2,
+       "carc_ok": 0,
+       "dollars": 4784,
+       "dollars_caught": 495,
+       "catch": {
+        "p": 10.5,
+        "lo": 2.9,
+        "hi": 31.4,
+        "k": 2,
+        "n": 19
+       }
+      },
+      "not on the claim: coverage ended before the date of service": {
+       "n": 15,
+       "caught": 2,
+       "carc_ok": 0,
+       "dollars": 3791,
+       "dollars_caught": 355,
+       "catch": {
+        "p": 13.3,
+        "lo": 3.7,
+        "hi": 37.9,
+        "k": 2,
+        "n": 15
+       }
+      },
+      "CARC 29": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1877,
+       "dollars_caught": 1877,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "CARC 18": {
+       "n": 6,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 945,
+       "dollars_caught": 945,
+       "catch": {
+        "p": 100,
+        "lo": 61,
+        "hi": 100,
+        "k": 6,
+        "n": 6
+       }
+      },
+      "not on the claim: no prior authorization": {
+       "n": 5,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 1044,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 43.4,
+        "k": 0,
+        "n": 5
+       }
+      },
+      "CARC 97": {
+       "n": 12,
+       "caught": 8,
+       "carc_ok": 8,
+       "dollars": 2495,
+       "dollars_caught": 1435,
+       "catch": {
+        "p": 66.7,
+        "lo": 39.1,
+        "hi": 86.2,
+        "k": 8,
+        "n": 12
+       }
+      },
+      "rejected_before_payer (no payer ID)": {
+       "n": 17,
+       "caught": 17,
+       "carc_ok": 0,
+       "dollars": 4596,
+       "dollars_caught": 4596,
+       "catch": {
+        "p": 100,
+        "lo": 81.6,
+        "hi": 100,
+        "k": 17,
+        "n": 17
+       }
+      },
+      "not on the claim: not a covered benefit": {
+       "n": 8,
+       "caught": 1,
+       "carc_ok": 0,
+       "dollars": 1754,
+       "dollars_caught": 95,
+       "catch": {
+        "p": 12.5,
+        "lo": 2.2,
+        "hi": 47.1,
+        "k": 1,
+        "n": 8
+       }
+      },
+      "not on the claim: another payer is primary": {
+       "n": 8,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 1863,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 32.4,
+        "k": 0,
+        "n": 8
+       }
+      },
+      "CARC 151/50": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 665,
+       "dollars_caught": 665,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 97/50": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 248,
+       "dollars_caught": 248,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 97/4": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 250,
+       "dollars_caught": 250,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 236": {
+       "n": 2,
+       "caught": 0,
+       "carc_ok": 0,
+       "dollars": 184,
+       "dollars_caught": 0,
+       "catch": {
+        "p": 0,
+        "lo": 0,
+        "hi": 65.8,
+        "k": 0,
+        "n": 2
+       }
+      },
+      "CARC 97/18": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 265,
+       "dollars_caught": 265,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 236/18": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 183,
+       "dollars_caught": 183,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "CARC 97/151": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 565,
+       "dollars_caught": 565,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      }
+     },
+     "false_flags_by_rule": {
+      "referral_missing": 24
+     }
+    }
+   }
+  },
+  "synthetic_holdout": {
+   "label_source": "1,000 synthetic claims from a different seed, answer key from the generator. Dollars = whole claim charge.",
+   "engines": {
+    "web": {
+     "claims": 1000,
+     "with_denial": 546,
+     "clean": 454,
+     "catch_rate": {
+      "p": 93,
+      "lo": 90.6,
+      "hi": 94.9,
+      "k": 508,
+      "n": 546
+     },
+     "false_flag_rate": {
+      "p": 0,
+      "lo": 0,
+      "hi": 0.8,
+      "k": 0,
+      "n": 454
+     },
+     "precision": {
+      "p": 100,
+      "lo": 99.2,
+      "hi": 100,
+      "k": 508,
+      "n": 508
+     },
+     "carc_match_of_caught": {
+      "p": 97.8,
+      "lo": 96.2,
+      "hi": 98.8,
+      "k": 497,
+      "n": 508
+     },
+     "dollars_denied": 167985,
+     "dollars_caught": 146273,
+     "dollars_missed": 21712,
+     "dollars_caught_pct": 87.1,
+     "by_group": {
+      "dx_not_supported": {
+       "n": 56,
+       "caught": 56,
+       "carc_ok": 56,
+       "dollars": 17865,
+       "dollars_caught": 17865,
+       "catch": {
+        "p": 100,
+        "lo": 93.6,
+        "hi": 100,
+        "k": 56,
+        "n": 56
+       }
+      },
+      "missing_modifier": {
+       "n": 22,
+       "caught": 22,
+       "carc_ok": 22,
+       "dollars": 7446,
+       "dollars_caught": 7446,
+       "catch": {
+        "p": 100,
+        "lo": 85.1,
+        "hi": 100,
+        "k": 22,
+        "n": 22
+       }
+      },
+      "missing_member_id": {
+       "n": 38,
+       "caught": 38,
+       "carc_ok": 38,
+       "dollars": 10858,
+       "dollars_caught": 10858,
+       "catch": {
+        "p": 100,
+        "lo": 90.8,
+        "hi": 100,
+        "k": 38,
+        "n": 38
+       }
+      },
+      "total_mismatch": {
+       "n": 39,
+       "caught": 39,
+       "carc_ok": 39,
+       "dollars": 11384,
+       "dollars_caught": 11384,
+       "catch": {
+        "p": 100,
+        "lo": 91,
+        "hi": 100,
+        "k": 39,
+        "n": 39
+       }
+      },
+      "no_charges": {
+       "n": 18,
+       "caught": 18,
+       "carc_ok": 18,
+       "dollars": 2116,
+       "dollars_caught": 2116,
+       "catch": {
+        "p": 100,
+        "lo": 82.4,
+        "hi": 100,
+        "k": 18,
+        "n": 18
+       }
+      },
+      "mod25_non_em": {
+       "n": 8,
+       "caught": 8,
+       "carc_ok": 8,
+       "dollars": 1762,
+       "dollars_caught": 1762,
+       "catch": {
+        "p": 100,
+        "lo": 67.6,
+        "hi": 100,
+        "k": 8,
+        "n": 8
+       }
+      },
+      "missing_demographics": {
+       "n": 20,
+       "caught": 20,
+       "carc_ok": 20,
+       "dollars": 4939,
+       "dollars_caught": 4939,
+       "catch": {
+        "p": 100,
+        "lo": 83.9,
+        "hi": 100,
+        "k": 20,
+        "n": 20
+       }
+      },
+      "icd10_format": {
+       "n": 25,
+       "caught": 25,
+       "carc_ok": 25,
+       "dollars": 6837,
+       "dollars_caught": 6837,
+       "catch": {
+        "p": 100,
+        "lo": 86.7,
+        "hi": 100,
+        "k": 25,
+        "n": 25
+       }
+      },
+      "missing_patient_status": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 3060,
+       "dollars_caught": 3060,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "duplicate_line": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1779,
+       "dollars_caught": 1779,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "zip_invalid": {
+       "n": 21,
+       "caught": 21,
+       "carc_ok": 21,
+       "dollars": 6676,
+       "dollars_caught": 6676,
+       "catch": {
+        "p": 100,
+        "lo": 84.5,
+        "hi": 100,
+        "k": 21,
+        "n": 21
+       }
+      },
+      "invalid_npi": {
+       "n": 51,
+       "caught": 51,
+       "carc_ok": 51,
+       "dollars": 13826,
+       "dollars_caught": 13826,
+       "catch": {
+        "p": 100,
+        "lo": 93,
+        "hi": 100,
+        "k": 51,
+        "n": 51
+       }
+      },
+      "mue_exceeded": {
+       "n": 42,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 24378,
+       "dollars_caught": 4539,
+       "catch": {
+        "p": 16.7,
+        "lo": 8.3,
+        "hi": 30.6,
+        "k": 7,
+        "n": 42
+       }
+      },
+      "missing_npi": {
+       "n": 21,
+       "caught": 21,
+       "carc_ok": 21,
+       "dollars": 3893,
+       "dollars_caught": 3893,
+       "catch": {
+        "p": 100,
+        "lo": 84.5,
+        "hi": 100,
+        "k": 21,
+        "n": 21
+       }
+      },
+      "missing_hcpcs": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 3645,
+       "dollars_caught": 3645,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "invalid_tob": {
+       "n": 11,
+       "caught": 11,
+       "carc_ok": 11,
+       "dollars": 5427,
+       "dollars_caught": 5427,
+       "catch": {
+        "p": 100,
+        "lo": 74.1,
+        "hi": 100,
+        "k": 11,
+        "n": 11
+       }
+      },
+      "dx_pointer_invalid": {
+       "n": 33,
+       "caught": 33,
+       "carc_ok": 33,
+       "dollars": 7520,
+       "dollars_caught": 7520,
+       "catch": {
+        "p": 100,
+        "lo": 89.6,
+        "hi": 100,
+        "k": 33,
+        "n": 33
+       }
+      },
+      "icd10_missing_7th": {
+       "n": 8,
+       "caught": 8,
+       "carc_ok": 8,
+       "dollars": 1980,
+       "dollars_caught": 1980,
+       "catch": {
+        "p": 100,
+        "lo": 67.6,
+        "hi": 100,
+        "k": 8,
+        "n": 8
+       }
+      },
+      "statement_dates": {
+       "n": 5,
+       "caught": 5,
+       "carc_ok": 5,
+       "dollars": 2167,
+       "dollars_caught": 2167,
+       "catch": {
+        "p": 100,
+        "lo": 56.6,
+        "hi": 100,
+        "k": 5,
+        "n": 5
+       }
+      },
+      "missing_payer_id": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 2,
+       "dollars": 2823,
+       "dollars_caught": 2823,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "pos_invalid": {
+       "n": 23,
+       "caught": 23,
+       "carc_ok": 23,
+       "dollars": 5465,
+       "dollars_caught": 5465,
+       "catch": {
+        "p": 100,
+        "lo": 85.7,
+        "hi": 100,
+        "k": 23,
+        "n": 23
+       }
+      },
+      "invalid_rev_code": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 3726,
+       "dollars_caught": 3726,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "dob_after_dos": {
+       "n": 27,
+       "caught": 27,
+       "carc_ok": 27,
+       "dollars": 6873,
+       "dollars_caught": 6873,
+       "catch": {
+        "p": 100,
+        "lo": 87.5,
+        "hi": 100,
+        "k": 27,
+        "n": 27
+       }
+      },
+      "missing_qw": {
+       "n": 4,
+       "caught": 4,
+       "carc_ok": 4,
+       "dollars": 980,
+       "dollars_caught": 980,
+       "catch": {
+        "p": 100,
+        "lo": 51,
+        "hi": 100,
+        "k": 4,
+        "n": 4
+       }
+      },
+      "ncci_ptp": {
+       "n": 4,
+       "caught": 1,
+       "carc_ok": 0,
+       "dollars": 2616,
+       "dollars_caught": 743,
+       "catch": {
+        "p": 25,
+        "lo": 4.6,
+        "hi": 69.9,
+        "k": 1,
+        "n": 4
+       }
+      },
+      "missing_reason_dx": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 2623,
+       "dollars_caught": 2623,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "missing_ndc": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 298,
+       "dollars_caught": 298,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "timely_filing": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 205,
+       "dollars_caught": 205,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "missing_taxonomy": {
+       "n": 16,
+       "caught": 16,
+       "carc_ok": 16,
+       "dollars": 3815,
+       "dollars_caught": 3815,
+       "catch": {
+        "p": 100,
+        "lo": 80.6,
+        "hi": 100,
+        "k": 16,
+        "n": 16
+       }
+      },
+      "code_pair": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1003,
+       "dollars_caught": 1003,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      }
+     },
+     "false_flags_by_rule": {}
+    },
+    "platform": {
+     "claims": 1000,
+     "with_denial": 546,
+     "clean": 454,
+     "catch_rate": {
+      "p": 85.3,
+      "lo": 82.1,
+      "hi": 88.1,
+      "k": 466,
+      "n": 546
+     },
+     "false_flag_rate": {
+      "p": 4.6,
+      "lo": 3,
+      "hi": 7,
+      "k": 21,
+      "n": 454
+     },
+     "precision": {
+      "p": 95.7,
+      "lo": 93.5,
+      "hi": 97.2,
+      "k": 466,
+      "n": 487
+     },
+     "carc_match_of_caught": {
+      "p": 97.2,
+      "lo": 95.3,
+      "hi": 98.4,
+      "k": 453,
+      "n": 466
+     },
+     "dollars_denied": 167985,
+     "dollars_caught": 136866,
+     "dollars_missed": 31119,
+     "dollars_caught_pct": 81.5,
+     "by_group": {
+      "dx_not_supported": {
+       "n": 56,
+       "caught": 56,
+       "carc_ok": 56,
+       "dollars": 17865,
+       "dollars_caught": 17865,
+       "catch": {
+        "p": 100,
+        "lo": 93.6,
+        "hi": 100,
+        "k": 56,
+        "n": 56
+       }
+      },
+      "missing_modifier": {
+       "n": 22,
+       "caught": 20,
+       "carc_ok": 20,
+       "dollars": 7446,
+       "dollars_caught": 7036,
+       "catch": {
+        "p": 90.9,
+        "lo": 72.2,
+        "hi": 97.5,
+        "k": 20,
+        "n": 22
+       }
+      },
+      "missing_member_id": {
+       "n": 38,
+       "caught": 38,
+       "carc_ok": 38,
+       "dollars": 10858,
+       "dollars_caught": 10858,
+       "catch": {
+        "p": 100,
+        "lo": 90.8,
+        "hi": 100,
+        "k": 38,
+        "n": 38
+       }
+      },
+      "total_mismatch": {
+       "n": 39,
+       "caught": 39,
+       "carc_ok": 39,
+       "dollars": 11384,
+       "dollars_caught": 11384,
+       "catch": {
+        "p": 100,
+        "lo": 91,
+        "hi": 100,
+        "k": 39,
+        "n": 39
+       }
+      },
+      "no_charges": {
+       "n": 18,
+       "caught": 18,
+       "carc_ok": 18,
+       "dollars": 2116,
+       "dollars_caught": 2116,
+       "catch": {
+        "p": 100,
+        "lo": 82.4,
+        "hi": 100,
+        "k": 18,
+        "n": 18
+       }
+      },
+      "mod25_non_em": {
+       "n": 8,
+       "caught": 8,
+       "carc_ok": 8,
+       "dollars": 1762,
+       "dollars_caught": 1762,
+       "catch": {
+        "p": 100,
+        "lo": 67.6,
+        "hi": 100,
+        "k": 8,
+        "n": 8
+       }
+      },
+      "missing_demographics": {
+       "n": 20,
+       "caught": 11,
+       "carc_ok": 11,
+       "dollars": 4939,
+       "dollars_caught": 2890,
+       "catch": {
+        "p": 55,
+        "lo": 34.2,
+        "hi": 74.2,
+        "k": 11,
+        "n": 20
+       }
+      },
+      "icd10_format": {
+       "n": 25,
+       "caught": 6,
+       "carc_ok": 6,
+       "dollars": 6837,
+       "dollars_caught": 2159,
+       "catch": {
+        "p": 24,
+        "lo": 11.5,
+        "hi": 43.4,
+        "k": 6,
+        "n": 25
+       }
+      },
+      "missing_patient_status": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 3060,
+       "dollars_caught": 3060,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "duplicate_line": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 1779,
+       "dollars_caught": 1779,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "zip_invalid": {
+       "n": 21,
+       "caught": 21,
+       "carc_ok": 21,
+       "dollars": 6676,
+       "dollars_caught": 6676,
+       "catch": {
+        "p": 100,
+        "lo": 84.5,
+        "hi": 100,
+        "k": 21,
+        "n": 21
+       }
+      },
+      "invalid_npi": {
+       "n": 51,
+       "caught": 51,
+       "carc_ok": 51,
+       "dollars": 13826,
+       "dollars_caught": 13826,
+       "catch": {
+        "p": 100,
+        "lo": 93,
+        "hi": 100,
+        "k": 51,
+        "n": 51
+       }
+      },
+      "mue_exceeded": {
+       "n": 42,
+       "caught": 8,
+       "carc_ok": 6,
+       "dollars": 24378,
+       "dollars_caught": 5444,
+       "catch": {
+        "p": 19,
+        "lo": 10,
+        "hi": 33.3,
+        "k": 8,
+        "n": 42
+       }
+      },
+      "missing_npi": {
+       "n": 21,
+       "caught": 21,
+       "carc_ok": 21,
+       "dollars": 3893,
+       "dollars_caught": 3893,
+       "catch": {
+        "p": 100,
+        "lo": 84.5,
+        "hi": 100,
+        "k": 21,
+        "n": 21
+       }
+      },
+      "missing_hcpcs": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 3645,
+       "dollars_caught": 3645,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "invalid_tob": {
+       "n": 11,
+       "caught": 11,
+       "carc_ok": 11,
+       "dollars": 5427,
+       "dollars_caught": 5427,
+       "catch": {
+        "p": 100,
+        "lo": 74.1,
+        "hi": 100,
+        "k": 11,
+        "n": 11
+       }
+      },
+      "dx_pointer_invalid": {
+       "n": 33,
+       "caught": 33,
+       "carc_ok": 33,
+       "dollars": 7520,
+       "dollars_caught": 7520,
+       "catch": {
+        "p": 100,
+        "lo": 89.6,
+        "hi": 100,
+        "k": 33,
+        "n": 33
+       }
+      },
+      "icd10_missing_7th": {
+       "n": 8,
+       "caught": 8,
+       "carc_ok": 8,
+       "dollars": 1980,
+       "dollars_caught": 1980,
+       "catch": {
+        "p": 100,
+        "lo": 67.6,
+        "hi": 100,
+        "k": 8,
+        "n": 8
+       }
+      },
+      "statement_dates": {
+       "n": 5,
+       "caught": 5,
+       "carc_ok": 5,
+       "dollars": 2167,
+       "dollars_caught": 2167,
+       "catch": {
+        "p": 100,
+        "lo": 56.6,
+        "hi": 100,
+        "k": 5,
+        "n": 5
+       }
+      },
+      "missing_payer_id": {
+       "n": 12,
+       "caught": 12,
+       "carc_ok": 2,
+       "dollars": 2823,
+       "dollars_caught": 2823,
+       "catch": {
+        "p": 100,
+        "lo": 75.7,
+        "hi": 100,
+        "k": 12,
+        "n": 12
+       }
+      },
+      "pos_invalid": {
+       "n": 23,
+       "caught": 23,
+       "carc_ok": 23,
+       "dollars": 5465,
+       "dollars_caught": 5465,
+       "catch": {
+        "p": 100,
+        "lo": 85.7,
+        "hi": 100,
+        "k": 23,
+        "n": 23
+       }
+      },
+      "invalid_rev_code": {
+       "n": 9,
+       "caught": 9,
+       "carc_ok": 9,
+       "dollars": 3726,
+       "dollars_caught": 3726,
+       "catch": {
+        "p": 100,
+        "lo": 70.1,
+        "hi": 100,
+        "k": 9,
+        "n": 9
+       }
+      },
+      "dob_after_dos": {
+       "n": 27,
+       "caught": 27,
+       "carc_ok": 27,
+       "dollars": 6873,
+       "dollars_caught": 6873,
+       "catch": {
+        "p": 100,
+        "lo": 87.5,
+        "hi": 100,
+        "k": 27,
+        "n": 27
+       }
+      },
+      "missing_qw": {
+       "n": 4,
+       "caught": 4,
+       "carc_ok": 4,
+       "dollars": 980,
+       "dollars_caught": 980,
+       "catch": {
+        "p": 100,
+        "lo": 51,
+        "hi": 100,
+        "k": 4,
+        "n": 4
+       }
+      },
+      "ncci_ptp": {
+       "n": 4,
+       "caught": 1,
+       "carc_ok": 0,
+       "dollars": 2616,
+       "dollars_caught": 743,
+       "catch": {
+        "p": 25,
+        "lo": 4.6,
+        "hi": 69.9,
+        "k": 1,
+        "n": 4
+       }
+      },
+      "missing_reason_dx": {
+       "n": 7,
+       "caught": 7,
+       "carc_ok": 7,
+       "dollars": 2623,
+       "dollars_caught": 2623,
+       "catch": {
+        "p": 100,
+        "lo": 64.6,
+        "hi": 100,
+        "k": 7,
+        "n": 7
+       }
+      },
+      "missing_ndc": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 298,
+       "dollars_caught": 298,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "timely_filing": {
+       "n": 1,
+       "caught": 1,
+       "carc_ok": 1,
+       "dollars": 205,
+       "dollars_caught": 205,
+       "catch": {
+        "p": 100,
+        "lo": 20.7,
+        "hi": 100,
+        "k": 1,
+        "n": 1
+       }
+      },
+      "missing_taxonomy": {
+       "n": 16,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 3815,
+       "dollars_caught": 640,
+       "catch": {
+        "p": 18.8,
+        "lo": 6.6,
+        "hi": 43,
+        "k": 3,
+        "n": 16
+       }
+      },
+      "code_pair": {
+       "n": 3,
+       "caught": 3,
+       "carc_ok": 3,
+       "dollars": 1003,
+       "dollars_caught": 1003,
+       "catch": {
+        "p": 100,
+        "lo": 43.8,
+        "hi": 100,
+        "k": 3,
+        "n": 3
+       }
+      }
+     },
+     "false_flags_by_rule": {
+      "referral_missing": 21
+     }
+    }
+   }
+  }
+ }
+}
