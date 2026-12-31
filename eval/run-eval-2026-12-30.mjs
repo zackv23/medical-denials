@@ -23,7 +23,11 @@ const WEB_DENIAL = new Set(["critical", "high"]);
 function web(claims) {
   const out = {};
   for (const c of claims) {
-    const r = runCheck(structuredClone(c));
+    const x = structuredClone(c);
+    // A claim labeled "CLIA number missing" sends it blank, the way the 837 parser reports a lab claim with no REF*X4.
+    if (c._no_clia && x.lines.some((l) => /^8\d{4}$/.test(l.cpt))) x.claim_info.clia = "";
+    delete x._no_clia;
+    const r = runCheck(x);
     const denial = r.findings.filter((f) => WEB_DENIAL.has(f.severity));
     out[c.claim_id] = { flagged: denial.length > 0, any: r.findings.length > 0, rules: denial.map((f) => f.rule), carcs: [...new Set(denial.map((f) => f.predicted_carc).filter(Boolean))], at_risk: r.dollars_at_risk };
   }

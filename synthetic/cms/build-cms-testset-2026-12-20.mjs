@@ -66,7 +66,7 @@ const VISITS = [
   { key: "wrist_injury", dx: ["S6990XA"], lines: [["99213"], ["73110"]], payers: ["commercial", "medicare"], age: [12, 80] },
   { key: "laceration", dx: ["S0181XA"], lines: [["99213", ["25"]], ["12001"]], payers: ["commercial", "medicaid", "medicare"], age: [5, 75] },
   { key: "abscess", dx: ["L0291"], lines: [["99213", ["25"]], ["10060"]], payers: ["commercial", "medicare"], age: [18, 75] },
-  { key: "asthma_neb", dx: ["J4521"], lines: [["99214"], ["94640"]], payers: ["commercial", "medicaid"], age: [6, 40] },
+  { key: "asthma_neb", dx: ["J4521"], lines: [["99214", ["25"]], ["94640"]], payers: ["commercial", "medicaid"], age: [6, 40] },
   { key: "back_pain_toradol", dx: ["M5450"], lines: [["99213", ["25"]], ["96372"], ["J1885", [], 4]], payers: ["commercial", "medicaid", "medicare"], age: [25, 70] },
   { key: "chest_pain_ekg", dx: ["R079"], lines: [["99214"], ["93000"]], payers: ["commercial", "medicare", "medicare_advantage"], age: [35, 85] },
   { key: "pneumonia_cxr", dx: ["J189"], lines: [["99214"], ["71046"]], payers: ["commercial", "medicare"], age: [40, 85] },
@@ -142,7 +142,9 @@ for (const v of VISITS) for (const p of v.payers) {
   for (const e of ERRORS) if (e.when(v, p)) {
     const c = makeClaim(v, p);
     e.apply(c); retotal(c);
-    claims.push({ ...c, expected: { flags: [e.flag], scenario: v.key, seeded: e.flag.replace("claim_error:", ""), source: SOURCES[e.flag.replace("claim_error:", "")] } });
+    // 2026-12-31: a Medicare problem visit whose only diagnosis is a routine exam also draws CO-49 (routine exam not covered).
+    const also = c.payer.type === "medicare" && c.lines.some((l) => /^992(0[2-5]|1[1-5])$/.test(l.cpt)) && c.claim_info.diagnoses.every((d) => /^Z00(0|1)/.test(d)) ? ["claim_error:routine_dx_problem_visit"] : [];
+    claims.push({ ...c, expected: { flags: [e.flag, ...also], scenario: v.key, seeded: e.flag.replace("claim_error:", ""), source: SOURCES[e.flag.replace("claim_error:", "")] } });
   }
 }
 const out = {

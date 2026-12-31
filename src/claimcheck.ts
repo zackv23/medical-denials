@@ -9,6 +9,7 @@ import { precheckVisit, type Flag as PrecheckFlag, type Visit } from "./precheck
 export interface ClaimLine {
   line?: number; dos_from: string; dos_to?: string; place_of_service?: string; revenue_code?: string;
   cpt: string; modifiers: string[]; units: number; dx_pointers?: string[]; charge: number; ndc?: string;
+  note?: string; // line note (837 NTE / item 19 / 24 shaded): drug name and dose for unlisted drug codes
 }
 export interface Address { line1?: string; city?: string; state?: string; zip?: string }
 export interface Provider { npi?: string; name?: string; first?: string; last?: string; taxonomy?: string; address?: Address }
@@ -26,6 +27,7 @@ export interface Claim {
   claim_info: {
     place_of_service?: string; diagnoses: string[]; total_charge: number;
     type_of_bill?: string; statement_from?: string; statement_to?: string; patient_status?: string; reason_for_visit_dx?: string;
+    clia?: string; // CLIA number (837 REF*X4 / item 23). "" = known to be blank; undefined = not sent
   };
   lines: ClaimLine[];
   visit?: Visit; // the visit note, when the professional E/M pre-check should run
@@ -40,8 +42,11 @@ export type Rule =
   // Medicare rule sources
   | "dx_not_supported" | "ncci_ptp" | "mue_exceeded"
   // pediatric and preventive rules (2026-12-20, from CPT code descriptors and CMS/AAP published guidance)
-  | "preventive_problem_no_25" | "age_code_mismatch" | "vaccine_admin_age" | "medicare_noncovered_preventive";
-export interface ClaimError { type: "claim_error"; rule: Rule; field: string; message: string }
+  | "preventive_problem_no_25" | "age_code_mismatch" | "vaccine_admin_age" | "medicare_noncovered_preventive"
+  // contractor top-denial rules (2026-12-31, from the MAC-published Part B top denial lists: CGS J15, Noridian JF/JE, FCSO JN)
+  | "reporting_only_code" | "addon_without_primary" | "invalid_code" | "routine_dx_problem_visit" | "em_units" | "medicare_after_hours"
+  | "mod25_missing" | "ncci_mod_on_em" | "noc_drug_no_detail" | "clia_missing";
+export interface ClaimError { type: "claim_error"; rule: Rule; field: string; message: string; codes?: string[] }
 export type ClaimFlag = ClaimError | PrecheckFlag;
 
 // NPI check digit: Luhn over "80840" + the first nine digits.
@@ -67,7 +72,30 @@ const PAIRS: [string, string, string][] = [
   ["93000", "93010", "93010 (interpretation only) is part of 93000"], ["93000", "93005", "93005 (tracing only) is part of 93000"],
   ["81002", "81003", "non-automated and automated urinalysis are mutually exclusive"], ["81000", "81002", "81002 is part of 81000"],
   ["81001", "81003", "81003 is part of 81001"], ["99211", "96372", "Medicare does not pay 99211 with 96372"],
+  ["94640", "94664", "inhaler teaching (94664) is part of a nebulizer treatment (94640) the same day"],
+  ["96374", "96372", "an injection (96372) is part of an IV push (96374) the same day"],
+  ["12002", "12001", "simple repairs at one site are added together into one code"],
+  ["29125", "29105", "two splints on the same arm the same day: bill one"],
 ];
+// Add-on codes and the primary codes they need on the same claim (CPT "+" codes; CARC B15).
+const ADDON: Record<string, string[]> = {
+  "90461": ["90460"], "90472": ["90460", "90471", "90473"], "90474": ["90460", "90471", "90473"],
+  "99417": ["99205", "99215"], "96375": ["96365", "96374", "96409", "96413"], "96376": ["96374", "96375"],
+  "96366": ["96365"], "96368": ["96365"], "96367": ["96365", "96374", "96409", "96413"],
+  "11045": ["11042"], "11046": ["11043"], "11047": ["11044"], "17003": ["17000"], "11201": ["11200"], "99292": ["99291"],
+  "G2211": ["99202", "99203", "99204", "99205", "99211", "99212", "99213", "99214", "99215"],
+};
+// CPT codes deleted from the code set, and the date they stopped being valid (CARC 16 / RARC M51).
+const DELETED: [RegExp, string][] = [
+  [/^99201$/, "2021-01-01"],
+  [/^(9924[1-5]|9925[1-5]|9921[7-9]|99220|9922[4-6]|99318|9932[4-8]|9933[4-7]|99339|99340|99343)$/, "2023-01-01"],
+  [/^9935[4-7]$/, "2024-01-01"],
+];
+// Unlisted / not-otherwise-classified drug codes that need the drug name and dose in the line note.
+const NOC_DRUG = new Set(["J3490", "J3590", "J7999", "J8499", "J8999", "J9999", "C9399"]);
+// Minor procedures with a 0- or 10-day global period often done the same day as an urgent care E/M (E/M needs -25).
+const MINOR_PROC = /^(1(0060|0061|0120|0140|0160|1055|1056|1057|1200|1720|1721|1740|7110|7250|2001|2002|2004|2011|2013)|20550|20551|20600|20604|20605|20610|29105|29125|29126|29130|29505|29515|29540|29580|69200|69210|30300|65205|65210|65220|65222|46083|46320|51701|51702|96372|94640)$/;
+const OFFICE_EM = /^992(0[2-5]|1[2-5])$/;
 // Outpatient revenue codes that need a HCPCS/CPT code on the line.
 const NEEDS_HCPCS = /^(030\d|031\d|032\d|035\d|040\d|041\d|045\d|048\d|061\d|0636|073\d|0761|0771)$/;
 // ---- medical necessity: diagnoses that support each in-office test (ICD-10-CM prefixes) ----
@@ -90,6 +118,14 @@ export const COVERAGE: Coverage = {
   "73610": { name: "ankle x-ray", dx: ["S82", "S89", "S90", "S93", "S99", "M25.57", "M79.67", "M19.07", "M77.5"] },
   "73100": { name: "wrist x-ray", dx: ["S52", "S59", "S60", "S62", "S63", "S69", "M25.53", "M79.64", "G56", "M19.03"] },
   "73110": { name: "wrist x-ray", dx: ["S52", "S59", "S60", "S62", "S63", "S69", "M25.53", "M79.64", "G56", "M19.03"] },
+  // 2026-12-31: more Medicare lab NCDs (190.15 blood counts, 190.23 lipids, 190.22 thyroid, 190.12 urine culture,
+  // 190.17 prothrombin time), self-written prefixes, not the CMS code lists.
+  "85025": { name: "blood count (NCD 190.15)", dx: ["D5", "D6", "D7", "D8", "C", "R50", "R53", "R58", "R23", "R16", "R10", "R19", "K92", "N92", "O", "A", "B", "J18", "J15", "N39", "L03", "R65", "E86", "K35", "K57"] },
+  "85027": { name: "blood count (NCD 190.15)", dx: ["D5", "D6", "D7", "D8", "C", "R50", "R53", "R58", "R23", "R16", "R10", "R19", "K92", "N92", "O", "A", "B", "J18", "J15", "N39", "L03", "R65", "E86", "K35", "K57"] },
+  "80061": { name: "lipid panel (NCD 190.23)", dx: ["E78", "E10", "E11", "E13", "I10", "I11", "I12", "I13", "I2", "I6", "I7", "E03", "E66", "N18", "Z79.899"] },
+  "84443": { name: "TSH (NCD 190.22)", dx: ["E0", "R63", "R53", "R00", "R61", "L65", "F3", "F41", "I48", "E78", "R94.6", "N91", "N92", "O", "Z79.899"] },
+  "87086": { name: "urine culture (NCD 190.12)", dx: ["N10", "N11", "N12", "N13", "N15", "N30", "N34", "N39", "R30", "R31", "R32", "R33", "R35", "R39", "R82", "R50", "R10.1", "R10.3", "O", "Z87.44"] },
+  "85610": { name: "prothrombin time (NCD 190.17)", dx: ["Z79.01", "Z79.02", "D6", "I48", "I26", "I80", "I82", "K70", "K72", "K74", "R58", "R23", "R04", "K92"] },
 };
 // NCCI procedure-to-procedure edits: [column 1, column 2, modifier indicator] (0 = never together, 1 = allowed with an NCCI modifier).
 export type Ptp = [string, string, string][];
@@ -122,7 +158,7 @@ const PROBLEM_EM = /^992(0[2-5]|1[1-5])$/;
 
 export function checkClaim(c: Claim, opts: CheckOptions = {}) {
   const errs: ClaimError[] = [];
-  const add = (rule: Rule, field: string, message: string) => { if (!errs.some((e) => e.rule === rule)) errs.push({ type: "claim_error", rule, field, message }); };
+  const add = (rule: Rule, field: string, message: string, codes?: string[]) => { if (!errs.some((e) => e.rule === rule)) errs.push({ type: "claim_error", rule, field, message, ...(codes ? { codes } : {}) }); };
   const ci = c.claim_info;
   const inst = c.form === "UB-04";
   const firstDos = c.lines.map((l) => l.dos_from).filter(Boolean).sort()[0] ?? ci.statement_from;
@@ -160,7 +196,7 @@ export function checkClaim(c: Claim, opts: CheckOptions = {}) {
 
   // ---- codes and modifiers ----
   const codes = c.lines.map((l) => l.cpt);
-  for (const [a, b, why] of PAIRS) if (codes.includes(a) && codes.includes(b)) add("code_pair", "24D", `${a} and ${b} on the same claim: ${why}.`);
+  for (const [a, b, why] of PAIRS) if (codes.includes(a) && codes.includes(b) && !opts.ptp?.some(([x, y]) => x === a && y === b)) add("code_pair", "24D", `${a} and ${b} on the same claim: ${why}.`, [b]);
   const mod25 = c.lines.find((l) => l.modifiers.includes("25") && l.cpt && !EM.test(l.cpt));
   if (mod25) add("mod25_non_em", "24D", `Modifier 25 is only for E/M codes; it is on ${mod25.cpt}.`);
   if (!inst && GOV.has(c.payer.type ?? "")) {
@@ -172,6 +208,39 @@ export function checkClaim(c: Claim, opts: CheckOptions = {}) {
     const k = [l.cpt, [...l.modifiers].sort().join(","), l.dos_from, l.revenue_code ?? ""].join("|");
     if (l.cpt && seen.has(k)) { add("duplicate_line", "24", `${l.cpt} is billed twice on ${l.dos_from} with the same modifiers; combine units or add the right modifier.`); break; }
     seen.add(k);
+  }
+
+  // ---- contractor top-denial rules (2026-12-31) ----
+  // Category II (####F) and quality G-codes are for reporting only: Medicare answers them CO-246/N620 at $0.
+  const rep = c.lines.find((l) => /^\d{4}F$/.test(l.cpt) || /^G(8\d{3}|9\d{3})$/.test(l.cpt));
+  if (rep) add("reporting_only_code", "24D", `${rep.cpt} is a quality-reporting code: it is never paid and comes back as a $0 denial line. Keep it at $0.01 only if the practice reports it for MIPS.`, [rep.cpt]);
+  const addon = c.lines.find((l) => ADDON[l.cpt] && !codes.some((x) => ADDON[l.cpt].includes(x)));
+  if (addon) add("addon_without_primary", "24D", `Add-on code ${addon.cpt} needs its primary code (${ADDON[addon.cpt].join(", ")}) on the same claim.`, [addon.cpt]);
+  const badCode = c.lines.find((l) => l.cpt && !/^([0-9]{4}[0-9A-Z]|[A-V][0-9]{4})$/.test(l.cpt));
+  const dos = firstDos ?? "9999-12-31";
+  const deleted = c.lines.find((l) => DELETED.some(([re, from]) => re.test(l.cpt) && (l.dos_from || dos) >= from));
+  if (badCode) add("invalid_code", "24D", `"${badCode.cpt}" is not a valid CPT/HCPCS code format.`, [badCode.cpt]);
+  else if (deleted) add("invalid_code", "24D", `${deleted.cpt} was deleted from CPT before ${deleted.dos_from}; payers reject it as an invalid code (consult codes 99241-99255: bill the office/hospital visit code instead).`, [deleted.cpt]);
+  const emUnits = c.lines.find((l) => /^(992(0[2-5]|1[1-5]|2[1-3]|3[1-9]|8[1-5])|993(8[1-7]|9[1-7]))$/.test(l.cpt) && Number(l.units) > 1);
+  if (emUnits) add("em_units", "24G", `${emUnits.cpt} is billed with ${emUnits.units} units; an E/M visit is 1 unit per day.`, [emUnits.cpt]);
+  if (!inst && c.payer.type === "medicare") {
+    const ah = c.lines.find((l) => /^990(5[0-9]|60)$/.test(l.cpt));
+    if (ah) add("medicare_after_hours", "24D", `Medicare does not pay after-hours/special service code ${ah.cpt} (status B, bundled); remove it from the Medicare claim.`, [ah.cpt]);
+    const prob = c.lines.find((l) => PROBLEM_EM.test(l.cpt));
+    if (prob && dx.length && dx.every((d) => /^Z00(0|1)/.test(d))) add("routine_dx_problem_visit", "21", `${prob.cpt} is a problem visit, but the only diagnosis is a routine exam code (${dx.join(", ")}); Medicare denies routine exams (CO-49). List the problem that was treated.`, [prob.cpt]);
+  }
+  const ncciEm = c.lines.find((l) => EM.test(l.cpt) && l.modifiers.some((m) => ["59", "XE", "XS", "XP", "XU"].includes(m)));
+  if (ncciEm) add("ncci_mod_on_em", "24D", `Modifier ${ncciEm.modifiers.find((m) => ["59", "XE", "XS", "XP", "XU"].includes(m))} is not valid on an E/M code (${ncciEm.cpt}); use modifier 25 for a separate E/M.`, [ncciEm.cpt]);
+  if (!inst && !c.visit && !mod25) {
+    const em = c.lines.find((l) => OFFICE_EM.test(l.cpt) && !l.modifiers.includes("25") && !l.modifiers.some((m) => ["59", "XE", "XS", "XP", "XU", "57"].includes(m)));
+    const proc = em && c.lines.find((l) => MINOR_PROC.test(l.cpt) && l.dos_from === em.dos_from);
+    if (em && proc) add("mod25_missing", "24D", `${em.cpt} is billed the same day as procedure ${proc.cpt} without modifier 25; payers bundle the visit into the procedure.`, [em.cpt]);
+  }
+  const noc = c.lines.find((l) => NOC_DRUG.has(l.cpt) && !(l.note ?? "").trim());
+  if (noc) add("noc_drug_no_detail", inst ? "FL43" : "24 shaded", `${noc.cpt} is an unclassified drug code: the claim needs the drug name, dose and NDC in the line note.`, [noc.cpt]);
+  if (!inst && ci.clia !== undefined && !ci.clia.trim()) {
+    const lab = c.lines.find((l) => /^8\d{4}$/.test(l.cpt));
+    if (lab) add("clia_missing", "23", `Lab test ${lab.cpt} needs the lab's CLIA number (item 23 / REF*X4); Medicare and most payers deny lab lines without it.`, [lab.cpt]);
   }
 
   // ---- completeness (ideas from OpenEMR 7 src/Billing/X125010837P.php "***" checks, written fresh) ----
@@ -199,7 +268,7 @@ export function checkClaim(c: Claim, opts: CheckOptions = {}) {
     const ptr = (l.dx_pointers ?? []).map((x) => dx["ABCDEFGHIJKL".indexOf(x)]).filter(Boolean);
     const lineDx = inst || !ptr.length ? dx : ptr;
     if (!lineDx.some((d) => rule.dx.some((pre) => norm(d).startsWith(norm(pre))))) {
-      add("dx_not_supported", inst ? "FL67" : "24E", `No diagnosis on the claim supports ${l.cpt} (${rule.name}); Medicare and most payers deny this as not medically necessary.`);
+      add("dx_not_supported", inst ? "FL67" : "24E", `No diagnosis on the claim supports ${l.cpt} (${rule.name}); Medicare and most payers deny this as not medically necessary.`, [l.cpt]);
       break;
     }
   }

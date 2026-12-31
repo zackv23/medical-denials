@@ -41,8 +41,11 @@ for (const [file, kind] of [["837p-test-2026-12-11.txt", "837P"], ["837i-test-20
         c.claim_info.diagnoses.join() === t.claim_info.diagnoses.map((d) => d.replace(".", "")).join();
       if (same) fieldsOk++;
       // Only claim-level errors: the 837 carries no visit note, so note-vs-code findings cannot run.
-      const wantE = new Set(t.expected.flags.filter((f) => f.startsWith("claim_error:") && !lostInX12(t, f)));
-      const gotE = new Set(res.findings.filter((f) => f.kind === "claim_error").map((f) => `claim_error:${f.rule}`));
+      // An 837 carries no visit note, so a missing -25 (missing_modifier in the note check) is caught by the claim-level mod25_missing edit.
+      const wantE = new Set([...t.expected.flags.filter((f) => f.startsWith("claim_error:") && !lostInX12(t, f)),
+        ...(t.expected.flags.some((f) => f.startsWith("missing_modifier:")) && !t.expected.flags.includes("claim_error:mod25_non_em") ? ["claim_error:mod25_missing"] : [])]);
+      // The 2026-12-11 synthetic 837 files carry no CLIA numbers (REF*X4), so the clia_missing edit (added 2026-12-31) is set aside here.
+      const gotE = new Set(res.findings.filter((f) => f.kind === "claim_error" && f.rule !== "clia_missing").map((f) => `claim_error:${f.rule}`));
       if (wantE.size === gotE.size && [...wantE].every((k) => gotE.has(k))) exact++;
       else if (mism.length < 5) mism.push({ id: t.claim_id, want: [...wantE], got: [...gotE] });
     });

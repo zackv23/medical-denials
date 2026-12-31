@@ -56,6 +56,8 @@ export function parse837(raw: string): Parsed837 {
     else claim.rendering_provider = rendering ?? (billing.npi ? { ...billing } : undefined); // NM1*82 is omitted when the billing provider rendered the service
     const ci = claim.claim_info;
     if (!inst) for (const l of claim.lines) l.place_of_service ??= ci.place_of_service;
+    // 837P: a lab line with no REF*X4 means the CLIA number is known to be blank.
+    if (!inst && ci.clia === undefined && claim.lines.some((l) => /^8\d{4}$/.test(l.cpt))) ci.clia = "";
     if (!claim.lines.length) warnings.push(`Claim ${claim.claim_id} has no service lines.`);
     claims.push(claim);
     claim = null; line = null; rendering = undefined; attending = undefined;
@@ -173,6 +175,8 @@ export function parse837(raw: string): Parsed837 {
         break;
       }
       case "LIN": if (line && e(2) === "N4") line.ndc = e(3) || undefined; break;
+      case "REF": if (claim && !line && e(1) === "X4") claim.claim_info.clia = e(2); break;
+      case "NTE": if (line) line.note = [line.note, e(2)].filter(Boolean).join(" ") || undefined; break;
       case "SE": finishClaim(); ctx = "other"; break;
     }
   }
