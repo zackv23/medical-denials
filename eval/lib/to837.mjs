@@ -49,6 +49,7 @@ function txn(c, ctrl) {
     if (inst) add("SV2", l.revenue_code, l.cpt ? proc : "", Number(l.charge).toFixed(2), "UN", String(l.units));
     else add("SV1", proc, Number(l.charge).toFixed(2), "UN", String(l.units), "", "", (l.dx_pointers ?? []).map((x) => "ABCDEFGHIJKL".indexOf(x) + 1).filter((n) => n > 0).join(":"));
     add("DTP", "472", "D8", d8(l.dos_from));
+    if (l.note) add("NTE", "ADD", l.note);
     if (l.ndc) { add("LIN", "", "N4", l.ndc.replace(/-/g, "")); add("CTP", "", "", "", String(l.units), "UN"); }
   });
   add("SE", String(seg.length + 1), pad4(ctrl));

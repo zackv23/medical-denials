@@ -23,7 +23,11 @@ const WEB_DENIAL = new Set(["critical", "high"]);
 function web(claims) {
   const out = {};
   for (const c of claims) {
-    const r = runCheck(structuredClone(c));
+    const x = structuredClone(c);
+    // A claim labeled "CLIA number missing" sends it blank, the way the 837 parser reports a lab claim with no REF*X4.
+    if (c._no_clia && x.lines.some((l) => /^8\d{4}$/.test(l.cpt))) x.claim_info.clia = "";
+    delete x._no_clia;
+    const r = runCheck(x);
     const denial = r.findings.filter((f) => WEB_DENIAL.has(f.severity));
     out[c.claim_id] = { flagged: denial.length > 0, any: r.findings.length > 0, rules: denial.map((f) => f.rule), carcs: [...new Set(denial.map((f) => f.predicted_carc).filter(Boolean))], at_risk: r.dollars_at_risk };
   }
@@ -77,13 +81,13 @@ function score(items, res) {
 const results = { generated: new Date().toISOString(), checkers: { web: "src/engine.ts default config (no NCCI/MUE tables)", platform: "platform/backend/app/rules.py on X12 837 (high or medium findings count as a flag)" }, sets: {} };
 
 // ---------- set 1: MAC-published top denial reasons (independent of how the rules were written) ----------
-{
-  const d = read("eval/datasets/mac-top-denials-2026-12-30.json");
+function macSet(file, key, labelNote) {
+  const d = read(file);
   const claims = d.claims.map((c) => ({ ...c, _no_clia: c.label.denial && c.label.reason === "provider_not_enrolled" }));
   const items = d.claims.map((c) => ({ id: c.claim_id, denial: c.label.denial, group: c.label.reason ?? c.label.scenario, carcs: c.label.carcs, dollars: c.label.denied_dollars ?? 0 }));
   const scenarioItems = d.claims.map((c) => ({ ...items.find((i) => i.id === c.claim_id), group: c.label.denial ? `${c.label.reason}: ${c.label.scenario}` : c.label.scenario }));
-  const set = { label_source: "Top Part B denial reasons published by 4 Medicare contractors (CGS J15, Noridian JF and JE, First Coast JN); one claim per scenario per payer, each with a clean twin", sources: d.sources, engines: {} };
-  for (const [name, res] of [["web", web(claims)], ["platform", platform(claims, "mac")]]) {
+  const set = { label_source: labelNote, sources: d.sources, engines: {} };
+  for (const [name, res] of [["web", web(claims)], ["platform", platform(claims, key)]]) {
     const s = score(items, res);
     s.by_scenario = score(scenarioItems, res).by_group;
     // Volume-weighted view with CGS J15 counts: what share of real top-10 denial volume each checker can reach.
@@ -103,12 +107,16 @@ const results = { generated: new Date().toISOString(), checkers: { web: "src/eng
   }
   // Either checker (the two run side by side in Proclaim's products).
   const w = set.engines.web, p = set.engines.platform;
-  const webRes = web(claims), platRes = platform(claims, "mac-u");
+  const webRes = web(claims), platRes = platform(claims, key + "-u");
   const union = Object.fromEntries(Object.keys(webRes).map((id) => [id, { flagged: webRes[id].flagged || platRes[id]?.flagged, rules: [...webRes[id].rules, ...(platRes[id]?.rules ?? [])], carcs: [...webRes[id].carcs, ...(platRes[id]?.carcs ?? [])] }]));
   set.engines.either = score(items, union);
   void w; void p;
-  results.sets.mac_top_denials = set;
+  results.sets[key] = set;
 }
+macSet("eval/datasets/mac-top-denials-2026-12-30.json", "mac_top_denials", "Top Part B denial reasons published by 4 Medicare contractors (CGS J15, Noridian JF and JE, First Coast JN); one claim per scenario per payer, each with a clean twin");
+macSet("eval/datasets/mac-holdout-2026-12-31.json", "mac_holdout", "HOLD-OUT: same published reasons, new codes and situations, written 2026-12-31 before the accuracy fixes");
+macSet("eval/datasets/mac-holdout2-2026-12-31.json", "mac_holdout2", "SECOND HOLD-OUT: new codes and situations, written 2026-12-31 after the fixes and before scoring them; no rule changed after scoring");
+
 
 // ---------- set 2: CMS real-format claims (labels from published CMS/NCCI/CPT rules) ----------
 {
@@ -143,7 +151,7 @@ const results = { generated: new Date().toISOString(), checkers: { web: "src/eng
   results.sets.synthetic_holdout = set;
 }
 
-writeFileSync(join(OUT, "accuracy-2026-12-30.json"), JSON.stringify(results, null, 1));
+writeFileSync(join(OUT, process.env.EVAL_OUT ?? "accuracy-2026-12-30.json"), JSON.stringify(results, null, 1));
 const line = (s) => `catch ${s.catch_rate.p}% [${s.catch_rate.lo}-${s.catch_rate.hi}] (${s.catch_rate.k}/${s.catch_rate.n}) | false flags ${s.false_flag_rate.p}% (${s.false_flag_rate.k}/${s.false_flag_rate.n}) | precision ${s.precision.p}% | $ caught ${s.dollars_caught_pct}%`;
 for (const [k, set] of Object.entries(results.sets)) for (const [e, s] of Object.entries(set.engines)) console.log(`${k.padEnd(18)} ${e.padEnd(9)} ${line(s)}`);
 for (const e of ["web", "platform"]) { const v = results.sets.mac_top_denials.engines[e].cgs_volume; console.log(`CGS volume ${e}: ${v.needs_outside_data_pct}% of top-10 denial volume needs outside data; weighted catch ${v.weighted_catch_lower_pct}%-${v.weighted_catch_upper_pct}%`); }

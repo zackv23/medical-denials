@@ -14,6 +14,11 @@ Run: `npm run eval:accuracy` (needs python3). Output: `eval/results/accuracy-202
 | `synthetic_835` | 1,000 | Simulated payer 835s, incl. 36 denials no claim can show | No for web (tuned on it) |
 | `synthetic_holdout` | 1,000 | Generator answer key, different seed | Partly |
 
+### 2026-12-31 hold-outs
+- `mac-holdout-2026-12-31.json` (120): new codes and situations, written before the accuracy fixes (but visible while writing them).
+- `mac-holdout2-2026-12-31.json` (150): written after the fixes and scored once; no rule changed after scoring. This is the honest number.
+- `EVAL_OUT=<name>.json` sets the results file name (never overwrite earlier results).
+
 ## Real files (the test that counts)
 `npm run eval:clinic -- --837 sent.837 --835 remit.835` scores both checkers against the payer's own answers (835 CLP01 = 837 CLM01).
 Run it locally on a pilot clinic's files: they hold PHI and nothing leaves the machine. Demo on the synthetic X12 files in `synthetic/data/x12/`.

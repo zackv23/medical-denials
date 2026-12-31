@@ -6841,7 +6841,9 @@
      "dos_from": "2026-03-14",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -6929,7 +6931,9 @@
      "dos_from": "2026-10-17",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -7034,7 +7038,9 @@
      "dos_from": "2026-08-12",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -7122,7 +7128,9 @@
      "dos_from": "2026-02-12",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -7227,7 +7235,9 @@
      "dos_from": "2026-01-13",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -7315,7 +7325,9 @@
      "dos_from": "2026-01-18",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"

@@ -9496,7 +9496,9 @@
      "dos_from": "2026-07-21",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -9586,7 +9588,9 @@
      "dos_from": "2026-01-15",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -9676,7 +9680,9 @@
      "dos_from": "2026-01-11",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -9766,7 +9772,9 @@
      "dos_from": "2026-10-01",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -9859,7 +9867,9 @@
      "dos_from": "2026-03-03",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -9949,7 +9959,9 @@
      "dos_from": "2026-11-22",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -10039,7 +10051,9 @@
      "dos_from": "2026-10-14",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -10129,7 +10143,9 @@
      "dos_from": "2026-03-09",
      "place_of_service": "20",
      "cpt": "99214",
-     "modifiers": [],
+     "modifiers": [
+      "25"
+     ],
      "units": 1,
      "dx_pointers": [
       "A"
@@ -12147,7 +12163,8 @@
    },
    "expected": {
     "flags": [
-     "claim_error:dx_not_supported"
+     "claim_error:dx_not_supported",
+     "claim_error:routine_dx_problem_visit"
     ],
     "scenario": "chest_pain_ekg",
     "seeded": "dx_not_supported",

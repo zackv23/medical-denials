@@ -72,16 +72,24 @@ R = {r.id: r for r in [
     Rule("prior_auth_missing", "documentation", "high", 0.8, "197", "Prior authorization number missing", "Get or confirm the authorization for advanced imaging/sleep/genetic services and send it in REF*G1."),
     Rule("referral_missing", "documentation", "medium", 0.5, "288", "HMO referral missing", "HMO plans need the PCP referral number (REF*9F) or referring provider (NM1*DN) on specialist and urgent care claims."),
     Rule("clia_missing", "documentation", "high", 0.85, "B7", "CLIA number missing for lab services", "Add the office lab's CLIA certificate number (REF*X4) on claims with lab codes."),
-    Rule("accident_info_missing", "documentation", "medium", 0.35, "22", "Injury claim without accident details", "Add onset/accident date (DTP*431 or 439) and the related-causes code (CLM11) so the payer does not pend for a subrogation questionnaire."),
+    Rule("accident_info_missing", "documentation", "low", 0.35, "22", "Injury claim without accident details", "Add onset/accident date (DTP*431 or 439) and the related-causes code (CLM11) so the payer does not pend for a subrogation questionnaire."),
     Rule("unlisted_no_attachment", "documentation", "high", 0.75, "16", "Unlisted code without documentation", "Unlisted codes need the procedure note attached (PWK) and a description in the line note (NTE)."),
     Rule("missing_ndc", "documentation", "high", 0.85, "16", "Drug line without NDC", "Report the 11-digit NDC (5-4-2) with unit and quantity in LIN/CTP for every J-code line."),
+    Rule("ndc_recommended", "documentation", "low", 0.3, "16", "Drug line without NDC (commercial)", "Some commercial and Medicare Advantage plans want the 11-digit NDC on J-code lines; add it from the vial when you have it."),
+    Rule("noc_drug_no_detail", "documentation", "high", 0.85, "16", "Unclassified drug code without drug detail", "J3490/J3590 and other not-otherwise-classified drug codes need the drug name, dose and NDC in the line note (NTE)."),
+    # contractor top-denial rules (2026-12-31, from the MAC-published Part B top denial lists)
+    Rule("reporting_only_code", "coding", "high", 0.98, "246", "Quality-reporting code billed for payment", "Category II (####F) and quality G-codes never pay; keep them at $0.01 only for MIPS reporting, otherwise remove the line."),
+    Rule("addon_without_primary", "coding", "high", 0.9, "B15", "Add-on code without its primary code", "Bill the primary code the add-on depends on (e.g. 90460 before 90461, an initial IV push before 96375), or remove the add-on."),
+    Rule("invalid_code", "coding", "high", 0.95, "16", "Deleted or invalid procedure code", "Replace the deleted code with the current one (consult codes 99241-99255 were deleted in 2023: bill the office or hospital visit code)."),
+    Rule("routine_dx_problem_visit", "payer", "high", 0.85, "49", "Medicare problem visit with only a routine-exam diagnosis", "List the problem that was treated as the first diagnosis; Medicare denies a problem E/M whose only diagnosis is a routine exam (Z00.0x)."),
+    Rule("ncci_mod_on_em", "coding", "high", 0.85, "4", "Modifier 59/X on an E/M code", "59 and XE/XS/XP/XU never go on E/M codes; use modifier 25 for a separate E/M."),
     Rule("missing_qw", "payer", "high", 0.85, "4", "CLIA-waived test without QW", "Medicare, Medicare Advantage and most Medicaid plans need modifier QW on CLIA-waived tests (rapid strep, flu, COVID, UA dipstick, A1c)."),
     # payer specific
     Rule("timely_filing_expired", "payer", "high", 0.98, "29", "Past the timely filing limit", "If you have proof of an earlier timely submission (clearinghouse acceptance report), send it with the claim; otherwise the charge is likely a write-off."),
     Rule("timely_filing_near", "payer", "medium", 0.25, "29", "Timely filing deadline close", "Submit this claim now and keep the clearinghouse acceptance report as proof of timely filing."),
     Rule("medicare_after_hours", "payer", "high", 0.95, "96", "After-hours code billed to Medicare", "Medicare does not pay 99050/99051/99058 (status B bundled); remove the line or bill the patient only with a signed ABN where allowed."),
     Rule("medicare_s_code", "payer", "high", 0.95, "96", "S-code billed to Medicare", "S codes (S9083, S9088) are not valid for Medicare; bill the E/M and services performed instead."),
-    Rule("vfc_modifier", "payer", "medium", 0.5, "4", "VFC vaccine without SL modifier", "Many Medicaid plans want modifier SL (state-supplied vaccine) on VFC vaccine products for patients under 19, billed at $0 or the admin fee only."),
+    Rule("vfc_modifier", "payer", "low", 0.5, "4", "VFC vaccine without SL modifier", "Many Medicaid plans want modifier SL (state-supplied vaccine) on VFC vaccine products for patients under 19, billed at $0 or the admin fee only."),
     Rule("medicare_preventive_code", "payer", "high", 0.9, "96", "Commercial preventive code billed to Medicare", "Medicare does not cover 99381-99397; bill the Annual Wellness Visit (G0438/G0439) or Welcome to Medicare (G0402) instead."),
 ]}
 
@@ -109,6 +117,20 @@ LAB = re.compile(r"^8\d{4}$")
 UNLISTED = {"99499", "99429", "17999", "20999", "29799", "64999", "69399", "96999", "97139", "99199", "21499", "11899", "36299", "45999", "93799", "94799"}
 PA_CODES = re.compile(r"^(7(0336|0450|0460|0470|0480|0486|0490|0496|0540|0551|0552|0553|1250|1260|1270|2125|2128|2131|2141|2146|2148|2158|3200|3218|3221|3700|3718|3721|4150|4160|4170|4176|4177|4178|4181|4183)|781\d\d|784\d\d|78[89]\d\d|95810|95811|0\d{3}U)$")
 NCCI_DOC_MODS = {"59", "XS", "XU", "XE", "XP"}
+ADDON = {
+    "90461": ["90460"], "90472": ["90460", "90471", "90473"], "90474": ["90460", "90471", "90473"],
+    "99417": ["99205", "99215"], "96375": ["96365", "96374", "96409", "96413"], "96376": ["96374", "96375"],
+    "96366": ["96365"], "96368": ["96365"], "96367": ["96365", "96374", "96409", "96413"],
+    "11045": ["11042"], "11046": ["11043"], "11047": ["11044"], "17003": ["17000"], "11201": ["11200"], "99292": ["99291"],
+    "G2211": ["99202", "99203", "99204", "99205", "99211", "99212", "99213", "99214", "99215"],
+}
+DELETED = [
+    (re.compile(r"^99201$"), "2021-01-01"),
+    (re.compile(r"^(9924[1-5]|9925[1-5]|9921[7-9]|99220|9922[4-6]|99318|9932[4-8]|9933[4-7]|99339|99340|99343)$"), "2023-01-01"),
+    (re.compile(r"^9935[4-7]$"), "2024-01-01"),
+]
+NOC_DRUG = {"J3490", "J3590", "J7999", "J8499", "J8999", "J9999", "C9399"}
+REPORTING_ONLY = re.compile(r"^(\d{4}F|G[89]\d{3})$")
 AFTER_HOURS = {"99050", "99051", "99053", "99056", "99058", "99060"}
 COVERAGE: dict[str, tuple[str, list[str]]] = {
     "87880": ("rapid strep", ["J02", "J03", "J06", "J36", "B27", "R070", "R50", "R59", "Z20818"]),
@@ -120,13 +142,20 @@ COVERAGE: dict[str, tuple[str, list[str]]] = {
     "81003": ("urinalysis", ["N10", "N11", "N30", "N34", "N39", "N20", "N28", "R30", "R31", "R32", "R33", "R35", "R39", "R10", "R82", "O", "E10", "E11", "Z34", "Z00"]),
     "82962": ("fingerstick glucose", ["E08", "E09", "E10", "E11", "E13", "E16", "R73", "E86", "R11", "K52", "R53", "R55", "R40", "O24"]),
     "83036": ("hemoglobin A1c (NCD 190.21)", ["E08", "E09", "E10", "E11", "E13", "R73", "O24", "Z794", "Z7984", "Z131", "E66", "Z68"]),
-    "93000": ("EKG", ["R07", "R00", "R01", "R060", "R55", "R42", "R9431", "I", "Z0181", "T46", "E87", "Z0000", "Z0001"]),
+    "93000": ("EKG", ["R07", "R00", "R01", "R060", "R55", "R42", "R9431", "I", "Z0181", "T46", "E87"]),
     "71045": ("chest x-ray", ["J", "R05", "R06", "R07", "R09", "R50", "I50", "C34", "S22", "S27"]),
     "71046": ("chest x-ray", ["J", "R05", "R06", "R07", "R09", "R50", "I50", "C34", "S22", "S27"]),
     "73600": ("ankle x-ray", ["S82", "S89", "S90", "S93", "S99", "M2557", "M7967", "M1907", "M775"]),
     "73610": ("ankle x-ray", ["S82", "S89", "S90", "S93", "S99", "M2557", "M7967", "M1907", "M775"]),
     "73100": ("wrist x-ray", ["S52", "S59", "S60", "S62", "S63", "S69", "M2553", "M7964", "G56", "M1903"]),
     "73110": ("wrist x-ray", ["S52", "S59", "S60", "S62", "S63", "S69", "M2553", "M7964", "G56", "M1903"]),
+    # 2026-12-31: Medicare lab NCDs 190.15 (blood counts), 190.23 (lipids), 190.22 (thyroid), 190.12 (urine culture), 190.17 (PT); self-written prefixes
+    "85025": ("blood count (NCD 190.15)", ["D5", "D6", "D7", "D8", "C", "R50", "R53", "R58", "R23", "R16", "R10", "R19", "K92", "N92", "O", "A", "B", "J18", "J15", "N39", "L03", "R65", "E86", "K35", "K57"]),
+    "85027": ("blood count (NCD 190.15)", ["D5", "D6", "D7", "D8", "C", "R50", "R53", "R58", "R23", "R16", "R10", "R19", "K92", "N92", "O", "A", "B", "J18", "J15", "N39", "L03", "R65", "E86", "K35", "K57"]),
+    "80061": ("lipid panel (NCD 190.23)", ["E78", "E10", "E11", "E13", "I10", "I11", "I12", "I13", "I2", "I6", "I7", "E03", "E66", "N18", "Z79899"]),
+    "84443": ("TSH (NCD 190.22)", ["E0", "R63", "R53", "R00", "R61", "L65", "F3", "F41", "I48", "E78", "R946", "N91", "N92", "O", "Z79899"]),
+    "87086": ("urine culture (NCD 190.12)", ["N10", "N11", "N12", "N13", "N15", "N30", "N34", "N39", "R30", "R31", "R32", "R33", "R35", "R39", "R82", "R50", "R101", "R103", "O", "Z8744"]),
+    "85610": ("prothrombin time (NCD 190.17)", ["Z7901", "Z7902", "D6", "I48", "I26", "I80", "I82", "K70", "K72", "K74", "R58", "R23", "R04", "K92"]),
     "96110": ("developmental screening", ["Z00121", "Z00129", "Z1340", "Z1341", "Z1342", "Z1349", "F8", "R62"]),
 }
 MALE_ONLY = re.compile(r"^(N4[0-9]|N5[0-3]|C6[0-3]|D29|D40|Z125|Z8042|Z8546)")
@@ -207,6 +236,8 @@ def check_claim(c: ParsedClaim, today: date | None = None) -> dict:
     if not c.subscriber.id.strip():
         add("missing_member_id", "2010BA NM109", "Subscriber member ID is blank; the payer cannot find the member.")
     prov = c.attending_provider if inst else (c.rendering_provider or c.billing_provider)
+    if not inst and c.rendering_provider is None and c.billing_provider.entity == "2":
+        add("missing_npi", "2310B NM109", "The billing provider is an organization and no rendering provider (NM1*82) is on the claim; payers need the individual clinician's NPI.")
     if prov is None or not prov.id.strip():
         add("missing_npi", "2310A/2310B NM109", f"{'Attending' if inst else 'Rendering'} provider NPI is blank.")
     for label, p in (("billing", c.billing_provider), ("rendering", c.rendering_provider), ("attending", c.attending_provider), ("referring", c.referring_provider)):
@@ -335,11 +366,31 @@ def check_claim(c: ParsedClaim, today: date | None = None) -> dict:
     if mod_doc and not c.attachments:
         add("ncci_modifier_doc", "SV101-3/PWK", f"{mod_doc[0].code}-{'/'.join(sorted(NCCI_DOC_MODS & set(mod_doc[0].modifiers)))} has no supporting attachment.", mod_doc)
 
+    # ----- contractor top-denial rules (2026-12-31) -----
+    rep = [l for l in c.lines if REPORTING_ONLY.match(l.code)]
+    if rep:
+        add("reporting_only_code", "SV101", f"{rep[0].code} is a quality-reporting code; it never pays and comes back as a $0 denial line.", rep)
+    addon = [l for l in c.lines if l.code in ADDON and not any(x in codes for x in ADDON[l.code])]
+    if addon:
+        add("addon_without_primary", "SV101", f"Add-on {addon[0].code} needs its primary code ({', '.join(ADDON[addon[0].code])}) on the same claim.", addon)
+    deleted = [l for l in c.lines if any(rx.match(l.code) and (l.dos_from or first_dos or "9999") >= since for rx, since in DELETED)]
+    if deleted:
+        add("invalid_code", "SV101", f"{deleted[0].code} was deleted from CPT before {deleted[0].dos_from}; payers reject it as an invalid code.", deleted)
+    if medicare and not inst:
+        prob = [l for l in c.lines if EM_OFFICE.match(l.code)]
+        if prob and dx and all(d.startswith(("Z0000", "Z0001")) for d in dx):
+            add("routine_dx_problem_visit", "HI", f"{prob[0].code} is a problem visit but the only diagnosis is a routine exam ({', '.join(dx)}).", prob)
+    em_x = [l for l in em_lines if NCCI_DOC_MODS & set(l.modifiers)]
+    if em_x:
+        add("ncci_mod_on_em", "SV101-3", f"Modifier {'/'.join(sorted(NCCI_DOC_MODS & set(em_x[0].modifiers)))} is on E/M {em_x[0].code}; use modifier 25.", em_x)
+
     # ----- documentation -----
     pa = [l for l in c.lines if PA_CODES.match(l.code) and not l.line_auth]
     if pa and not c.prior_auth and not medicare:
         add("prior_auth_missing", "REF*G1", f"{pa[0].code} usually needs prior authorization for {PAYER_LABEL.get(fid, 'this payer')}; no authorization number on the claim.", pa)
-    if fid in ("HM", "16") and not c.referral_number and c.referring_provider is None:
+    # Urgent care (POS 20) and walk-in (POS 23) visits are "urgently needed services" that HMO and MA plans pay without a referral (42 CFR 422.113).
+    urgent = c.facility_code in ("20", "23") or any(l.place_of_service in ("20", "23") for l in c.lines)
+    if fid in ("HM", "16") and not c.referral_number and c.referring_provider is None and not urgent:
         add("referral_missing", "REF*9F / NM1*DN", f"{PAYER_LABEL.get(fid)} claim with no referral number or referring provider.")
     labs = [l for l in c.lines if LAB.match(l.code) and l.code not in ("36415",)]
     if labs and not inst and not c.clia_number:
@@ -350,8 +401,13 @@ def check_claim(c: ParsedClaim, today: date | None = None) -> dict:
     if unl and not c.attachments:
         add("unlisted_no_attachment", "PWK/NTE", f"Unlisted code {unl[0].code} has no attachment.", unl)
     jcodes = [l for l in c.lines if re.fullmatch(r"J\d{4}", l.code) and not re.fullmatch(r"\d{11}", l.ndc.replace("-", ""))]
-    if jcodes and (medicaid or fid in ("16", "HM", "BL", "CI")):
+    if jcodes and medicaid:
         add("missing_ndc", "LIN03", f"Drug line {jcodes[0].code} has no 11-digit NDC.", jcodes)
+    elif jcodes and fid in ("16", "HM", "BL", "CI"):
+        add("ndc_recommended", "LIN03", f"Drug line {jcodes[0].code} has no 11-digit NDC.", jcodes)
+    noc = [l for l in c.lines if l.code in NOC_DRUG]
+    if noc and not c.notes:
+        add("noc_drug_no_detail", "NTE", f"{noc[0].code} is an unclassified drug code with no drug name or dose in a note.", noc)
 
     # ----- payer-specific -----
     if not inst and (gov or fid in ("16",)):

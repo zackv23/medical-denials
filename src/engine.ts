@@ -12,7 +12,7 @@ export const DISCLAIMER = "Suggestions only. A certified coder or the treating c
 export type Severity = "critical" | "high" | "revenue" | "compliance";
 export type Verdict = "ready" | "fix_before_submit" | "review";
 /** Which part of the claim a payer denies: the whole claim, or one kind of line. */
-type Scope = "claim" | "col2" | "mod25" | "qw" | "dup" | "mue" | "notsupported" | "ndc" | "em" | "problem_em" | "preventive" | "vaxadmin" | "none";
+type Scope = "claim" | "col2" | "mod25" | "qw" | "dup" | "mue" | "notsupported" | "ndc" | "em" | "problem_em" | "preventive" | "vaxadmin" | "codes" | "none";
 
 export interface RuleInfo {
   id: string;
@@ -65,6 +65,16 @@ export const RULES: Record<string, RuleInfo> = Object.fromEntries([
   r("age_code_mismatch", "Preventive visit code does not match the patient's age", "high", "payer", "6", null, "preventive", "Use the preventive code for the patient's age on the date of service (99381-99387 new, 99391-99397 established)."),
   r("vaccine_admin_age", "Pediatric vaccine counseling code on an adult", "high", "payer", "6", null, "vaxadmin", "Use 90471/90472 (or 90473/90474 for oral/nasal) for patients 19 and older."),
   r("medicare_noncovered_preventive", "Routine preventive visit billed to Medicare", "high", "payer", "96", "N130", "preventive", "Bill G0402, G0438 or G0439 when they apply; otherwise get a signed ABN before the visit and add modifier GA (or GY)."),
+  r("reporting_only_code", "Quality-reporting code billed for payment", "high", "payer", "246", "N620", "codes", "Category II and quality G-codes never pay. Keep them at $0.01 only for MIPS reporting, otherwise remove the line."),
+  r("addon_without_primary", "Add-on code without its primary code", "high", "payer", "B15", "M80", "codes", "Add the primary code the add-on depends on, or remove the add-on."),
+  r("invalid_code", "Deleted or invalid procedure code", "critical", "payer", "16", "M51", "codes", "Replace the deleted code with the current code (consults: bill the office or hospital visit code)."),
+  r("routine_dx_problem_visit", "Problem visit with only a routine-exam diagnosis (Medicare)", "high", "payer", "49", null, "codes", "List the problem that was treated as the first diagnosis; routine-exam codes alone make Medicare deny the visit."),
+  r("em_units", "E/M visit billed with more than 1 unit", "high", "payer", "151", null, "codes", "Bill the E/M with 1 unit."),
+  r("medicare_after_hours", "After-hours code billed to Medicare", "high", "payer", "96", "N130", "codes", "Remove 99050-99060 from Medicare claims; Medicare bundles them."),
+  r("mod25_missing", "E/M with a same-day minor procedure but no modifier 25", "high", "payer", "97", "M144", "codes", "Add modifier 25 to the E/M only if the note shows a separate, significant evaluation; otherwise remove the E/M."),
+  r("ncci_mod_on_em", "Modifier 59/X on an E/M code", "high", "payer", "4", null, "codes", "Use modifier 25 on the E/M; 59 and XE/XS/XP/XU never go on E/M codes."),
+  r("noc_drug_no_detail", "Unclassified drug code without drug detail", "high", "payer", "16", "M123", "codes", "Add the drug name, dose and 11-digit NDC in the line note (item 19 / NTE)."),
+  r("clia_missing", "Lab test without a CLIA number", "high", "payer", "B7", "MA120", "codes", "Add the lab's CLIA number in item 23 / REF*X4 (waived labs use the certificate of waiver number)."),
   r("under_coded", "Visit level lower than the note supports", "revenue", "coding", null, null, "none", "Raise the E/M level to the one the note supports, after the clinician or a certified coder confirms."),
   r("over_coded", "Visit level higher than the note supports", "compliance", "coding", null, null, "none", "Add the missing documentation if it happened, or lower the E/M level; over-coding is an audit risk."),
   r("missed_addon", "Documented service not billed", "revenue", "coding", null, null, "none", "Add the documented test or procedure to the claim, after confirming it was done."),
@@ -138,8 +148,9 @@ export function normalizeClaim(input: any): Claim {
 }
 
 /** The lines a payer would deny for a finding, by the rule's scope. Empty = whole claim or no denial. */
-function linesFor(scope: Scope, c: Claim, opts: CheckOptions): ClaimLine[] {
+function linesFor(scope: Scope, c: Claim, opts: CheckOptions, codes?: string[]): ClaimLine[] {
   const L = c.lines;
+  if (codes?.length) { const hit = L.filter((l) => codes.includes(l.cpt)); return scope === "col2" ? hit.slice(-1) : hit.slice(0, 1); }
   switch (scope) {
     case "claim": return L;
     case "mod25": return L.filter((l) => l.modifiers.includes("25") && l.cpt && !EM.test(l.cpt)).slice(0, 1);
@@ -168,7 +179,7 @@ function linesFor(scope: Scope, c: Claim, opts: CheckOptions): ClaimLine[] {
 function toFinding(f: ClaimFlag, c: Claim, opts: CheckOptions): Finding {
   const id = f.type === "claim_error" ? f.rule : f.type;
   const info = RULES[id] ?? r(id, id, "high", "payer", null, null, "none", "Review this finding.");
-  const hit = linesFor(info.scope, c, opts);
+  const hit = linesFor(info.scope, c, opts, f.type === "claim_error" ? f.codes : undefined);
   return {
     rule: id, kind: info.kind, severity: info.severity, title: info.title,
     ...(f.type === "claim_error" ? { field: f.field } : {}),
